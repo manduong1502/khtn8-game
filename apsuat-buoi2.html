@@ -118,6 +118,8 @@
   #snip-rect { display: none; position: fixed; border: 2.5px dashed #2563eb; background: rgba(59,130,246,0.14); box-shadow: 0 0 0 9999px rgba(15,23,42,0.38); pointer-events: none; z-index: 10000; }
 
   .btn-submit { background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 13px 22px; border-radius: 13px; font-size: 15.5px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+
+  .ex-card .ex-title { font-size: calc(17.5px * var(--z, 1)) !important; line-height: 1.58 !important; }
 </style>
 </head>
 <body>
@@ -510,12 +512,12 @@
         </div>
       </div>
 
-      <h3 style="color:#1e3a8a; font-size:18px; margin-bottom:12px;">Phần I. Trắc nghiệm nhiều lựa chọn (3,0 điểm &mdash; 6 câu, mỗi câu 0,5 điểm)</h3>
+      <h3 style="color:#1e3a8a; font-size:calc(18px * var(--z, 1)); margin-bottom:12px;">Phần I. Trắc nghiệm nhiều lựa chọn (3,0 điểm &mdash; 6 câu, mỗi câu 0,5 điểm)</h3>
       <div id="ap-test-mc"></div>
 
       <hr style="margin:24px 0; border:none; border-top:2px dashed #cbd5e1;">
 
-      <h3 style="color:#1e3a8a; font-size:18px; margin-bottom:12px;">Phần II. Trắc nghiệm Đúng / Sai (2,0 điểm &mdash; mỗi ý 0,5 điểm)</h3>
+      <h3 style="color:#1e3a8a; font-size:calc(18px * var(--z, 1)); margin-bottom:12px;">Phần II. Trắc nghiệm Đúng / Sai (2,0 điểm &mdash; mỗi ý 0,5 điểm)</h3>
       <div class="ex-card" style="background:#f8fafc;">
         <div class="ex-title">
           Xét các nhận định sau về áp suất trên một bề mặt, áp suất chất lỏng và áp suất khí quyển:
@@ -555,7 +557,7 @@
 
       <hr style="margin:24px 0; border:none; border-top:2px dashed #cbd5e1;">
 
-      <h3 style="color:#1e3a8a; font-size:18px; margin-bottom:12px;">Phần III. Tự luận (5,0 điểm &mdash; Trọng tâm Bài 15)</h3>
+      <h3 style="color:#1e3a8a; font-size:calc(18px * var(--z, 1)); margin-bottom:12px;">Phần III. Tự luận (5,0 điểm &mdash; Trọng tâm Bài 15)</h3>
 
       <div class="ex-card">
         <span class="ex-badge">Câu 1 (1,5 điểm) &bull; Giải thích định tính</span>
@@ -626,8 +628,8 @@
       </div>
 
       <div style="background:#fdf4ff; border:2px solid #c084fc; border-radius:16px; padding:20px; margin-bottom:18px;">
-        <h4 style="color:#6b21a8; font-size:16.5px; margin-bottom:8px;">🎯 ĐƯỜNG LINK BÀI TẬP VỀ NHÀ ÁP SUẤT - BUỔI 2</h4>
-        <p style="font-size:15px; color:#581c87; margin-bottom:14px;">
+        <h4 style="color:#6b21a8; font-size:calc(16.5px * var(--z, 1)); margin-bottom:8px;">🎯 ĐƯỜNG LINK BÀI TẬP VỀ NHÀ ÁP SUẤT - BUỔI 2</h4>
+        <p style="font-size:calc(15px * var(--z, 1)); color:#581c87; margin-bottom:14px;">
           Tổng hợp vận dụng công thức p = F / S, bài toán người mang vật, ô tô/xe tăng, khối hộp kết hợp Khối lượng riêng và câu hỏi định tính toàn Chương III.
         </p>
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
@@ -636,7 +638,7 @@
         </div>
       </div>
 
-      <textarea id="zalo-p2" style="width:100%; height:175px; padding:14px; border:2px solid #cbd5e1; border-radius:12px; font-size:14.5px; line-height:1.55; outline:none;">Cô gửi các bạn bài tập tổng hợp trực tuyến Buổi 2 chuyên đề Áp suất (Bài 15 & Bài 16 - KHTN 8):
+      <textarea id="zalo-p2" style="width:100%; height:175px; padding:14px; border:2px solid #cbd5e1; border-radius:12px; font-size:calc(14.5px * var(--z, 1)); line-height:1.55; outline:none;">Cô gửi các bạn bài tập tổng hợp trực tuyến Buổi 2 chuyên đề Áp suất (Bài 15 & Bài 16 - KHTN 8):
 🔗 Link làm bài: https://manduong1502.github.io/khtn8-game/apsuat-game.html?buoi=2
 
 Yêu cầu về nhà:
@@ -996,25 +998,142 @@ function attachSpotlightButtons() {
   });
 }
 
+let activeSpotlightSource = null;
 function openSpotlight(sourceEl) {
+  if (!sourceEl) return;
+  activeSpotlightSource = sourceEl;
+  renderSpotlightClone();
+  document.documentElement.style.setProperty('--spot-z', spotScale.toFixed(2));
+  document.getElementById('spot-scale-label').innerText = Math.round(spotScale * 100) + '%';
+  document.getElementById('spotlight-modal').classList.add('open');
+}
+
+function renderSpotlightClone() {
+  const sourceEl = activeSpotlightSource;
   if (!sourceEl) return;
   const body = document.getElementById('spotlight-body');
   body.innerHTML = '';
   const clone = sourceEl.cloneNode(true);
-  clone.querySelectorAll('.smart-wb-wrapper, [id$="-wrap"], .wb-toggle-btn, .ans-toggle-btn, .btn-spotlight, .block-top-actions').forEach(el => el.remove());
+  clone.querySelectorAll('.smart-wb-wrapper, [id$="-wrap"], .wb-toggle-btn, .ans-toggle-btn, .hint-btn, .btn-spotlight, .block-top-actions, .btn-action-soft, .btn-reset').forEach(el => el.remove());
+  // Strip duplicate IDs inside clone so getElementById on the main page always targets sourceEl cleanly
+  clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+
+  // Proxy interactive quiz clicks (MC options, True/False, Fill-in-blank, Matching) to sourceEl and re-sync!
+  const interactiveSel = '.quiz-opt-btn, .tf-choice-btn, .word-chip, .match-item';
+  const srcBtns = sourceEl.querySelectorAll(interactiveSel);
+  const dstBtns = clone.querySelectorAll(interactiveSel);
+  dstBtns.forEach((db, idx) => {
+    db.removeAttribute('onclick');
+    db.onclick = (ev) => {
+      ev.preventDefault();
+      if (srcBtns[idx] && !srcBtns[idx].disabled) {
+        srcBtns[idx].click();
+        renderSpotlightClone();
+      }
+    };
+  });
+
+  // Copy canvas bitmaps if present
+  const srcCanvases = sourceEl.querySelectorAll('canvas');
+  const dstCanvases = clone.querySelectorAll('canvas');
+  srcCanvases.forEach((sc, i) => {
+    if (dstCanvases[i] && sc.width > 0 && sc.height > 0) {
+      dstCanvases[i].width = sc.width;
+      dstCanvases[i].height = sc.height;
+      dstCanvases[i].getContext('2d').drawImage(sc, 0, 0);
+    }
+  });
+
+  const hint = clone.querySelector('.hint-strip');
+  const hintBtn = document.getElementById('spot-hint-btn');
+  if (hintBtn) {
+    if (hint) {
+      hintBtn.style.display = 'inline-block';
+      const srcHint = sourceEl.querySelector('.hint-strip');
+      hint.style.display = (srcHint && srcHint.style.display === 'block') ? 'block' : 'none';
+      hintBtn.innerHTML = hint.style.display === 'block' ? '🙈 Ẩn gợi ý' : '💡 Hiện gợi ý';
+    } else {
+      hintBtn.style.display = 'none';
+    }
+  }
+
   const sol = clone.querySelector('.solution-box');
   const solBtn = document.getElementById('spot-sol-btn');
-  if (sol) {
-    solBtn.style.display = 'inline-block';
-    sol.style.display = 'block';
-    solBtn.innerHTML = '🙈 Ẩn lời giải';
-  } else {
-    solBtn.style.display = 'none';
+  if (solBtn) {
+    if (sol) {
+      solBtn.style.display = 'inline-block';
+      sol.style.display = 'block';
+      solBtn.innerHTML = '🙈 Ẩn lời giải';
+    } else {
+      solBtn.style.display = 'none';
+    }
   }
+
   body.appendChild(clone);
-  document.documentElement.style.setProperty('--spot-z', spotScale.toFixed(2));
-  document.getElementById('spot-scale-label').innerText = `${Math.round(spotScale * 100)}%`;
-  document.getElementById('spotlight-modal').classList.add('open');
+}
+
+function renderSpotlightClone() {
+  const sourceEl = activeSpotlightSource;
+  if (!sourceEl) return;
+  const body = document.getElementById('spotlight-body');
+  body.innerHTML = '';
+  const clone = sourceEl.cloneNode(true);
+  clone.querySelectorAll('.smart-wb-wrapper, [id$="-wrap"], .wb-toggle-btn, .ans-toggle-btn, .hint-btn, .btn-spotlight, .block-top-actions, .btn-action-soft, .btn-reset').forEach(el => el.remove());
+  // Strip duplicate IDs inside clone so getElementById on the main page always targets sourceEl cleanly
+  clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+
+  // Proxy interactive quiz clicks (MC options, True/False, Fill-in-blank, Matching) to sourceEl and re-sync!
+  const interactiveSel = '.quiz-opt-btn, .tf-choice-btn, .word-chip, .match-item';
+  const srcBtns = sourceEl.querySelectorAll(interactiveSel);
+  const dstBtns = clone.querySelectorAll(interactiveSel);
+  dstBtns.forEach((db, idx) => {
+    db.removeAttribute('onclick');
+    db.onclick = (ev) => {
+      ev.preventDefault();
+      if (srcBtns[idx] && !srcBtns[idx].disabled) {
+        srcBtns[idx].click();
+        renderSpotlightClone();
+      }
+    };
+  });
+
+  // Copy canvas bitmaps if present
+  const srcCanvases = sourceEl.querySelectorAll('canvas');
+  const dstCanvases = clone.querySelectorAll('canvas');
+  srcCanvases.forEach((sc, i) => {
+    if (dstCanvases[i] && sc.width > 0 && sc.height > 0) {
+      dstCanvases[i].width = sc.width;
+      dstCanvases[i].height = sc.height;
+      dstCanvases[i].getContext('2d').drawImage(sc, 0, 0);
+    }
+  });
+
+  const hint = clone.querySelector('.hint-strip');
+  const hintBtn = document.getElementById('spot-hint-btn');
+  if (hintBtn) {
+    if (hint) {
+      hintBtn.style.display = 'inline-block';
+      const srcHint = sourceEl.querySelector('.hint-strip');
+      hint.style.display = (srcHint && srcHint.style.display === 'block') ? 'block' : 'none';
+      hintBtn.innerHTML = hint.style.display === 'block' ? '🙈 Ẩn gợi ý' : '💡 Hiện gợi ý';
+    } else {
+      hintBtn.style.display = 'none';
+    }
+  }
+
+  const sol = clone.querySelector('.solution-box');
+  const solBtn = document.getElementById('spot-sol-btn');
+  if (solBtn) {
+    if (sol) {
+      solBtn.style.display = 'inline-block';
+      sol.style.display = 'block';
+      solBtn.innerHTML = '🙈 Ẩn lời giải';
+    } else {
+      solBtn.style.display = 'none';
+    }
+  }
+
+  body.appendChild(clone);
 }
 
 function toggleSpotSolution() {
