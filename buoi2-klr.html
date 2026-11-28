@@ -77,7 +77,7 @@
     border: 1px solid rgba(255, 255, 255, 0.35);
     padding: 6px 13px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: calc(13px * var(--z, 1));
     font-weight: 700;
     cursor: pointer;
     transition: background 0.15s;
@@ -129,7 +129,7 @@
     background: #fffbeb;
     border-bottom: 2px solid #f59e0b;
     padding: 12px 24px;
-    font-size: 13.5px;
+    font-size: calc(13.5px * var(--z, 1));
   }
 
   .drawer-chips {
@@ -192,7 +192,7 @@
   }
 
   .section-header h2 {
-    font-size: 22.5px;
+    font-size: calc(22.5px * var(--z, 1));
     font-weight: 800;
     color: #1e3a8a;
     display: flex;
@@ -201,7 +201,7 @@
   }
 
   .section-header p {
-    font-size: 14.5px;
+    font-size: calc(14.5px * var(--z, 1));
     color: var(--muted);
     margin-top: 4px;
   }
@@ -253,7 +253,7 @@
     border-radius: 16px;
     padding: 15px 18px;
     margin-bottom: 20px;
-    font-size: 15px;
+    font-size: calc(15px * var(--z, 1));
     line-height: 1.6;
     color: #1e3a8a;
   }
@@ -280,7 +280,7 @@
     display: inline-block;
     background: #dbeafe;
     color: #1d4ed8;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--z, 1));
     font-weight: 800;
     padding: 4px 11px;
     border-radius: 12px;
@@ -288,7 +288,7 @@
   }
 
   .ex-title {
-    font-size: 17.5px;
+    font-size: calc(17.5px * var(--z, 1));
     font-weight: 700;
     color: #0f172a;
     line-height: 1.55;
@@ -308,7 +308,7 @@
     border: 2px solid #cbd5e1;
     border-radius: 10px;
     padding: 9px 16px;
-    font-size: 14px;
+    font-size: calc(14px * var(--z, 1));
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
@@ -348,7 +348,7 @@
     border-radius: 0 12px 12px 0;
     padding: 16px 20px;
     margin-top: 14px;
-    font-size: 16px;
+    font-size: calc(16px * var(--z, 1));
     line-height: 1.65;
     animation: fadeIn 0.2s ease;
   }
@@ -364,7 +364,7 @@
     border: 2px solid #cbd5e1;
     border-radius: 11px;
     background: white;
-    font-size: 15px;
+    font-size: calc(15px * var(--z, 1));
     font-weight: 600;
     color: #1e293b;
     cursor: pointer;
@@ -388,7 +388,7 @@
     align-items: center;
     justify-content: center;
     font-weight: 800;
-    font-size: 13px;
+    font-size: calc(13px * var(--z, 1));
     flex-shrink: 0;
   }
 
@@ -397,7 +397,7 @@
     width: 100%;
     border-collapse: collapse;
     margin-top: 10px;
-    font-size: 15px;
+    font-size: calc(15px * var(--z, 1));
   }
 
   .tf-table th, .tf-table td {
@@ -610,7 +610,7 @@
     border: none;
     padding: 13px 22px;
     border-radius: 13px;
-    font-size: 15.5px;
+    font-size: calc(15.5px * var(--z, 1));
     font-weight: 800;
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
@@ -619,6 +619,43 @@
     align-items: center;
     gap: 8px;
   }
+
+
+  /* === TABLET REFLOW ZOOM & SPOTLIGHT NOTE-COPYING ENGINE === */
+  :root { --z: 1; --spot-z: 1.35; }
+  body { overflow-x: hidden; }
+  sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+  sup { top: -0.45em; }
+  sub { bottom: -0.26em; }
+  header { flex-wrap: wrap; }
+  main { max-width: min(100%, calc(1220px * var(--z, 1))) !important; font-size: calc(16px * var(--z, 1)); }
+  .card { overflow-wrap: break-word; word-wrap: break-word; }
+  .unit-chain { flex-wrap: wrap !important; row-gap: 10px !important; }
+  .unit-box { flex: 1 1 auto; }
+
+  .zoom-bar { display: inline-flex; align-items: center; gap: 6px; background: rgba(15,23,42,0.32); border: 1.5px solid rgba(255,255,255,0.38); padding: 5px 10px; border-radius: 999px; }
+  .zoom-label { font-size: 12.5px; font-weight: 700; color: #f0f9ff; white-space: nowrap; }
+  .zoom-btn { background: #ffffff; color: #0f172a; border: none; border-radius: 8px; padding: 4px 11px; font-size: 13.5px; font-weight: 900; cursor: pointer; touch-action: manipulation; }
+  .zoom-btn:active { transform: scale(0.95); }
+  .zoom-val { background: transparent; color: #fde047; border: 1px dashed rgba(253,224,71,0.65); border-radius: 8px; padding: 3px 9px; font-size: 13px; font-weight: 800; cursor: pointer; min-width: 50px; text-align: center; }
+
+  .btn-spotlight { background: #eef2ff; color: #3730a3; border: 1.5px solid #c7d2fe; padding: 6px 12px; border-radius: 9px; font-size: 13px !important; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; touch-action: manipulation; white-space: nowrap; }
+  .btn-spotlight:hover { background: #e0e7ff; border-color: #818cf8; }
+  .block-top-actions { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+
+  #spotlight-modal { display: none; position: fixed; inset: 0; z-index: 9600; background: rgba(15,23,42,0.85); backdrop-filter: blur(4px); padding: 14px; align-items: center; justify-content: center; }
+  #spotlight-modal.open { display: flex; }
+  .spotlight-sheet { background: #ffffff; width: 96vw; max-width: 1360px; max-height: 93vh; border-radius: 22px; box-shadow: 0 25px 60px rgba(0,0,0,0.45); display: flex; flex-direction: column; overflow: hidden; border: 2px solid #93c5fd; }
+  .spotlight-bar { background: linear-gradient(135deg, #0f172a, #1d4ed8); color: white; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .spotlight-bar-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .spotlight-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .spot-btn { background: rgba(255,255,255,0.18); color: white; border: 1.5px solid rgba(255,255,255,0.4); padding: 7px 14px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+  .spot-btn.hint-ctl { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+  .spot-btn.primary { background: #fde047; color: #0f172a; border-color: #facc15; }
+  .spot-btn.close { background: #ef4444; color: white; border-color: #f87171; }
+  .spotlight-body { padding: 28px 30px; overflow-y: auto; flex: 1; --z: var(--spot-z, 1.35); font-size: calc(16px * var(--z, 1.35)); overflow-wrap: break-word; word-wrap: break-word; }
+  .spotlight-body .ex-card, .spotlight-body .formula-hero, .spotlight-body .golden-box, .spotlight-body .unit-chain-container, .spotlight-body .unit-panel, .spotlight-body .triangle-box, .spotlight-body .method-box, .spotlight-body .sim-panel, .spotlight-body .sim-card { margin: 0; box-shadow: none; }
+
 </style>
 </head>
 <body>
@@ -632,6 +669,23 @@
 <div id="snip-overlay"></div>
 <div id="snip-rect"></div>
 
+<div id="spotlight-modal" onclick="if(event.target===this) closeSpotlight()">
+  <div class="spotlight-sheet">
+    <div class="spotlight-bar">
+      <div class="spotlight-bar-title">🔍 CHẾ ĐỘ PHÓNG TO RÕ NÉT (TỰ ĐỘNG XUỐNG DÒNG)</div>
+      <div class="spotlight-controls">
+        <button type="button" class="spot-btn" onclick="changeSpotScale(-0.15)">A&minus;</button>
+        <span id="spot-scale-label" style="font-weight:900; color:#fde047; min-width:52px; text-align:center;">135%</span>
+        <button type="button" class="spot-btn" onclick="changeSpotScale(0.15)">A+</button>
+        <button type="button" class="spot-btn hint-ctl" id="spot-hint-btn" style="display:none;" onclick="toggleSpotHint()">💡 Hiện / Ẩn gợi ý</button>
+        <button type="button" class="spot-btn primary" id="spot-sol-btn" style="display:none;" onclick="toggleSpotSolution()">👁️ Hiện / Ẩn lời giải</button>
+        <button type="button" class="spot-btn close" onclick="closeSpotlight()">✖ Thu nhỏ lại</button>
+      </div>
+    </div>
+    <div class="spotlight-body" id="spotlight-body"></div>
+  </div>
+</div>
+
 <!-- STICKY HEADER & NAVIGATION TABS -->
 <div class="sticky-top-shell">
   <header>
@@ -639,7 +693,7 @@
       <h1><span>📚</span> LUYỆN TẬP TỔNG HỢP: KHỐI LƯỢNG RIÊNG & THỰC HÀNH ĐO</h1>
       <p>Khoa học tự nhiên 8 &mdash; Hệ thống hóa các dạng toán trọng tâm Bài 13 & Bài 14</p>
     </div>
-    <button class="quick-ref-btn" onclick="toggleDensityDrawer()">📋 Bảng tra cứu KLR nhanh</button>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><div class="zoom-bar"><span class="zoom-label">🔍 Cỡ chữ:</span><button type="button" class="zoom-btn" onclick="changePageScale(-1)">A&minus;</button><button type="button" class="zoom-val" id="page-scale-label" onclick="resetPageScale()">100%</button><button type="button" class="zoom-btn" onclick="changePageScale(1)">A+</button></div><button class="quick-ref-btn" onclick="toggleDensityDrawer()">📋 Bảng tra cứu KLR nhanh</button></div>
   </header>
 
   <!-- COLLAPSIBLE QUICK DENSITY LOOKUP BAR -->
@@ -1162,7 +1216,7 @@
       <!-- ĐỒNG HỒ ĐẾM NGƯỢC -->
       <div class="timer-bar">
         <div>
-          <div style="font-size:12.5px; opacity:0.85; font-weight:700;">ĐỒNG HỒ LÀM BÀI TRÊN LỚP</div>
+          <div style="font-size:calc(12.5px * var(--z, 1)); opacity:0.85; font-weight:700;">ĐỒNG HỒ LÀM BÀI TRÊN LỚP</div>
           <div class="clock-digits" id="test-clock">25:00</div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1173,15 +1227,15 @@
       </div>
 
       <!-- PHẦN I: TRẮC NGHIỆM 6 CÂU (3 ĐIỂM) -->
-      <h3 style="color:#1e3a8a; font-size:18px; margin-bottom:12px;">Phần I. Trắc nghiệm nhiều lựa chọn (3,0 điểm &mdash; mỗi câu 0,5 điểm)</h3>
+      <h3 style="color:#1e3a8a; font-size:calc(18px * var(--z, 1)); margin-bottom:12px;">Phần I. Trắc nghiệm nhiều lựa chọn (3,0 điểm &mdash; mỗi câu 0,5 điểm)</h3>
       <div id="minitest-mc-container"></div>
 
       <hr style="margin: 24px 0; border: none; border-top: 2px dashed #cbd5e1;">
 
       <!-- PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (2 ĐIỂM) -->
-      <h3 style="color:#1e3a8a; font-size:18px; margin-bottom:12px;">Phần II. Câu trắc nghiệm Đúng / Sai (2,0 điểm)</h3>
+      <h3 style="color:#1e3a8a; font-size:calc(18px * var(--z, 1)); margin-bottom:12px;">Phần II. Câu trắc nghiệm Đúng / Sai (2,0 điểm)</h3>
       <div class="ex-card" style="background:#f8fafc;">
-        <div class="ex-title" style="font-size:16.5px;">
+        <div class="ex-title" style="font-size:calc(16.5px * var(--z, 1));">
           Một nhóm thực hiện đo khối lượng riêng của một viên đá cuội không thấm nước bằng cân điện tử và bình chia độ. Xét tính Đúng / Sai của các nhận định sau:
         </div>
         <table class="tf-table">
@@ -1223,7 +1277,7 @@
       <hr style="margin: 24px 0; border: none; border-top: 2px dashed #cbd5e1;">
 
       <!-- PHẦN III: TỰ LUẬN NGẮN (5 ĐIỂM) -->
-      <h3 style="color:#1e3a8a; font-size:18px; margin-bottom:12px;">Phần III. Tự luận tính toán (5,0 điểm)</h3>
+      <h3 style="color:#1e3a8a; font-size:calc(18px * var(--z, 1)); margin-bottom:12px;">Phần III. Tự luận tính toán (5,0 điểm)</h3>
 
       <div class="ex-card" id="b2-card-17">
         <span class="ex-badge">Câu tự luận 1 (2,0 điểm)</span>
@@ -1293,8 +1347,8 @@
 
       <div style="background:#fdf4ff; border:2px solid #c084fc; border-radius:16px; padding:18px 22px; display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between;">
         <div style="flex:1; min-width:280px;">
-          <h4 style="color:#6b21a8; font-size:16px; margin-bottom:8px;">🎯 ĐƯỜNG LINK BÀI TẬP TỔNG HỢP BUỔI 2</h4>
-          <p style="font-size:15px; color:#581c87; margin-bottom:14px; line-height:1.55;">
+          <h4 style="color:#6b21a8; font-size:calc(16px * var(--z, 1)); margin-bottom:8px;">🎯 ĐƯỜNG LINK BÀI TẬP TỔNG HỢP BUỔI 2</h4>
+          <p style="font-size:calc(15px * var(--z, 1)); color:#581c87; margin-bottom:14px; line-height:1.55;">
             Ngân hàng câu hỏi vận dụng tổng hợp Bài 13 & Bài 14 (bài toán rỗng/đặc, tỉ lệ cùng m / cùng V, bình chia độ, cân trừ bì, nước đá đông đặc...) tự động đảo đề mỗi lượt làm.
           </p>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
@@ -1302,12 +1356,12 @@
             <button class="btn-submit" onclick="copyZaloBuoi2()">📋 Sao chép tin nhắn gửi nhóm Zalo</button>
           </div>
         </div>
-        <div style="background:white; padding:10px; border-radius:14px; border:2px solid #e9d5ff; text-align:center;"><svg style="width:136px; height:136px; display:block;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#000000" d="M2 2.5h7m1 0h1m2 0h1m2 0h5m4 0h1m2 0h7M2 3.5h1m5 0h1m2 0h2m1 0h1m3 0h1m1 0h4m4 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m3 0h2m1 0h1m1 0h3m1 0h6m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m3 0h2m2 0h3m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m6 0h1m1 0h1m2 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h1m1 0h2m4 0h2m1 0h4m1 0h1m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h1m3 0h1m1 0h8m1 0h2M2 10.5h1m3 0h1m1 0h7m1 0h1m2 0h1m2 0h4m1 0h5m2 0h1M2 11.5h3m1 0h2m2 0h2m3 0h4m1 0h1m1 0h2m1 0h1m1 0h1m3 0h2M2 12.5h4m1 0h2m1 0h1m2 0h1m3 0h4m2 0h1m1 0h1m5 0h1m1 0h1M2 13.5h1m2 0h1m3 0h1m6 0h1m2 0h1m1 0h1m1 0h1m1 0h3M3 14.5h1m4 0h1m1 0h8m1 0h1m1 0h4m1 0h1m1 0h1m1 0h2m1 0h1M2 15.5h1m1 0h3m6 0h3m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2M2 16.5h2m1 0h1m2 0h3m1 0h5m1 0h2m5 0h4m2 0h1m1 0h1M2 17.5h2m1 0h1m5 0h2m1 0h1m1 0h1m2 0h3m1 0h2m2 0h2m1 0h1M2 18.5h1m3 0h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m2 0h1M3 19.5h2m4 0h5m3 0h1m1 0h1m2 0h1m2 0h1m1 0h1m3 0h3M3 20.5h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h5m3 0h2m1 0h3m1 0h1m1 0h1M6 21.5h1m2 0h1m1 0h6m1 0h3m2 0h2m1 0h2m1 0h1m3 0h2M2 22.5h1m1 0h6m5 0h2m1 0h2m1 0h1m1 0h4m1 0h1m1 0h2m1 0h1M2 23.5h1m1 0h2m1 0h1m2 0h6m4 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1M4 24.5h1m2 0h2m2 0h2m1 0h1m1 0h2m1 0h2m1 0h1m2 0h4m1 0h4M4 25.5h1m1 0h2m1 0h3m1 0h1m1 0h1m1 0h3m3 0h1m2 0h2m3 0h1M2 26.5h4m2 0h1m1 0h2m2 0h1m4 0h1m3 0h1m1 0h7m1 0h1M10 27.5h1m3 0h1m1 0h5m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2M2 28.5h7m1 0h2m2 0h1m2 0h1m1 0h2m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1M2 29.5h1m5 0h1m8 0h1m1 0h1m2 0h2m2 0h1m3 0h1m2 0h2M2 30.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m4 0h5m1 0h6M2 31.5h1m1 0h3m1 0h1m3 0h1m2 0h2m1 0h3m4 0h2m1 0h3M2 32.5h1m1 0h3m1 0h1m5 0h1m1 0h1m1 0h2m2 0h4m2 0h4M2 33.5h1m5 0h1m6 0h2m2 0h1m1 0h3m1 0h3m3 0h1M2 34.5h7m1 0h2m1 0h1m2 0h4m3 0h1m2 0h1m1 0h1m5 0h1"/></svg><span style="font-size:11.5px; font-weight:700; color:#6b21a8; margin-top:4px; display:block;">Quét làm BTVN Buổi 2</span></div>
+        <div style="background:white; padding:10px; border-radius:14px; border:2px solid #e9d5ff; text-align:center;"><svg style="width:136px; height:136px; display:block;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#000000" d="M2 2.5h7m1 0h1m2 0h1m2 0h5m4 0h1m2 0h7M2 3.5h1m5 0h1m2 0h2m1 0h1m3 0h1m1 0h4m4 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m3 0h2m1 0h1m1 0h3m1 0h6m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m3 0h2m2 0h3m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m6 0h1m1 0h1m2 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h1m1 0h2m4 0h2m1 0h4m1 0h1m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h1m3 0h1m1 0h8m1 0h2M2 10.5h1m3 0h1m1 0h7m1 0h1m2 0h1m2 0h4m1 0h5m2 0h1M2 11.5h3m1 0h2m2 0h2m3 0h4m1 0h1m1 0h2m1 0h1m1 0h1m3 0h2M2 12.5h4m1 0h2m1 0h1m2 0h1m3 0h4m2 0h1m1 0h1m5 0h1m1 0h1M2 13.5h1m2 0h1m3 0h1m6 0h1m2 0h1m1 0h1m1 0h1m1 0h3M3 14.5h1m4 0h1m1 0h8m1 0h1m1 0h4m1 0h1m1 0h1m1 0h2m1 0h1M2 15.5h1m1 0h3m6 0h3m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2M2 16.5h2m1 0h1m2 0h3m1 0h5m1 0h2m5 0h4m2 0h1m1 0h1M2 17.5h2m1 0h1m5 0h2m1 0h1m1 0h1m2 0h3m1 0h2m2 0h2m1 0h1M2 18.5h1m3 0h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m2 0h1M3 19.5h2m4 0h5m3 0h1m1 0h1m2 0h1m2 0h1m1 0h1m3 0h3M3 20.5h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h5m3 0h2m1 0h3m1 0h1m1 0h1M6 21.5h1m2 0h1m1 0h6m1 0h3m2 0h2m1 0h2m1 0h1m3 0h2M2 22.5h1m1 0h6m5 0h2m1 0h2m1 0h1m1 0h4m1 0h1m1 0h2m1 0h1M2 23.5h1m1 0h2m1 0h1m2 0h6m4 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1M4 24.5h1m2 0h2m2 0h2m1 0h1m1 0h2m1 0h2m1 0h1m2 0h4m1 0h4M4 25.5h1m1 0h2m1 0h3m1 0h1m1 0h1m1 0h3m3 0h1m2 0h2m3 0h1M2 26.5h4m2 0h1m1 0h2m2 0h1m4 0h1m3 0h1m1 0h7m1 0h1M10 27.5h1m3 0h1m1 0h5m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2M2 28.5h7m1 0h2m2 0h1m2 0h1m1 0h2m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1M2 29.5h1m5 0h1m8 0h1m1 0h1m2 0h2m2 0h1m3 0h1m2 0h2M2 30.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m4 0h5m1 0h6M2 31.5h1m1 0h3m1 0h1m3 0h1m2 0h2m1 0h3m4 0h2m1 0h3M2 32.5h1m1 0h3m1 0h1m5 0h1m1 0h1m1 0h2m2 0h4m2 0h4M2 33.5h1m5 0h1m6 0h2m2 0h1m1 0h3m1 0h3m3 0h1M2 34.5h7m1 0h2m1 0h1m2 0h4m3 0h1m2 0h1m1 0h1m5 0h1"/></svg><span style="font-size:calc(11.5px * var(--z, 1)); font-weight:700; color:#6b21a8; margin-top:4px; display:block;">Quét làm BTVN Buổi 2</span></div>
       </div>
 
       <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:14px; padding:20px; margin-top:20px;">
-        <h3 style="font-size:16.5px; color:#1e3a8a; margin-bottom:10px;">Mẫu tin nhắn gửi Zalo cuối Buổi 2:</h3>
-        <textarea id="zalo-b2-box" style="width:100%; height:180px; padding:14px; border:2px solid #cbd5e1; border-radius:10px; font-size:14.5px; line-height:1.55; outline:none;">Cô gửi các bạn bài tập luyện tập tổng hợp Buổi 2 chuyên đề Khối lượng riêng (Bài 13 & 14 KHTN 8):
+        <h3 style="font-size:calc(16.5px * var(--z, 1)); color:#1e3a8a; margin-bottom:10px;">Mẫu tin nhắn gửi Zalo cuối Buổi 2:</h3>
+        <textarea id="zalo-b2-box" style="width:100%; height:180px; padding:14px; border:2px solid #cbd5e1; border-radius:10px; font-size:calc(14.5px * var(--z, 1)); line-height:1.55; outline:none;">Cô gửi các bạn bài tập luyện tập tổng hợp Buổi 2 chuyên đề Khối lượng riêng (Bài 13 & 14 KHTN 8):
 🔗 Link làm bài: https://manduong1502.github.io/khtn8-game/klr-buoi2.html
 
 Yêu cầu về nhà:
@@ -1842,14 +1896,14 @@ const WARMUP_DATA = [
       "1 kg sắt có thể tích lớn hơn 1 kg bông"
     ],
     ans: 1,
-    exp: "Cùng khối lượng m = 1 kg, nhưng vì D_bông << D_sắt nên V_bông = m/D rất lớn so với V_sắt!"
+    exp: "Cùng khối lượng m = 1 kg, nhưng vì D<sub>bông</sub> << D<sub>sắt</sub> nên V<sub>bông</sub> = m/D rất lớn so với V<sub>sắt</sub>!"
   },
   {
     q: "Câu 4. Hai thỏi đặc có kích thước giống hệt nhau: một thỏi bằng đồng (D = 8,9 g/cm³) và một thỏi bằng nhôm (D = 2,7 g/cm³). So sánh khối lượng của chúng:",
     opts: [
       "Thỏi nhôm nặng hơn thỏi đồng",
       "Hai thỏi nặng bằng nhau vì cùng thể tích",
-      "Thỏi đồng có khối lượng lớn hơn thỏi nhôm (vì cùng V mà D_đồng > D_nhôm)",
+      "Thỏi đồng có khối lượng lớn hơn thỏi nhôm (vì cùng V mà D<sub>đồng</sub> > D<sub>nhôm</sub>)",
       "Không đủ dữ kiện để so sánh"
     ],
     ans: 2,
@@ -1886,7 +1940,7 @@ const WARMUP_DATA = [
       "Tăng lên 10%"
     ],
     ans: 0,
-    exp: "m không đổi, V tăng ⇒ D_đá < D_nước (khoảng 900 kg/m³ < 1 000 kg/m³), nhờ vậy viên đá luôn nổi trong cốc nước giải khát!"
+    exp: "m không đổi, V tăng ⇒ D<sub>đá</sub> < D<sub>nước</sub> (khoảng 900 kg/m³ < 1 000 kg/m³), nhờ vậy viên đá luôn nổi trong cốc nước giải khát!"
   },
   {
     q: "Câu 8. Hai chai nhựa giống hệt nhau có cùng dung tích 1 Lít: Chai A đựng đầy nước tinh khiết (D = 1 000 kg/m³), Chai B đựng đầy dầu ăn (D = 800 kg/m³). Khối lượng chất lỏng trong hai chai lần lượt là:",
@@ -1914,7 +1968,7 @@ const WARMUP_DATA = [
       "Khối lượng m nhỏ hơn 1 kg"
     ],
     ans: 0,
-    exp: "Nếu vật rỗng thì V_ngoài lớn hơn thể tích đồng thực tế nên tỉ số m / V_ngoài < 8,9 g/cm³."
+    exp: "Nếu vật rỗng thì V<sub>ngoài</sub> lớn hơn thể tích đồng thực tế nên tỉ số m / V<sub>ngoài</sub> < 8,9 g/cm³."
   },
   {
     q: "Câu 11. Trong thí nghiệm đo KLR hòn sỏi bằng bình chia độ, nếu có nhiều bọt khí to bám quanh hòn sỏi dưới nước mà không gõ nhẹ cho thoát hết ra thì kết quả đo sẽ bị ảnh hưởng thế nào?",
@@ -1942,10 +1996,10 @@ const WARMUP_DATA = [
     q: "Câu 13. Một chiếc can rỗng nặng 200 g. Đổ vào can 2 Lít rượu (D = 0,8 g/mL) thì tổng khối lượng cả can và rượu là:",
     opts: ["1 600 g", "1 800 g (1,8 kg)", "2 200 g", "1 400 g"],
     ans: 1,
-    exp: "Khối lượng rượu: m_rượu = 0,8 × 2 000 mL = 1 600 g. Tổng khối lượng cả can: 1 600 + 200 = 1 800 g = 1,8 kg."
+    exp: "Khối lượng rượu: m<sub>rượu</sub> = 0,8 × 2 000 mL = 1 600 g. Tổng khối lượng cả can: 1 600 + 200 = 1 800 g = 1,8 kg."
   },
   {
-    q: "Câu 14. Một vật bằng chì nặng 226 g (biết D_chì = 11,3 g/cm³). Khi thả chìm hoàn toàn vào bình chia độ đang có 100 mL nước thì mực nước dâng lên tới vạch:",
+    q: "Câu 14. Một vật bằng chì nặng 226 g (biết D<sub>chì</sub> = 11,3 g/cm³). Khi thả chìm hoàn toàn vào bình chia độ đang có 100 mL nước thì mực nước dâng lên tới vạch:",
     opts: ["111,3 mL", "120 mL", "122,6 mL", "80 mL"],
     ans: 1,
     exp: "Thể tích vật chì: V = m / D = 226 / 11,3 = 20 cm³ = 20 mL. Mực nước mới V₂ = 100 + 20 = 120 mL!"
@@ -2034,8 +2088,8 @@ const MINITEST_MC = [
   { q: "Câu 1. Đổi đơn vị: 0,85 g/cm³ bằng bao nhiêu kg/m³?", opts: ["85 kg/m³", "850 kg/m³", "8 500 kg/m³", "0,00085 kg/m³"], ans: 1, exp: "0,85 × 1 000 = 850 kg/m³." },
   { q: "Câu 2. Một vật có khối lượng m = 540 g và thể tích V = 200 cm³. Khối lượng riêng của vật là:", opts: ["2,7 g/cm³", "0,37 g/cm³", "27 g/cm³", "108 000 g/cm³"], ans: 0, exp: "D = 540 / 200 = 2,7 g/cm³." },
   { q: "Câu 3. Biết KLR của sắt là 7 800 kg/m³. Thể tích của một dầm sắt đặc nặng 390 kg là:", opts: ["0,5 m³", "0,05 m³", "20 m³", "5 L"], ans: 1, exp: "V = m / D = 390 / 7 800 = 0,05 m³ (= 50 L)." },
-  { q: "Câu 4. Khi rót 500 mL nước tinh khiết (D = 1 g/mL) vào một cốc rỗng nặng 90 g thì cân chỉ giá trị là:", opts: ["500 g", "410 g", "590 g", "509 g"], ans: 2, exp: "m_nước = 500 g ⇒ m_tổng = 500 + 90 = 590 g." },
-  { q: "Câu 5. Hai quả cầu đặc bằng bạc (10,5 g/cm³) và chì (11,3 g/cm³) có cùng thể tích 10 cm³. Quả cầu chì nặng hơn quả cầu bạc bao nhiêu gam?", opts: ["0,8 g", "8 g", "80 g", "218 g"], ans: 1, exp: "m_chì = 113 g; m_bạc = 105 g ⇒ Chênh lệch: 113 - 105 = 8 g." },
+  { q: "Câu 4. Khi rót 500 mL nước tinh khiết (D = 1 g/mL) vào một cốc rỗng nặng 90 g thì cân chỉ giá trị là:", opts: ["500 g", "410 g", "590 g", "509 g"], ans: 2, exp: "m<sub>nước</sub> = 500 g ⇒ m<sub>tổng</sub> = 500 + 90 = 590 g." },
+  { q: "Câu 5. Hai quả cầu đặc bằng bạc (10,5 g/cm³) và chì (11,3 g/cm³) có cùng thể tích 10 cm³. Quả cầu chì nặng hơn quả cầu bạc bao nhiêu gam?", opts: ["0,8 g", "8 g", "80 g", "218 g"], ans: 1, exp: "m<sub>chì</sub> = 113 g; m<sub>bạc</sub> = 105 g ⇒ Chênh lệch: 113 - 105 = 8 g." },
   { q: "Câu 6. Dụng cụ cần thiết để đo KLR của một khối gỗ hình hộp chữ nhật là:", opts: ["Lực kế và bình tràn", "Cân điện tử và thước thẳng có vạch chia", "Nhiệt kế và bình chia độ", "Chỉ cần một chiếc cân"], ans: 1, exp: "Cân đo m, thước thẳng đo 3 kích thước a, b, c để tính V = a·b·c." }
 ];
 
@@ -2177,6 +2231,213 @@ window.addEventListener('DOMContentLoaded', () => {
   renderWarmupQuiz();
   renderMiniTestMC();
 });
+
+
+// === TABLET REFLOW ZOOM & FULLSCREEN SPOTLIGHT ENGINE ===
+const PAGE_SCALES = [85, 100, 115, 130, 145, 165, 185];
+let pageScaleIdx = 1;
+let spotScale = 1.35;
+
+function applyPageScale() {
+  const pct = PAGE_SCALES[pageScaleIdx];
+  document.documentElement.style.setProperty('--z', (pct / 100).toFixed(2));
+  const lbl = document.getElementById('page-scale-label');
+  if (lbl) lbl.innerText = pct + '%';
+  if (typeof WB_REGISTRY !== 'undefined') {
+    setTimeout(() => Object.keys(WB_REGISTRY).forEach(id => resizeWB(id)), 45);
+  }
+}
+function changePageScale(dir) {
+  pageScaleIdx = Math.max(0, Math.min(PAGE_SCALES.length - 1, pageScaleIdx + dir));
+  applyPageScale();
+}
+function resetPageScale() {
+  pageScaleIdx = 1;
+  applyPageScale();
+}
+
+function attachSpotlightButtons() {
+  // 1. Key theory / formula / unit / simulation / rule containers
+  const blockSel = '.unit-chain-container, .unit-panel, .golden-box, .formula-hero, .triangle-box, .method-box, .sim-panel, .sim-card, .rule-cards-3, .signs-grid';
+  document.querySelectorAll(blockSel).forEach(blk => {
+    if (blk.closest('#tab-hw')) return;
+    if (blk.parentElement && blk.parentElement.closest('.unit-chain-container, .sim-panel, .sim-card') && blk.classList.contains('golden-box')) {
+      // still allow golden-box to have its own spotlight if desired, or skip duplicate nested
+    }
+    if (blk.querySelector(':scope > .block-top-actions')) return;
+    const bar = document.createElement('div');
+    bar.className = 'block-top-actions';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn-spotlight';
+    b.innerHTML = '🔍 Phóng to khung này';
+    b.onclick = () => openSpotlight(blk);
+    bar.appendChild(b);
+    blk.insertBefore(bar, blk.firstChild);
+  });
+
+  // 2. Standalone callout boxes inside .card (e.g. border-left theory boxes & standalone SVG/tables)
+  document.querySelectorAll('.card > div, .card > table.compare-table, .card > table.data-table').forEach(el => {
+    if (el.closest('#tab-hw')) return;
+    if (el.id && el.id.startsWith('wb-')) return;
+    if (el.classList.contains('section-header') || el.classList.contains('smart-wb-wrapper') || el.classList.contains('timer-bar')) return;
+    if (el.matches(blockSel) || el.classList.contains('ex-card')) return;
+    if (el.tagName === 'TABLE') {
+      if (el.previousElementSibling && el.previousElementSibling.classList.contains('table-spot-bar')) return;
+      const bar = document.createElement('div');
+      bar.className = 'block-top-actions table-spot-bar';
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn-spotlight';
+      b.innerHTML = '🔍 Phóng to bảng này';
+      b.onclick = () => openSpotlight(el);
+      bar.appendChild(b);
+      el.parentNode.insertBefore(bar, el);
+      return;
+    }
+    const st = el.getAttribute('style') || '';
+    if ((st.includes('border-left') || st.includes('border:') || st.includes('border :')) && !el.querySelector('.btn-spotlight')) {
+      const bar = document.createElement('div');
+      bar.className = 'block-top-actions';
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn-spotlight';
+      b.innerHTML = '🔍 Phóng to khung này';
+      b.onclick = () => openSpotlight(el);
+      bar.appendChild(b);
+      el.insertBefore(bar, el.firstChild);
+    }
+  });
+
+  // 3. Every exercise / quiz card (.ex-card)
+  document.querySelectorAll('.ex-card').forEach(card => {
+    if (card.querySelector('.btn-spotlight')) return;
+    const row = card.querySelector('.ex-btn-row');
+    const ansBtn = card.querySelector('.ans-toggle-btn');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-spotlight';
+    btn.innerHTML = row || ansBtn ? '🔍 Phóng to chép bài' : '🔍 Phóng to';
+    btn.onclick = () => openSpotlight(card);
+    if (row) {
+      row.appendChild(btn);
+    } else if (ansBtn) {
+      ansBtn.insertAdjacentElement('afterend', btn);
+      btn.style.marginLeft = '8px';
+    } else {
+      const titleEl = card.querySelector('.ex-title');
+      if (titleEl && !card.querySelector('.ex-badge')) {
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'display:flex; justify-content:space-between; align-items:flex-start; gap:10px;';
+        titleEl.parentNode.insertBefore(wrap, titleEl);
+        titleEl.style.flex = '1';
+        wrap.appendChild(titleEl);
+        wrap.appendChild(btn);
+      } else {
+        const bar = document.createElement('div');
+        bar.className = 'block-top-actions';
+        bar.appendChild(btn);
+        card.insertBefore(bar, card.firstChild);
+      }
+    }
+  });
+}
+
+function openSpotlight(sourceEl) {
+  if (!sourceEl) return;
+  const body = document.getElementById('spotlight-body');
+  body.innerHTML = '';
+  const clone = sourceEl.cloneNode(true);
+  clone.querySelectorAll('.smart-wb-wrapper, [id$="-wrap"], .wb-toggle-btn, .ans-toggle-btn, .hint-btn, .btn-spotlight, .block-top-actions, .btn-action-soft, .btn-reset').forEach(el => el.remove());
+
+  const srcCanvases = sourceEl.querySelectorAll('canvas');
+  const dstCanvases = clone.querySelectorAll('canvas');
+  srcCanvases.forEach((sc, i) => {
+    if (dstCanvases[i] && sc.width > 0 && sc.height > 0) {
+      dstCanvases[i].width = sc.width;
+      dstCanvases[i].height = sc.height;
+      dstCanvases[i].getContext('2d').drawImage(sc, 0, 0);
+    }
+  });
+
+  const hint = clone.querySelector('.hint-strip');
+  const hintBtn = document.getElementById('spot-hint-btn');
+  if (hint) {
+    hintBtn.style.display = 'inline-block';
+    const srcHint = sourceEl.querySelector('.hint-strip');
+    hint.style.display = (srcHint && srcHint.style.display === 'block') ? 'block' : 'none';
+    hintBtn.innerHTML = hint.style.display === 'block' ? '🙈 Ẩn gợi ý' : '💡 Hiện gợi ý';
+  } else {
+    hintBtn.style.display = 'none';
+  }
+
+  const sol = clone.querySelector('.solution-box');
+  const solBtn = document.getElementById('spot-sol-btn');
+  if (sol) {
+    solBtn.style.display = 'inline-block';
+    sol.style.display = 'block';
+    solBtn.innerHTML = '🙈 Ẩn lời giải';
+  } else {
+    solBtn.style.display = 'none';
+  }
+
+  body.appendChild(clone);
+  document.documentElement.style.setProperty('--spot-z', spotScale.toFixed(2));
+  document.getElementById('spot-scale-label').innerText = Math.round(spotScale * 100) + '%';
+  document.getElementById('spotlight-modal').classList.add('open');
+}
+
+function toggleSpotHint() {
+  const hint = document.querySelector('#spotlight-body .hint-strip');
+  const btn = document.getElementById('spot-hint-btn');
+  if (!hint) return;
+  if (hint.style.display === 'none') {
+    hint.style.display = 'block';
+    btn.innerHTML = '🙈 Ẩn gợi ý';
+  } else {
+    hint.style.display = 'none';
+    btn.innerHTML = '💡 Hiện gợi ý';
+  }
+}
+
+function toggleSpotSolution() {
+  const sol = document.querySelector('#spotlight-body .solution-box');
+  const btn = document.getElementById('spot-sol-btn');
+  if (!sol) return;
+  if (sol.style.display === 'none') {
+    sol.style.display = 'block';
+    btn.innerHTML = '🙈 Ẩn lời giải';
+  } else {
+    sol.style.display = 'none';
+    btn.innerHTML = '👁️ Hiện lời giải';
+  }
+}
+
+function changeSpotScale(delta) {
+  spotScale = Math.max(0.95, Math.min(2.25, spotScale + delta));
+  document.documentElement.style.setProperty('--spot-z', spotScale.toFixed(2));
+  document.getElementById('spot-scale-label').innerText = Math.round(spotScale * 100) + '%';
+}
+
+function closeSpotlight() {
+  document.getElementById('spotlight-modal').classList.remove('open');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    attachSpotlightButtons();
+    const mainEl = document.querySelector('main');
+    if (mainEl && window.MutationObserver) {
+      let raf = null;
+      const obs = new MutationObserver(() => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => { raf = null; attachSpotlightButtons(); });
+      });
+      obs.observe(mainEl, { childList: true, subtree: true });
+    }
+  }, 60);
+});
+
 </script>
 
 </body>
