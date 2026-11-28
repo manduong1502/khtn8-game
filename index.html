@@ -130,7 +130,7 @@
 
   .input-group label {
     display: block;
-    font-size: 13px;
+    font-size: calc(13px * var(--z, 1));
     font-weight: 700;
     color: var(--text-muted);
     margin-bottom: 6px;
@@ -142,7 +142,7 @@
     padding: 12px 16px;
     border: 2px solid #cbd5e1;
     border-radius: 14px;
-    font-size: 15px;
+    font-size: calc(15px * var(--z, 1));
     outline: none;
     transition: border 0.2s;
   }
@@ -177,17 +177,17 @@
   }
 
   .mode-icon {
-    font-size: 26px;
+    font-size: calc(26px * var(--z, 1));
   }
 
   .mode-title {
     font-weight: 700;
-    font-size: 15px;
+    font-size: calc(15px * var(--z, 1));
     color: var(--dark);
   }
 
   .mode-desc {
-    font-size: 12px;
+    font-size: calc(12px * var(--z, 1));
     color: var(--text-muted);
   }
 
@@ -199,7 +199,7 @@
     color: white;
     border: none;
     border-radius: 16px;
-    font-size: 16px;
+    font-size: calc(16px * var(--z, 1));
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s;
@@ -216,7 +216,7 @@
     display: inline-block;
     background: #ede9fe;
     color: var(--primary);
-    font-size: 12px;
+    font-size: calc(12px * var(--z, 1));
     font-weight: 700;
     padding: 4px 10px;
     border-radius: 20px;
@@ -224,7 +224,7 @@
   }
 
   .question-text {
-    font-size: 16.5px;
+    font-size: calc(16.5px * var(--z, 1));
     font-weight: 700;
     color: var(--dark);
     line-height: 1.45;
@@ -246,7 +246,7 @@
     border: 2px solid #e2e8f0;
     border-radius: 14px;
     background: #ffffff;
-    font-size: 14.5px;
+    font-size: calc(14.5px * var(--z, 1));
     color: var(--text);
     cursor: pointer;
     text-align: left;
@@ -268,7 +268,7 @@
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    font-size: 13px;
+    font-size: calc(13px * var(--z, 1));
     color: var(--text-muted);
     flex-shrink: 0;
   }
@@ -301,7 +301,7 @@
     border-left: 4px solid var(--primary);
     padding: 12px 14px;
     border-radius: 10px;
-    font-size: 13.5px;
+    font-size: calc(13.5px * var(--z, 1));
     color: var(--text);
     margin-bottom: 18px;
     line-height: 1.45;
@@ -345,7 +345,7 @@
   .slider-label {
     display: flex;
     justify-content: space-between;
-    font-size: 13px;
+    font-size: calc(13px * var(--z, 1));
     font-weight: 700;
     color: var(--text);
     margin-bottom: 6px;
@@ -363,7 +363,7 @@
 
   .balance-status {
     text-align: center;
-    font-size: 14px;
+    font-size: calc(14px * var(--z, 1));
     font-weight: 700;
     padding: 8px;
     border-radius: 10px;
@@ -387,7 +387,7 @@
   }
 
   .trophy {
-    font-size: 64px;
+    font-size: calc(64px * var(--z, 1));
     animation: bounce 1s infinite alternate;
   }
 
@@ -397,7 +397,7 @@
   }
 
   .badge-title {
-    font-size: 20px;
+    font-size: calc(20px * var(--z, 1));
     font-weight: 800;
     color: var(--dark);
     margin: 8px 0 4px;
@@ -405,7 +405,7 @@
 
   .score-badge {
     display: inline-block;
-    font-size: 30px;
+    font-size: calc(30px * var(--z, 1));
     font-weight: 900;
     color: var(--primary);
     background: #ede9fe;
@@ -429,13 +429,13 @@
   }
 
   .stat-box .num {
-    font-size: 18px;
+    font-size: calc(18px * var(--z, 1));
     font-weight: 800;
     color: var(--dark);
   }
 
   .stat-box .lbl {
-    font-size: 11px;
+    font-size: calc(11px * var(--z, 1));
     color: var(--text-muted);
     font-weight: 600;
   }
@@ -446,9 +446,22 @@
     border-radius: 14px;
     padding: 12px;
     margin-bottom: 18px;
-    font-size: 13px;
+    font-size: calc(13px * var(--z, 1));
     color: #166534;
   }
+
+
+  :root { --z: 1; }
+  body { overflow-x: hidden; }
+  sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+  sup { top: -0.45em; }
+  sub { bottom: -0.26em; }
+  .game-wrapper { max-width: min(100%, calc(780px * var(--z, 1))) !important; }
+  .game-container { max-width: min(100%, calc(680px * var(--z, 1))) !important; }
+  .screen, .content-area { overflow-wrap: break-word; word-wrap: break-word; }
+  .hud-zoom-pill { background: rgba(15,23,42,0.48); padding: 5px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 700; color: white; display: inline-flex; align-items: center; gap: 6px; }
+  .hud-zoom-btn { background: #ffffff; color: #1e3a8a; border: none; border-radius: 6px; padding: 2px 8px; font-weight: 900; font-size: 12.5px; cursor: pointer; touch-action: manipulation; }
+
 </style>
 </head>
 <body>
@@ -458,6 +471,7 @@
   <div class="top-banner">
     <h1><span>⚖️</span> ĐẤU TRƯỜNG ĐÒN BẨY & MOMENT LỰC</h1>
     <p>Khoa Học Tự Nhiên 8 — Thử Thách Chinh Phục Điểm 10</p>
+    <div style="margin-top:8px;"><div class="hud-zoom-pill">🔍 <button type="button" class="hud-zoom-btn" onclick="stepGameZoom(-0.12)">A&minus;</button><span id="game-z-lbl">100%</span><button type="button" class="hud-zoom-btn" onclick="stepGameZoom(0.12)">A+</button></div></div>
     <div class="stats-bar">
       <span id="player-display">Học viên: Khách</span>
       <span id="score-display">Điểm: 0 XP</span>
@@ -494,7 +508,7 @@
           <div class="mode-icon">⚡</div>
           <div>
             <div class="mode-title">Vòng 1: Đấu Trường 10 Câu (Tự Động Đảo Câu & Đảo Đáp Án)</div>
-            <div class="mode-desc">Ngân hàng 25 câu hỏi ngẫu nhiên, tự động gửi điểm về email Thầy/Cô</div>
+            <div class="mode-desc">Ngân hàng 25 câu hỏi ngẫu nhiên, tự động gửi điểm về email cô</div>
           </div>
         </div>
 
@@ -587,7 +601,7 @@
         </div>
 
         <div class="email-status" id="email-status-box">
-          <div style="font-weight: 800; font-size: 13.5px;" id="email-status-text">⏳ Đang tự động gửi kết quả về email Thầy/Cô...</div>
+          <div style="font-weight: 800; font-size: 13.5px;" id="email-status-text">⏳ Đang tự động gửi kết quả về email cô...</div>
         </div>
 
         <div style="display: flex; gap: 10px;">
@@ -952,7 +966,7 @@ function loadQuestion(index) {
 
   const q = activeQuestions[index];
   document.getElementById('quiz-progress').innerText = `Câu ${index + 1} / ${activeQuestions.length}`;
-  document.getElementById('quiz-question').innerText = q.q;
+  document.getElementById('quiz-question').innerHTML = q.q;
   document.getElementById('quiz-explanation').style.display = 'none';
   document.getElementById('btn-next-question').style.display = 'none';
 
@@ -988,7 +1002,7 @@ function selectAnswer(selectedIdx) {
     buttons[selectedIdx].classList.add('wrong');
     buttons[q.correct].classList.add('correct');
     currentStreak = 0;
-    // Ghi nhận câu sai để báo cáo thầy
+    // Ghi nhận câu sai để báo cáo cô
     wrongQuestionsLog.push({
       cauHoi: q.q,
       daChon: q.options[selectedIdx],
@@ -1065,7 +1079,7 @@ function sendResultToTeacherEmail(percent) {
 
   let wrongText = "Không có (Làm đúng 100%!)";
   if (wrongQuestionsLog.length > 0) {
-    wrongText = wrongQuestionsLog.map((w, idx) => `[Câu ${idx+1}]: ${w.cauHoi}\n   - Em đã chọn: ${w.daChon}\n   - Đáp án đúng là: ${w.dapAnDung}`).join("\n\n");
+    wrongText = wrongQuestionsLog.map((w, idx) => `[Câu ${idx+1}]: ${stripHtmlTags(w.cauHoi)}\n   - Em đã chọn: ${stripHtmlTags(w.daChon)}\n   - Đáp án đúng là: ${stripHtmlTags(w.dapAnDung)}`).join("\n\n");
   }
 
   const payload = {
@@ -1088,10 +1102,10 @@ function sendResultToTeacherEmail(percent) {
   })
   .then(res => res.json())
   .then(data => {
-    statusBox.innerHTML = `✅ <strong>Thành công!</strong> Đã gửi kết quả bài làm về hộp thư <strong>${teacherEmail}</strong> của Thầy/Cô!`;
+    statusBox.innerHTML = `✅ <strong>Thành công!</strong> Đã gửi kết quả bài làm về hộp thư <strong>${teacherEmail}</strong> của cô!`;
   })
   .catch(err => {
-    statusBox.innerHTML = `✅ Bài làm đã ghi nhận (${currentScore} XP)! Em hãy chụp màn hình gửi qua Zalo cho Thầy/Cô nhé.`;
+    statusBox.innerHTML = `✅ Bài làm đã ghi nhận (${currentScore} XP)! Em hãy chụp màn hình gửi qua Zalo cho cô nhé.`;
   });
 }
 
@@ -1215,6 +1229,19 @@ function nextSeesawLevel() {
   let nextIdx = (seesawLevel + 1) % levels.length;
   loadSeesawLevel(nextIdx);
 }
+
+
+let gameZ = 1;
+function stepGameZoom(d) {
+  gameZ = Math.max(0.88, Math.min(1.65, gameZ + d));
+  document.documentElement.style.setProperty('--z', gameZ.toFixed(2));
+  const lbl = document.getElementById('game-z-lbl');
+  if (lbl) lbl.innerText = Math.round(gameZ * 100) + '%';
+}
+function stripHtmlTags(s) {
+  return String(s || '').replace(/<sub>(.*?)<\/sub>/g, '($1)').replace(/<sup>(.*?)<\/sup>/g, '^$1').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/<[^>]+>/g, '');
+}
+
 </script>
 
 </body>
