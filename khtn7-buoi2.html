@@ -121,8 +121,8 @@
     gap: 12px;
   }
 
-  .section-header h2 { font-size: 22.5px; font-weight: 800; color: #134e4a; display: flex; align-items: center; gap: 10px; }
-  .section-header p { font-size: 15px; color: var(--muted); margin-top: 4px; }
+  .section-header h2 { font-size: calc(22.5px * var(--z, 1)); font-weight: 800; color: #134e4a; display: flex; align-items: center; gap: 10px; }
+  .section-header p { font-size: calc(15px * var(--z, 1)); color: var(--muted); margin-top: 4px; }
 
   .btn-reset {
     background: #fff1f2; color: #be123c; border: 1.5px solid #fda4af;
@@ -142,7 +142,7 @@
     border: 1.5px solid #cbd5e1;
     padding: 8px 14px;
     border-radius: 10px;
-    font-size: 13.5px;
+    font-size: calc(13.5px * var(--z, 1));
     font-weight: 700;
     cursor: pointer;
   }
@@ -157,7 +157,7 @@
     width: 100%;
     border-collapse: collapse;
     margin: 14px 0;
-    font-size: 15.5px;
+    font-size: calc(15.5px * var(--z, 1));
   }
 
   .compare-table th, .compare-table td {
@@ -204,24 +204,24 @@
     display: inline-block;
     background: #ccfbf1;
     color: #0f766e;
-    font-size: 13px;
+    font-size: calc(13px * var(--z, 1));
     font-weight: 800;
     padding: 4px 12px;
     border-radius: 12px;
     margin-bottom: 8px;
   }
 
-  .ex-title { font-size: 17.5px; font-weight: 700; color: #0f172a; line-height: 1.55; margin-bottom: 12px; }
-  .hint-strip { display: none; background: #fffbeb; border-left: 4px solid #f59e0b; padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 15px; color: #92400e; margin-bottom: 12px; }
+  .ex-title { font-size: calc(17.5px * var(--z, 1)); font-weight: 700; color: #0f172a; line-height: 1.55; margin-bottom: 12px; }
+  .hint-strip { display: none; background: #fffbeb; border-left: 4px solid #f59e0b; padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: calc(15px * var(--z, 1)); color: #92400e; margin-bottom: 12px; }
   .ex-btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .hint-btn { background: #fef3c7; color: #b45309; border: 2px solid #fcd34d; border-radius: 10px; padding: 9px 15px; font-size: 14px; font-weight: 700; cursor: pointer; }
-  .ans-toggle-btn { background: #f1f5f9; color: #334155; border: 2px solid #cbd5e1; border-radius: 10px; padding: 9px 16px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .hint-btn { background: #fef3c7; color: #b45309; border: 2px solid #fcd34d; border-radius: 10px; padding: 9px 15px; font-size: calc(14px * var(--z, 1)); font-weight: 700; cursor: pointer; }
+  .ans-toggle-btn { background: #f1f5f9; color: #334155; border: 2px solid #cbd5e1; border-radius: 10px; padding: 9px 16px; font-size: calc(14px * var(--z, 1)); font-weight: 700; cursor: pointer; }
   .wb-toggle-btn { background: #f5f3ff; color: #6d28d9; border: 2px solid #ddd6fe; border-radius: 10px; padding: 9px 16px; font-size: 14px; font-weight: 700; cursor: pointer; }
-  .solution-box { display: none; background: #f0fdf4; border-left: 5px solid #10b981; border-radius: 0 12px 12px 0; padding: 16px 20px; margin-top: 14px; font-size: 16px; line-height: 1.65; }
+  .solution-box { display: none; background: #f0fdf4; border-left: 5px solid #10b981; border-radius: 0 12px 12px 0; padding: 16px 20px; margin-top: 14px; font-size: calc(16px * var(--z, 1)); line-height: 1.65; }
 
   .quiz-opt-btn {
     padding: 12px 15px; text-align: left; border: 2px solid #cbd5e1; border-radius: 12px;
-    background: white; font-size: 15.5px; font-weight: 600; color: #1e293b; cursor: pointer;
+    background: white; font-size: calc(15.5px * var(--z, 1)); font-weight: 600; color: #1e293b; cursor: pointer;
     display: flex; align-items: center; gap: 10px;
   }
   .quiz-letter { width: 30px; height: 30px; border-radius: 8px; background: #e2e8f0; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; }
@@ -246,7 +246,44 @@
   #snip-overlay { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(15,23,42,0.25); cursor: crosshair; touch-action: none; }
   #snip-rect { display: none; position: fixed; border: 2.5px dashed #0f766e; background: rgba(20,184,166,0.14); box-shadow: 0 0 0 9999px rgba(15,23,42,0.38); pointer-events: none; z-index: 10000; }
 
-  .btn-submit { background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 13px 22px; border-radius: 13px; font-size: 15.5px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-submit { background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 13px 22px; border-radius: 13px; font-size: calc(15.5px * var(--z, 1)); font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+
+
+  /* === TABLET REFLOW ZOOM & SPOTLIGHT NOTE-COPYING ENGINE === */
+  :root { --z: 1; --spot-z: 1.35; }
+  body { overflow-x: hidden; }
+  sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+  sup { top: -0.45em; }
+  sub { bottom: -0.26em; }
+  header { flex-wrap: wrap; }
+  main { max-width: min(100%, calc(1220px * var(--z, 1))) !important; font-size: calc(16px * var(--z, 1)); }
+  .card { overflow-wrap: break-word; word-wrap: break-word; }
+  .unit-chain { flex-wrap: wrap !important; row-gap: 10px !important; }
+  .unit-box { flex: 1 1 auto; }
+
+  .zoom-bar { display: inline-flex; align-items: center; gap: 6px; background: rgba(15,23,42,0.32); border: 1.5px solid rgba(255,255,255,0.38); padding: 5px 10px; border-radius: 999px; }
+  .zoom-label { font-size: 12.5px; font-weight: 700; color: #f0f9ff; white-space: nowrap; }
+  .zoom-btn { background: #ffffff; color: #0f172a; border: none; border-radius: 8px; padding: 4px 11px; font-size: 13.5px; font-weight: 900; cursor: pointer; touch-action: manipulation; }
+  .zoom-btn:active { transform: scale(0.95); }
+  .zoom-val { background: transparent; color: #fde047; border: 1px dashed rgba(253,224,71,0.65); border-radius: 8px; padding: 3px 9px; font-size: 13px; font-weight: 800; cursor: pointer; min-width: 50px; text-align: center; }
+
+  .btn-spotlight { background: #eef2ff; color: #3730a3; border: 1.5px solid #c7d2fe; padding: 6px 12px; border-radius: 9px; font-size: 13px !important; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; touch-action: manipulation; white-space: nowrap; }
+  .btn-spotlight:hover { background: #e0e7ff; border-color: #818cf8; }
+  .block-top-actions { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+
+  #spotlight-modal { display: none; position: fixed; inset: 0; z-index: 9600; background: rgba(15,23,42,0.85); backdrop-filter: blur(4px); padding: 14px; align-items: center; justify-content: center; }
+  #spotlight-modal.open { display: flex; }
+  .spotlight-sheet { background: #ffffff; width: 96vw; max-width: 1360px; max-height: 93vh; border-radius: 22px; box-shadow: 0 25px 60px rgba(0,0,0,0.45); display: flex; flex-direction: column; overflow: hidden; border: 2px solid #93c5fd; }
+  .spotlight-bar { background: linear-gradient(135deg, #0f172a, #1d4ed8); color: white; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .spotlight-bar-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .spotlight-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .spot-btn { background: rgba(255,255,255,0.18); color: white; border: 1.5px solid rgba(255,255,255,0.4); padding: 7px 14px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+  .spot-btn.hint-ctl { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+  .spot-btn.primary { background: #fde047; color: #0f172a; border-color: #facc15; }
+  .spot-btn.close { background: #ef4444; color: white; border-color: #f87171; }
+  .spotlight-body { padding: 28px 30px; overflow-y: auto; flex: 1; --z: var(--spot-z, 1.35); font-size: calc(16px * var(--z, 1.35)); overflow-wrap: break-word; word-wrap: break-word; }
+  .spotlight-body .ex-card, .spotlight-body .formula-hero, .spotlight-body .golden-box, .spotlight-body .unit-chain-container, .spotlight-body .unit-panel, .spotlight-body .triangle-box, .spotlight-body .method-box, .spotlight-body .sim-panel, .spotlight-body .sim-card { margin: 0; box-shadow: none; }
+
 </style>
 </head>
 <body>
@@ -259,12 +296,30 @@
 <div id="snip-overlay"></div>
 <div id="snip-rect"></div>
 
+<div id="spotlight-modal" onclick="if(event.target===this) closeSpotlight()">
+  <div class="spotlight-sheet">
+    <div class="spotlight-bar">
+      <div class="spotlight-bar-title">🔍 CHẾ ĐỘ PHÓNG TO RÕ NÉT (TỰ ĐỘNG XUỐNG DÒNG)</div>
+      <div class="spotlight-controls">
+        <button type="button" class="spot-btn" onclick="changeSpotScale(-0.15)">A&minus;</button>
+        <span id="spot-scale-label" style="font-weight:900; color:#fde047; min-width:52px; text-align:center;">135%</span>
+        <button type="button" class="spot-btn" onclick="changeSpotScale(0.15)">A+</button>
+        <button type="button" class="spot-btn hint-ctl" id="spot-hint-btn" style="display:none;" onclick="toggleSpotHint()">💡 Hiện / Ẩn gợi ý</button>
+        <button type="button" class="spot-btn primary" id="spot-sol-btn" style="display:none;" onclick="toggleSpotSolution()">👁️ Hiện / Ẩn lời giải</button>
+        <button type="button" class="spot-btn close" onclick="closeSpotlight()">✖ Thu nhỏ lại</button>
+      </div>
+    </div>
+    <div class="spotlight-body" id="spotlight-body"></div>
+  </div>
+</div>
+
 <div class="sticky-top-shell">
   <header>
     <div class="logo-title">
       <h1><span>⏱️</span> KHTN 7 &mdash; CHƯƠNG III: TỐC ĐỘ (BUỔI 2)</h1>
       <p>Bài 9: Đo tốc độ & Bài 11: Thảo luận về ảnh hưởng của tốc độ trong an toàn giao thông</p>
     </div>
+    <div class="zoom-bar"><span class="zoom-label">🔍 Cỡ chữ:</span><button type="button" class="zoom-btn" onclick="changePageScale(-1)">A&minus;</button><button type="button" class="zoom-val" id="page-scale-label" onclick="resetPageScale()">100%</button><button type="button" class="zoom-btn" onclick="changePageScale(1)">A+</button></div>
   </header>
 
   <nav class="tab-bar">
@@ -293,20 +348,20 @@
       <!-- MÔ PHỎNG HOẠT HÌNH ĐỒNG HỒ BẤM GIÂY -->
       <div class="sim-panel">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-          <strong style="font-size:17px; color:#134e4a;">🚗 Mô phỏng thí nghiệm 1: Đo tốc độ xe đồ chơi bằng đồng hồ bấm giây</strong>
+          <strong style="font-size:calc(17px * var(--z, 1)); color:#134e4a;">🚗 Mô phỏng thí nghiệm 1: Đo tốc độ xe đồ chơi bằng đồng hồ bấm giây</strong>
           <div style="display:flex; gap:8px;">
             <button class="sim-btn play" onclick="runStopwatchSim()">▶️ Bấm chạy xe & Bấm giờ</button>
             <button class="sim-btn" onclick="resetStopwatchSim()">🔄 Đặt lại</button>
           </div>
         </div>
         <canvas id="swCanvas" width="800" height="220" style="width:100%; height:auto; background:white; border-radius:14px; border:1.5px solid #cbd5e1;"></canvas>
-        <div id="sw-readout" style="margin-top:10px; padding:12px 16px; background:#ccfbf1; border-radius:10px; font-size:15.5px; font-weight:700; color:#134e4a;">
+        <div id="sw-readout" style="margin-top:10px; padding:12px 16px; background:#ccfbf1; border-radius:10px; font-size:calc(15.5px * var(--z, 1)); font-weight:700; color:#134e4a;">
           Đã dùng thước đo sẵn khoảng cách từ Vạch xuất phát A đến Vạch đích B là <strong>s = 1,2 m</strong>. Bấm chạy để đo thời gian t!
         </div>
       </div>
 
       <!-- 4 BƯỚC TIẾN HÀNH DỄ NHỚ CHO HS YẾU -->
-      <div style="background:#f0fdf4; border-left:5px solid #10b981; padding:16px 20px; border-radius:0 14px 14px 0; font-size:16px; line-height:1.7;">
+      <div style="background:#f0fdf4; border-left:5px solid #10b981; padding:16px 20px; border-radius:0 14px 14px 0; font-size:calc(16px * var(--z, 1)); line-height:1.7;">
         <strong>📋 Thứ tự các bước đo bằng đồng hồ bấm giây:</strong><br>
         &bull; <strong>Bước 1:</strong> Dùng thước đo độ dài quãng đường <strong>s</strong> từ vạch xuất phát A đến vạch đích B.<br>
         &bull; <strong>Bước 2:</strong> Giữ xe tại vạch xuất phát A; thả xe chạy đồng thời bấm <strong>START</strong> trên đồng hồ bấm giây.<br>
@@ -331,14 +386,14 @@
       <!-- MÔ PHỎNG HOẠT HÌNH 2 CỔNG QUANG ĐIỆN -->
       <div class="sim-panel">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-          <strong style="font-size:17px; color:#134e4a;">🔬 Mô phỏng thí nghiệm 2: Hai cổng quang điện nối đồng hồ đo thời gian hiện số</strong>
+          <strong style="font-size:calc(17px * var(--z, 1)); color:#134e4a;">🔬 Mô phỏng thí nghiệm 2: Hai cổng quang điện nối đồng hồ đo thời gian hiện số</strong>
           <div style="display:flex; gap:8px;">
             <button class="sim-btn play" onclick="runPhotogateSim()">▶️ Thả xe qua 2 Cổng quang điện</button>
             <button class="sim-btn" onclick="resetPhotogateSim()">🔄 Đặt lại</button>
           </div>
         </div>
         <canvas id="pgCanvas" width="800" height="245" style="width:100%; height:auto; background:white; border-radius:14px; border:1.5px solid #cbd5e1;"></canvas>
-        <div id="pg-readout" style="margin-top:10px; padding:12px 16px; background:#e0f2fe; border-radius:10px; font-size:15.5px; font-weight:700; color:#0c4a6e;">
+        <div id="pg-readout" style="margin-top:10px; padding:12px 16px; background:#e0f2fe; border-radius:10px; font-size:calc(15.5px * var(--z, 1)); font-weight:700; color:#0c4a6e;">
           Hai cổng quang điện Cổng 1 và Cổng 2 đặt cách nhau <strong>s = 0,80 m</strong>. Nhấn nút thả xe để xem tia hồng ngoại tự bật/tắt đồng hồ!
         </div>
       </div>
@@ -362,7 +417,7 @@
         </tr>
       </table>
 
-      <div style="background:#fef3c7; border:2px solid #f59e0b; border-radius:16px; padding:16px 20px; margin-top:16px; font-size:15.5px; line-height:1.6; color:#78350f;">
+      <div style="background:#fef3c7; border:2px solid #f59e0b; border-radius:16px; padding:16px 20px; margin-top:16px; font-size:calc(15.5px * var(--z, 1)); line-height:1.6; color:#78350f;">
         <strong>🚓 Thiết bị &ldquo;bắn tốc độ&rdquo; trong giao thông hoạt động thế nào?</strong><br>
         Thiết bị bắn tốc độ gồm <strong>camera chụp biển số xe</strong> kết hợp bộ phận phát tia sóng tới ô tô đang chạy để đo thời gian <code>t</code> xe đi hết một quãng đường ngắn <code>s</code>, từ đó máy tự tính ra ngay tốc độ <code>v = s / t</code> của xe để phát hiện xe chạy quá tốc độ quy định!
       </div>
@@ -382,7 +437,7 @@
       </div>
 
       <!-- 3.1 PHÂN BIỆT BIỂN BÁO GIAO THÔNG TRỰC QUAN -->
-      <h3 style="font-size:18px; color:#134e4a; margin-bottom:10px;">3.1. Phân biệt nhanh các biển báo về tốc độ & khoảng cách trên đường</h3>
+      <h3 style="font-size:calc(18px * var(--z, 1)); color:#134e4a; margin-bottom:10px;">3.1. Phân biệt nhanh các biển báo về tốc độ & khoảng cách trên đường</h3>
       <div class="signs-grid">
         <div class="sign-card">
           <svg viewBox="0 0 110 110" style="width:92px; height:92px;">
@@ -390,7 +445,7 @@
             <text x="55" y="69" font-size="40" font-weight="900" fill="#0f172a" text-anchor="middle">50</text>
           </svg>
           <div style="font-weight:800; color:#b91c1c; margin-top:6px;">Tốc độ TỐI ĐA cho phép</div>
-          <div style="font-size:13.5px; color:#475569; margin-top:4px;">Viền ĐỎ nền TRẮNG: Xe chỉ được đi từ <strong>50 km/h trở xuống</strong> (cấm vượt quá 50 km/h).</div>
+          <div style="font-size:calc(13.5px * var(--z, 1)); color:#475569; margin-top:4px;">Viền ĐỎ nền TRẮNG: Xe chỉ được đi từ <strong>50 km/h trở xuống</strong> (cấm vượt quá 50 km/h).</div>
         </div>
 
         <div class="sign-card">
@@ -399,7 +454,7 @@
             <text x="55" y="69" font-size="40" font-weight="900" fill="#ffffff" text-anchor="middle">60</text>
           </svg>
           <div style="font-weight:800; color:#1d4ed8; margin-top:6px;">Tốc độ TỐI THIỂU cho phép</div>
-          <div style="font-size:13.5px; color:#475569; margin-top:4px;">Nền XANH chữ TRẮNG: Xe phải đi từ <strong>60 km/h trở lên</strong> (không được đi chậm cản đường).</div>
+          <div style="font-size:calc(13.5px * var(--z, 1)); color:#475569; margin-top:4px;">Nền XANH chữ TRẮNG: Xe phải đi từ <strong>60 km/h trở lên</strong> (không được đi chậm cản đường).</div>
         </div>
 
         <div class="sign-card">
@@ -410,12 +465,12 @@
             <text x="55" y="76" font-size="20" font-weight="900" fill="#0f172a" text-anchor="middle">70m</text>
           </svg>
           <div style="font-weight:800; color:#0f766e; margin-top:6px;">Khoảng cách tối thiểu 2 xe</div>
-          <div style="font-size:13.5px; color:#475569; margin-top:4px;">Các xe đi nối đuôi nhau phải cách nhau <strong>ít nhất 70 m</strong> trở lên để kịp phanh.</div>
+          <div style="font-size:calc(13.5px * var(--z, 1)); color:#475569; margin-top:4px;">Các xe đi nối đuôi nhau phải cách nhau <strong>ít nhất 70 m</strong> trở lên để kịp phanh.</div>
         </div>
       </div>
 
       <!-- 3.2 BẢNG KHOẢNG CÁCH AN TOÀN TỐI THIỂU SGK -->
-      <h3 style="font-size:18px; color:#134e4a; margin:20px 0 8px;">3.2. Bảng khoảng cách an toàn tối thiểu giữa hai xe (Khi đường khô ráo - SGK KHTN 7)</h3>
+      <h3 style="font-size:calc(18px * var(--z, 1)); color:#134e4a; margin:20px 0 8px;">3.2. Bảng khoảng cách an toàn tối thiểu giữa hai xe (Khi đường khô ráo - SGK KHTN 7)</h3>
       <table class="compare-table">
         <tr>
           <th>Tốc độ lưu hành v (km/h)</th>
@@ -432,7 +487,7 @@
           <td style="text-align:center; font-weight:800; color:#0f766e;">100 m</td>
         </tr>
       </table>
-      <p style="font-size:14.5px; color:#b45309; font-weight:600; margin-bottom:18px;">
+      <p style="font-size:calc(14.5px * var(--z, 1)); color:#b45309; font-weight:600; margin-bottom:18px;">
         ⚠️ Lưu ý: Khi <strong>trời mưa, đường trơn trượt, sương mù</strong> hoặc tầm nhìn hạn chế, khoảng cách an toàn phải <strong>lớn hơn</strong> trị số ghi trong bảng trên!
       </p>
 
@@ -440,7 +495,7 @@
       <div class="sim-panel">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div>
-            <strong style="font-size:17px; color:#134e4a;">🚘 3.3. Quy tắc &ldquo;3 giây&rdquo; trên đường cao tốc: <code>Khoảng cách an toàn (m) = v (m/s) &times; 3 (s)</code></strong>
+            <strong style="font-size:calc(17px * var(--z, 1)); color:#134e4a;">🚘 3.3. Quy tắc &ldquo;3 giây&rdquo; trên đường cao tốc: <code>Khoảng cách an toàn (m) = v (m/s) &times; 3 (s)</code></strong>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="sim-btn play" onclick="runBrakeSim('safe')">✅ Giữ đúng 3 giây (60 m)</button>
@@ -448,7 +503,7 @@
           </div>
         </div>
         <canvas id="brakeCanvas" width="800" height="185" style="width:100%; height:auto; background:white; border-radius:14px; border:1.5px solid #cbd5e1;"></canvas>
-        <div id="brake-caption" style="margin-top:10px; padding:12px 16px; background:#fef3c7; border-radius:10px; font-size:15px; font-weight:700; color:#92400e;">
+        <div id="brake-caption" style="margin-top:10px; padding:12px 16px; background:#fef3c7; border-radius:10px; font-size:calc(15px * var(--z, 1)); font-weight:700; color:#92400e;">
           Ví dụ xe đang chạy <strong>72 km/h (= 20 m/s)</strong> &rArr; Khoảng cách an toàn theo quy tắc 3 giây là: <strong>20 m/s &times; 3 s = 60 m</strong>. Hãy bấm thử 2 nút để xem chuyện gì xảy ra khi xe trước phanh gấp!
         </div>
       </div>
@@ -468,12 +523,12 @@
         <button class="btn-reset" onclick="resetB2Exercises()">🔄 Đặt lại toàn bộ Phần 4</button>
       </div>
 
-      <h3 style="font-size:18px; color:#134e4a; margin-bottom:12px;">4.1. Trắc nghiệm nhanh (Điểm: <span id="b2-q-score" style="color:#059669;">0/8</span>)</h3>
+      <h3 style="font-size:calc(18px * var(--z, 1)); color:#134e4a; margin-bottom:12px;">4.1. Trắc nghiệm nhanh (Điểm: <span id="b2-q-score" style="color:#059669;">0/8</span>)</h3>
       <div id="b2-quiz-container"></div>
 
       <hr style="margin:26px 0; border:none; border-top:2px dashed #cbd5e1;">
 
-      <h3 style="font-size:18px; color:#134e4a; margin-bottom:12px;">4.2. Bài tập tự luận thực tế (5 bài có gợi ý từng bước)</h3>
+      <h3 style="font-size:calc(18px * var(--z, 1)); color:#134e4a; margin-bottom:12px;">4.2. Bài tập tự luận thực tế (5 bài có gợi ý từng bước)</h3>
 
       <!-- BÀI 1 -->
       <div class="ex-card" id="b2ex-card-1">
@@ -592,8 +647,8 @@
       </div>
 
       <div style="background:#f0fdfa; border:2px solid #5eead4; border-radius:16px; padding:20px; margin-bottom:18px;">
-        <h4 style="color:#0f766e; font-size:16.5px; margin-bottom:8px;">🎯 ĐƯỜNG LINK BÀI TẬP VỀ NHÀ BUỔI 2</h4>
-        <p style="font-size:15px; color:#134e4a; margin-bottom:14px;">
+        <h4 style="color:#0f766e; font-size:calc(16.5px * var(--z, 1)); margin-bottom:8px;">🎯 ĐƯỜNG LINK BÀI TẬP VỀ NHÀ BUỔI 2</h4>
+        <p style="font-size:calc(15px * var(--z, 1)); color:#134e4a; margin-bottom:14px;">
           Ôn tập cách đo tốc độ (đồng hồ bấm giây, cổng quang điện), nhận biết biển báo giao thông, tra bảng khoảng cách an toàn và quy tắc 3 giây.
         </p>
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
@@ -602,7 +657,7 @@
         </div>
       </div>
 
-      <textarea id="zalo-g7b2" style="width:100%; height:170px; padding:14px; border:2px solid #cbd5e1; border-radius:12px; font-size:14.5px; line-height:1.55; outline:none;">Cô gửi các em bài tập trò chơi ôn luyện Buổi 2 môn KHTN 7 (Bài 9: Đo tốc độ & Bài 11: An toàn giao thông):
+      <textarea id="zalo-g7b2" style="width:100%; height:170px; padding:14px; border:2px solid #cbd5e1; border-radius:12px; font-size:calc(14.5px * var(--z, 1)); line-height:1.55; outline:none;">Cô gửi các em bài tập trò chơi ôn luyện Buổi 2 môn KHTN 7 (Bài 9: Đo tốc độ & Bài 11: An toàn giao thông):
 🔗 Link làm bài: https://manduong1502.github.io/khtn8-game/khtn7-tocdo-game.html?buoi=2
 
 Hướng dẫn làm bài:
@@ -923,11 +978,11 @@ function renderB2Quiz() {
     const card = document.createElement('div');
     card.className = 'ex-card';
     card.style.background = '#f8fafc';
-    let html = `<div class="ex-title" style="font-size:16.5px;">${item.q}</div><div style="display:flex; flex-direction:column; gap:8px;">`;
+    let html = `<div class="ex-title" style="font-size:calc(16.5px * var(--z, 1));">${item.q}</div><div style="display:flex; flex-direction:column; gap:8px;">`;
     item.opts.forEach((opt, oIdx) => {
       html += `<button class="quiz-opt-btn" id="b2q-${idx}-${oIdx}" onclick="checkB2Q(${idx}, ${oIdx})"><span class="quiz-letter">${['A','B','C','D'][oIdx]}</span><span>${opt}</span></button>`;
     });
-    html += `</div><div id="b2q-exp-${idx}" style="display:none; margin-top:10px; padding:10px 14px; border-radius:8px; font-size:14.5px;"></div>`;
+    html += `</div><div id="b2q-exp-${idx}" style="display:none; margin-top:10px; padding:10px 14px; border-radius:8px; font-size:calc(14.5px * var(--z, 1));"></div>`;
     card.innerHTML = html;
     box.appendChild(card);
   });
@@ -1119,6 +1174,213 @@ window.addEventListener('DOMContentLoaded', () => {
   drawPhotogateSim();
   drawBrakeSim();
 });
+
+
+// === TABLET REFLOW ZOOM & FULLSCREEN SPOTLIGHT ENGINE ===
+const PAGE_SCALES = [85, 100, 115, 130, 145, 165, 185];
+let pageScaleIdx = 1;
+let spotScale = 1.35;
+
+function applyPageScale() {
+  const pct = PAGE_SCALES[pageScaleIdx];
+  document.documentElement.style.setProperty('--z', (pct / 100).toFixed(2));
+  const lbl = document.getElementById('page-scale-label');
+  if (lbl) lbl.innerText = pct + '%';
+  if (typeof WB_REGISTRY !== 'undefined') {
+    setTimeout(() => Object.keys(WB_REGISTRY).forEach(id => resizeWB(id)), 45);
+  }
+}
+function changePageScale(dir) {
+  pageScaleIdx = Math.max(0, Math.min(PAGE_SCALES.length - 1, pageScaleIdx + dir));
+  applyPageScale();
+}
+function resetPageScale() {
+  pageScaleIdx = 1;
+  applyPageScale();
+}
+
+function attachSpotlightButtons() {
+  // 1. Key theory / formula / unit / simulation / rule containers
+  const blockSel = '.unit-chain-container, .unit-panel, .golden-box, .formula-hero, .triangle-box, .method-box, .sim-panel, .sim-card, .rule-cards-3, .signs-grid';
+  document.querySelectorAll(blockSel).forEach(blk => {
+    if (blk.closest('#tab-hw')) return;
+    if (blk.parentElement && blk.parentElement.closest('.unit-chain-container, .sim-panel, .sim-card') && blk.classList.contains('golden-box')) {
+      // still allow golden-box to have its own spotlight if desired, or skip duplicate nested
+    }
+    if (blk.querySelector(':scope > .block-top-actions')) return;
+    const bar = document.createElement('div');
+    bar.className = 'block-top-actions';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn-spotlight';
+    b.innerHTML = '🔍 Phóng to khung này';
+    b.onclick = () => openSpotlight(blk);
+    bar.appendChild(b);
+    blk.insertBefore(bar, blk.firstChild);
+  });
+
+  // 2. Standalone callout boxes inside .card (e.g. border-left theory boxes & standalone SVG/tables)
+  document.querySelectorAll('.card > div, .card > table.compare-table, .card > table.data-table').forEach(el => {
+    if (el.closest('#tab-hw')) return;
+    if (el.id && el.id.startsWith('wb-')) return;
+    if (el.classList.contains('section-header') || el.classList.contains('smart-wb-wrapper') || el.classList.contains('timer-bar')) return;
+    if (el.matches(blockSel) || el.classList.contains('ex-card')) return;
+    if (el.tagName === 'TABLE') {
+      if (el.previousElementSibling && el.previousElementSibling.classList.contains('table-spot-bar')) return;
+      const bar = document.createElement('div');
+      bar.className = 'block-top-actions table-spot-bar';
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn-spotlight';
+      b.innerHTML = '🔍 Phóng to bảng này';
+      b.onclick = () => openSpotlight(el);
+      bar.appendChild(b);
+      el.parentNode.insertBefore(bar, el);
+      return;
+    }
+    const st = el.getAttribute('style') || '';
+    if ((st.includes('border-left') || st.includes('border:') || st.includes('border :')) && !el.querySelector('.btn-spotlight')) {
+      const bar = document.createElement('div');
+      bar.className = 'block-top-actions';
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn-spotlight';
+      b.innerHTML = '🔍 Phóng to khung này';
+      b.onclick = () => openSpotlight(el);
+      bar.appendChild(b);
+      el.insertBefore(bar, el.firstChild);
+    }
+  });
+
+  // 3. Every exercise / quiz card (.ex-card)
+  document.querySelectorAll('.ex-card').forEach(card => {
+    if (card.querySelector('.btn-spotlight')) return;
+    const row = card.querySelector('.ex-btn-row');
+    const ansBtn = card.querySelector('.ans-toggle-btn');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-spotlight';
+    btn.innerHTML = row || ansBtn ? '🔍 Phóng to chép bài' : '🔍 Phóng to';
+    btn.onclick = () => openSpotlight(card);
+    if (row) {
+      row.appendChild(btn);
+    } else if (ansBtn) {
+      ansBtn.insertAdjacentElement('afterend', btn);
+      btn.style.marginLeft = '8px';
+    } else {
+      const titleEl = card.querySelector('.ex-title');
+      if (titleEl && !card.querySelector('.ex-badge')) {
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'display:flex; justify-content:space-between; align-items:flex-start; gap:10px;';
+        titleEl.parentNode.insertBefore(wrap, titleEl);
+        titleEl.style.flex = '1';
+        wrap.appendChild(titleEl);
+        wrap.appendChild(btn);
+      } else {
+        const bar = document.createElement('div');
+        bar.className = 'block-top-actions';
+        bar.appendChild(btn);
+        card.insertBefore(bar, card.firstChild);
+      }
+    }
+  });
+}
+
+function openSpotlight(sourceEl) {
+  if (!sourceEl) return;
+  const body = document.getElementById('spotlight-body');
+  body.innerHTML = '';
+  const clone = sourceEl.cloneNode(true);
+  clone.querySelectorAll('.smart-wb-wrapper, [id$="-wrap"], .wb-toggle-btn, .ans-toggle-btn, .hint-btn, .btn-spotlight, .block-top-actions, .btn-action-soft, .btn-reset').forEach(el => el.remove());
+
+  const srcCanvases = sourceEl.querySelectorAll('canvas');
+  const dstCanvases = clone.querySelectorAll('canvas');
+  srcCanvases.forEach((sc, i) => {
+    if (dstCanvases[i] && sc.width > 0 && sc.height > 0) {
+      dstCanvases[i].width = sc.width;
+      dstCanvases[i].height = sc.height;
+      dstCanvases[i].getContext('2d').drawImage(sc, 0, 0);
+    }
+  });
+
+  const hint = clone.querySelector('.hint-strip');
+  const hintBtn = document.getElementById('spot-hint-btn');
+  if (hint) {
+    hintBtn.style.display = 'inline-block';
+    const srcHint = sourceEl.querySelector('.hint-strip');
+    hint.style.display = (srcHint && srcHint.style.display === 'block') ? 'block' : 'none';
+    hintBtn.innerHTML = hint.style.display === 'block' ? '🙈 Ẩn gợi ý' : '💡 Hiện gợi ý';
+  } else {
+    hintBtn.style.display = 'none';
+  }
+
+  const sol = clone.querySelector('.solution-box');
+  const solBtn = document.getElementById('spot-sol-btn');
+  if (sol) {
+    solBtn.style.display = 'inline-block';
+    sol.style.display = 'block';
+    solBtn.innerHTML = '🙈 Ẩn lời giải';
+  } else {
+    solBtn.style.display = 'none';
+  }
+
+  body.appendChild(clone);
+  document.documentElement.style.setProperty('--spot-z', spotScale.toFixed(2));
+  document.getElementById('spot-scale-label').innerText = Math.round(spotScale * 100) + '%';
+  document.getElementById('spotlight-modal').classList.add('open');
+}
+
+function toggleSpotHint() {
+  const hint = document.querySelector('#spotlight-body .hint-strip');
+  const btn = document.getElementById('spot-hint-btn');
+  if (!hint) return;
+  if (hint.style.display === 'none') {
+    hint.style.display = 'block';
+    btn.innerHTML = '🙈 Ẩn gợi ý';
+  } else {
+    hint.style.display = 'none';
+    btn.innerHTML = '💡 Hiện gợi ý';
+  }
+}
+
+function toggleSpotSolution() {
+  const sol = document.querySelector('#spotlight-body .solution-box');
+  const btn = document.getElementById('spot-sol-btn');
+  if (!sol) return;
+  if (sol.style.display === 'none') {
+    sol.style.display = 'block';
+    btn.innerHTML = '🙈 Ẩn lời giải';
+  } else {
+    sol.style.display = 'none';
+    btn.innerHTML = '👁️ Hiện lời giải';
+  }
+}
+
+function changeSpotScale(delta) {
+  spotScale = Math.max(0.95, Math.min(2.25, spotScale + delta));
+  document.documentElement.style.setProperty('--spot-z', spotScale.toFixed(2));
+  document.getElementById('spot-scale-label').innerText = Math.round(spotScale * 100) + '%';
+}
+
+function closeSpotlight() {
+  document.getElementById('spotlight-modal').classList.remove('open');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    attachSpotlightButtons();
+    const mainEl = document.querySelector('main');
+    if (mainEl && window.MutationObserver) {
+      let raf = null;
+      const obs = new MutationObserver(() => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => { raf = null; attachSpotlightButtons(); });
+      });
+      obs.observe(mainEl, { childList: true, subtree: true });
+    }
+  }, 60);
+});
+
 </script>
 </body>
 </html>
