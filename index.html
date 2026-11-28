@@ -493,7 +493,7 @@
         <input type="email" id="teacher-email-input" value="thaomy1005@gmail.com">
       </div>
 
-      <label style="font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Chọn Linh Vật Đồng Hành:</label>
+      <label style="font-size:calc(13px * var(--z, 1)); font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Chọn Linh Vật Đồng Hành:</label>
       <div class="avatar-grid">
         <div class="avatar-card selected" onclick="selectAvatar('🦁', this)">🦁</div>
         <div class="avatar-card" onclick="selectAvatar('🚀', this)">🚀</div>
@@ -502,7 +502,7 @@
         <div class="avatar-card" onclick="selectAvatar('🎯', this)">🎯</div>
       </div>
 
-      <label style="font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; display: block;">Chọn Chế Độ Chơi:</label>
+      <label style="font-size:calc(13px * var(--z, 1)); font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; display: block;">Chọn Chế Độ Chơi:</label>
       <div class="mode-selector">
         <div class="mode-btn" onclick="startGame('quiz')">
           <div class="mode-icon">⚡</div>
@@ -528,7 +528,7 @@
     <div id="screen-quiz" class="screen">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
         <span class="question-badge" id="quiz-progress">Câu 1 / 10</span>
-        <span style="font-size: 13px; font-weight: 700; color: var(--warning);" id="quiz-timer">⏱️ 30s</span>
+        <span style="font-size:calc(13px * var(--z, 1)); font-weight: 700; color: var(--warning);" id="quiz-timer">⏱️ 30s</span>
       </div>
 
       <div class="question-text" id="quiz-question">Đang tải câu hỏi...</div>
@@ -581,7 +581,7 @@
       <div class="result-card">
         <div class="trophy" id="result-trophy">🏆</div>
         <div class="badge-title" id="result-badge">CHIẾN THẦN MOMENT LỰC</div>
-        <p style="font-size: 14px; color: var(--text-muted);" id="result-congrats">Chúc mừng bạn đã hoàn thành bài tập!</p>
+        <p style="font-size:calc(14px * var(--z, 1)); color: var(--text-muted);" id="result-congrats">Chúc mừng bạn đã hoàn thành bài tập!</p>
 
         <div class="score-badge" id="final-score">100 / 100 XP</div>
 
@@ -601,7 +601,7 @@
         </div>
 
         <div class="email-status" id="email-status-box">
-          <div style="font-weight: 800; font-size: 13.5px;" id="email-status-text">⏳ Đang tự động gửi kết quả về email cô...</div>
+          <div style="font-weight: 800; font-size:calc(13.5px * var(--z, 1));" id="email-status-text">⏳ Đang tự động gửi kết quả về email cô...</div>
         </div>
 
         <div style="display: flex; gap: 10px;">
