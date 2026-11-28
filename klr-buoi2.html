@@ -83,14 +83,14 @@
     background: #ede9fe;
     color: #6d28d9;
     font-weight: 800;
-    font-size: 13px;
+    font-size: calc(13px * var(--z, 1));
     padding: 6px 14px;
     border-radius: 999px;
     margin-bottom: 10px;
   }
 
   h1.game-title {
-    font-size: 25px;
+    font-size: calc(25px * var(--z, 1));
     font-weight: 900;
     color: #0f172a;
     line-height: 1.25;
@@ -99,7 +99,7 @@
 
   .subtitle {
     color: var(--muted);
-    font-size: 15px;
+    font-size: calc(15px * var(--z, 1));
     margin-bottom: 20px;
     line-height: 1.5;
   }
@@ -107,7 +107,7 @@
   .input-group { margin-bottom: 18px; }
   .input-group label {
     display: block;
-    font-size: 14px;
+    font-size: calc(14px * var(--z, 1));
     font-weight: 700;
     margin-bottom: 6px;
     color: #334155;
@@ -118,7 +118,7 @@
     padding: 13px 16px;
     border: 2px solid #cbd5e1;
     border-radius: 14px;
-    font-size: 16px;
+    font-size: calc(16px * var(--z, 1));
     font-weight: 600;
     outline: none;
   }
@@ -157,7 +157,7 @@
     border: none;
     border-radius: 16px;
     padding: 16px 20px;
-    font-size: 16px;
+    font-size: calc(16px * var(--z, 1));
     font-weight: 800;
     cursor: pointer;
     width: 100%;
@@ -201,7 +201,7 @@
     border: 2px solid #e2e8f0;
     border-radius: 18px;
     padding: 18px;
-    font-size: 17.5px;
+    font-size: calc(17.5px * var(--z, 1));
     font-weight: 700;
     line-height: 1.5;
     color: #0f172a;
@@ -215,7 +215,7 @@
     border: 2px solid #cbd5e1;
     border-radius: 14px;
     padding: 13px 16px;
-    font-size: 15.5px;
+    font-size: calc(15.5px * var(--z, 1));
     font-weight: 600;
     color: #1e293b;
     text-align: left;
@@ -249,7 +249,7 @@
     border-radius: 14px;
     background: #eff6ff;
     border-left: 5px solid #2563eb;
-    font-size: 15px;
+    font-size: calc(15px * var(--z, 1));
     line-height: 1.5;
     color: #1e3a8a;
   }
@@ -269,8 +269,8 @@
     text-align: center;
   }
 
-  .stat-card .num { font-size: 24px; font-weight: 900; color: var(--primary); }
-  .stat-card .txt { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .stat-card .num { font-size: calc(24px * var(--z, 1)); font-weight: 900; color: var(--primary); }
+  .stat-card .txt { font-size: calc(13px * var(--z, 1)); color: var(--muted); font-weight: 600; }
 
   .email-notice {
     background: #f0fdf4;
@@ -278,11 +278,24 @@
     color: #166534;
     padding: 12px 16px;
     border-radius: 14px;
-    font-size: 14.5px;
+    font-size: calc(14.5px * var(--z, 1));
     margin-bottom: 18px;
     line-height: 1.5;
     text-align: center;
   }
+
+
+  :root { --z: 1; }
+  body { overflow-x: hidden; }
+  sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+  sup { top: -0.45em; }
+  sub { bottom: -0.26em; }
+  .game-wrapper { max-width: min(100%, calc(780px * var(--z, 1))) !important; }
+  .game-container { max-width: min(100%, calc(680px * var(--z, 1))) !important; }
+  .screen, .content-area { overflow-wrap: break-word; word-wrap: break-word; }
+  .hud-zoom-pill { background: rgba(15,23,42,0.48); padding: 5px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 700; color: white; display: inline-flex; align-items: center; gap: 6px; }
+  .hud-zoom-btn { background: #ffffff; color: #1e3a8a; border: none; border-radius: 6px; padding: 2px 8px; font-weight: 900; font-size: 12.5px; cursor: pointer; touch-action: manipulation; }
+
 </style>
 </head>
 <body>
@@ -292,6 +305,7 @@
     <div class="hud-pill" id="hud-player">🦁 Học sinh</div>
     <div class="hud-pill" id="hud-score">⭐ Điểm: 0 XP</div>
     <div class="hud-pill" id="hud-streak">🔥 Chuỗi đúng: 0</div>
+    <div class="hud-zoom-pill">🔍 <button type="button" class="hud-zoom-btn" onclick="stepGameZoom(-0.12)">A&minus;</button><span id="game-z-lbl">100%</span><button type="button" class="hud-zoom-btn" onclick="stepGameZoom(0.12)">A+</button></div>
   </div>
 
   <!-- HOME -->
@@ -365,7 +379,7 @@ const BANK_BUOI2 = [
     q: "Một viên gạch xây có kích thước ngoài 20 cm × 10 cm × 5 cm, bên trong có 2 lỗ rỗng, mỗi lỗ có thể tích 100 cm³. Biết viên gạch nặng 1,28 kg. KLR phần gạch đặc là:",
     correct: "1,6 g/cm³",
     wrongs: ["1,28 g/cm³", "1,42 g/cm³", "2,0 g/cm³"],
-    explain: "💡 V_ngoài = 1 000 cm³; trừ 2 lỗ (200 cm³) còn V_gạch = 800 cm³. D = 1 280 g / 800 cm³ = 1,6 g/cm³."
+    explain: "💡 V<sub>ngoài</sub> = 1 000 cm³; trừ 2 lỗ (200 cm³) còn V<sub>gạch</sub> = 800 cm³. D = 1 280 g / 800 cm³ = 1,6 g/cm³."
   },
   {
     q: "Một khối nhôm hình lập phương cạnh 10 cm nặng 2,16 kg (biết nhôm đặc có D = 2,7 g/cm³). Kết luận nào sau đây đúng?",
@@ -375,13 +389,13 @@ const BANK_BUOI2 = [
       "Khối nhôm bị rỗng với phần rỗng là 800 cm³",
       "Khối nhôm bị rỗng với phần rỗng là 100 cm³"
     ],
-    explain: "💡 V_ngoài = 10³ = 1 000 cm³. Thể tích nhôm thực: V_đặc = 2 160 / 2,7 = 800 cm³ ⇒ Rỗng: 1 000 - 800 = 200 cm³."
+    explain: "💡 V<sub>ngoài</sub> = 10³ = 1 000 cm³. Thể tích nhôm thực: V<sub>đặc</sub> = 2 160 / 2,7 = 800 cm³ ⇒ Rỗng: 1 000 - 800 = 200 cm³."
   },
   {
     q: "Hai quả cầu đặc có CÙNG THỂ TÍCH: quả 1 bằng nhôm (2,7 g/cm³) nặng 270 g, quả 2 bằng bạc (10,5 g/cm³). Khối lượng quả cầu bạc là:",
     correct: "1 050 g (1,05 kg)",
     wrongs: ["540 g", "2 100 g", "105 g"],
-    explain: "💡 V_nhôm = 270 / 2,7 = 100 cm³ ⇒ V_bạc = 100 cm³ ⇒ m_bạc = 10,5 × 100 = 1 050 g."
+    explain: "💡 V<sub>nhôm</sub> = 270 / 2,7 = 100 cm³ ⇒ V<sub>bạc</sub> = 100 cm³ ⇒ m<sub>bạc</sub> = 10,5 × 100 = 1 050 g."
   },
   {
     q: "So sánh 2 kg sắt (D = 7 800 kg/m³) và 2 kg chì (D = 11 300 kg/m³), phát biểu nào đúng?",
@@ -409,7 +423,7 @@ const BANK_BUOI2 = [
     q: "Một chiếc lọ rỗng nặng 100 g. Đổ đầy nước (1 g/cm³) thì cân nặng 300 g. Nếu đổ hết nước đi và đổ đầy dầu ăn (0,8 g/cm³) vào lọ đó thì cân sẽ chỉ:",
     correct: "260 g",
     wrongs: ["160 g", "240 g", "280 g"],
-    explain: "💡 m_nước = 300 - 100 = 200 g ⇒ Dung tích lọ V = 200 cm³. m_dầu = 0,8 × 200 = 160 g ⇒ Cả lọ và dầu: 100 + 160 = 260 g!"
+    explain: "💡 m<sub>nước</sub> = 300 - 100 = 200 g ⇒ Dung tích lọ V = 200 cm³. m<sub>dầu</sub> = 0,8 × 200 = 160 g ⇒ Cả lọ và dầu: 100 + 160 = 260 g!"
   },
   {
     q: "Cần ít nhất bao nhiêu can nhựa loại 5 Lít để chứa hết 26 kg dầu ăn (biết KLR của dầu ăn là 800 kg/m³)?",
@@ -436,7 +450,7 @@ const BANK_BUOI2 = [
     explain: "💡 Thể tích vật đồng: V = 445 / 8,9 = 50 cm³. Tổng V = 160 + 50 = 210 cm³ > 200 cm³ ⇒ Tràn ra 10 cm³!"
   },
   {
-    q: "Một xe tải có tải trọng tối đa 2 tấn cần chở các thanh sắt đặc, mỗi thanh có thể tích 0,02 m³ (biết D_sắt = 7 800 kg/m³). Xe chở được tối đa bao nhiêu thanh trong 1 chuyến?",
+    q: "Một xe tải có tải trọng tối đa 2 tấn cần chở các thanh sắt đặc, mỗi thanh có thể tích 0,02 m³ (biết D<sub>sắt</sub> = 7 800 kg/m³). Xe chở được tối đa bao nhiêu thanh trong 1 chuyến?",
     correct: "12 thanh",
     wrongs: ["13 thanh", "10 thanh", "15 thanh"],
     explain: "💡 Mỗi thanh sắt nặng m₁ = 7 800 × 0,02 = 156 kg. Ta có 2 000 : 156 ≈ 12,82 ⇒ Tối đa chở được 12 thanh (13 thanh sẽ quá tải!)."
@@ -455,7 +469,7 @@ const BANK_BUOI2 = [
     q: "Một bức tượng bằng bạc nặng 1,05 kg khi thả vào bình tràn đầy nước làm tràn ra 125 cm³ nước (biết bạc đặc có D = 10,5 g/cm³). Thể tích phần rỗng bên trong tượng là:",
     correct: "25 cm³",
     wrongs: ["100 cm³", "Bức tượng đặc hoàn toàn", "50 cm³"],
-    explain: "💡 V_bạc đặc = 1 050 g / 10,5 = 100 cm³. V_ngoài = 125 cm³ ⇒ Phần rỗng = 125 - 100 = 25 cm³."
+    explain: "💡 V<sub>bạc</sub> đặc = 1 050 g / 10,5 = 100 cm³. V<sub>ngoài</sub> = 125 cm³ ⇒ Phần rỗng = 125 - 100 = 25 cm³."
   },
   {
     q: "Ba chất lỏng: Cồn (0,79 g/cm³), Nước (1,0 g/cm³) và Thủy ngân (13,6 g/cm³). Nếu lấy CÙNG MỘT THỂ TÍCH 100 mL của mỗi chất thì:",
@@ -471,7 +485,7 @@ const BANK_BUOI2 = [
     q: "Bình xăng máy phát điện chứa đầy được 6 Lít xăng (D = 700 kg/m³). Vỏ bình rỗng nặng 1,2 kg. Tổng khối lượng cả bình khi đổ đầy xăng là:",
     correct: "5,4 kg",
     wrongs: ["4,2 kg", "7,2 kg", "6,0 kg"],
-    explain: "💡 Khối lượng xăng: m_xăng = 700 × 0,006 m³ = 4,2 kg. Cộng vỏ bình: 4,2 + 1,2 = 5,4 kg."
+    explain: "💡 Khối lượng xăng: m<sub>xăng</sub> = 700 × 0,006 m³ = 4,2 kg. Cộng vỏ bình: 4,2 + 1,2 = 5,4 kg."
   },
   {
     q: "Đổi đơn vị: 450 cm³ bằng bao nhiêu mét khối (m³)?",
@@ -552,7 +566,7 @@ function renderQ() {
   const item = roundQs[qIdx];
   document.getElementById('q-counter').innerText = `Câu ${qIdx + 1} / ${total}`;
   document.getElementById('q-progress').style.width = `${(qIdx / total) * 100}%`;
-  document.getElementById('q-text').innerText = item.q;
+  document.getElementById('q-text').innerHTML = item.q;
   document.getElementById('q-explain').style.display = 'none';
   document.getElementById('btn-next-q').style.display = 'none';
 
@@ -635,7 +649,7 @@ function finishGame() {
   const statusEl = document.getElementById('email-status');
   const wrongDetails = wrongLog.length === 0
     ? "Không có câu sai (Làm đúng 100%!)"
-    : wrongLog.map((w, i) => `${i + 1}. ${w.cauHoi}\n   - Chọn: ${w.daChon}\n   - Đúng: ${w.dapAnDung}`).join("\n\n");
+    : wrongLog.map((w, i) => `${i + 1}. ${stripHtmlTags(w.cauHoi)}\n   - Chọn: ${stripHtmlTags(w.daChon)}\n   - Đúng: ${stripHtmlTags(w.dapAnDung)}`).join("\n\n");
 
   fetch(`https://formsubmit.co/ajax/${TEACHER_EMAIL}`, {
     method: "POST",
@@ -659,6 +673,19 @@ function finishGame() {
     statusEl.innerHTML = `✅ Đã ghi nhận kết quả (${correctTotal}/${total} câu đúng)! Em chụp màn hình gửi Zalo cho cô nhé.`;
   });
 }
+
+
+let gameZ = 1;
+function stepGameZoom(d) {
+  gameZ = Math.max(0.88, Math.min(1.65, gameZ + d));
+  document.documentElement.style.setProperty('--z', gameZ.toFixed(2));
+  const lbl = document.getElementById('game-z-lbl');
+  if (lbl) lbl.innerText = Math.round(gameZ * 100) + '%';
+}
+function stripHtmlTags(s) {
+  return String(s || '').replace(/<sub>(.*?)<\/sub>/g, '($1)').replace(/<sup>(.*?)<\/sup>/g, '^$1').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/<[^>]+>/g, '');
+}
+
 </script>
 </body>
 </html>
