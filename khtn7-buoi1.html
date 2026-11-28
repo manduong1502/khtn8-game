@@ -141,7 +141,7 @@
   }
 
   .section-header h2 {
-    font-size: 23px;
+    font-size: calc(23px * var(--z, 1));
     font-weight: 800;
     color: #0c4a6e;
     display: flex;
@@ -150,7 +150,7 @@
   }
 
   .section-header p {
-    font-size: 15px;
+    font-size: calc(15px * var(--z, 1));
     color: var(--muted);
     margin-top: 4px;
   }
@@ -193,7 +193,7 @@
   }
 
   .unit-panel-title {
-    font-size: 17px;
+    font-size: calc(17px * var(--z, 1));
     font-weight: 800;
     color: #0c4a6e;
     margin-bottom: 12px;
@@ -219,14 +219,14 @@
   }
 
   .rule-tile .big-eq {
-    font-size: 20px;
+    font-size: calc(20px * var(--z, 1));
     font-weight: 900;
     color: #0369a1;
     margin-bottom: 4px;
   }
 
   .rule-tile .sub-tip {
-    font-size: 13.5px;
+    font-size: calc(13.5px * var(--z, 1));
     color: #475569;
     font-weight: 600;
   }
@@ -269,7 +269,7 @@
     display: inline-block;
     background: #e0f2fe;
     color: #0369a1;
-    font-size: 13px;
+    font-size: calc(13px * var(--z, 1));
     font-weight: 800;
     padding: 4px 12px;
     border-radius: 12px;
@@ -277,7 +277,7 @@
   }
 
   .ex-title {
-    font-size: 18px;
+    font-size: calc(18px * var(--z, 1));
     font-weight: 700;
     color: #0f172a;
     line-height: 1.55;
@@ -289,7 +289,7 @@
     border-left: 4px solid #f59e0b;
     padding: 10px 14px;
     border-radius: 0 10px 10px 0;
-    font-size: 15px;
+    font-size: calc(15px * var(--z, 1));
     color: #92400e;
     margin-bottom: 12px;
     display: none;
@@ -308,7 +308,7 @@
     border: 2px solid #fcd34d;
     border-radius: 10px;
     padding: 9px 15px;
-    font-size: 14px;
+    font-size: calc(14px * var(--z, 1));
     font-weight: 700;
     cursor: pointer;
   }
@@ -319,7 +319,7 @@
     border: 2px solid #cbd5e1;
     border-radius: 10px;
     padding: 9px 16px;
-    font-size: 14px;
+    font-size: calc(14px * var(--z, 1));
     font-weight: 700;
     cursor: pointer;
   }
@@ -342,7 +342,7 @@
     border-radius: 0 12px 12px 0;
     padding: 16px 20px;
     margin-top: 14px;
-    font-size: 16.5px;
+    font-size: calc(16.5px * var(--z, 1));
     line-height: 1.7;
   }
 
@@ -354,7 +354,7 @@
     padding: 1px 8px;
     border-radius: 6px;
     margin-right: 6px;
-    font-size: 14px;
+    font-size: calc(14px * var(--z, 1));
   }
 
   .quiz-opt-btn {
@@ -363,7 +363,7 @@
     border: 2px solid #cbd5e1;
     border-radius: 12px;
     background: white;
-    font-size: 15.5px;
+    font-size: calc(15.5px * var(--z, 1));
     font-weight: 600;
     color: #1e293b;
     cursor: pointer;
@@ -386,7 +386,7 @@
     align-items: center;
     justify-content: center;
     font-weight: 800;
-    font-size: 14px;
+    font-size: calc(14px * var(--z, 1));
     flex-shrink: 0;
   }
 
@@ -468,9 +468,46 @@
   .btn-submit {
     background: linear-gradient(135deg, #10b981, #059669);
     color: white; border: none; padding: 13px 22px; border-radius: 13px;
-    font-size: 15.5px; font-weight: 800; cursor: pointer; text-decoration: none;
+    font-size: calc(15.5px * var(--z, 1)); font-weight: 800; cursor: pointer; text-decoration: none;
     display: inline-flex; align-items: center; gap: 8px;
   }
+
+
+  /* === TABLET REFLOW ZOOM & SPOTLIGHT NOTE-COPYING ENGINE === */
+  :root { --z: 1; --spot-z: 1.35; }
+  body { overflow-x: hidden; }
+  sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+  sup { top: -0.45em; }
+  sub { bottom: -0.26em; }
+  header { flex-wrap: wrap; }
+  main { max-width: min(100%, calc(1220px * var(--z, 1))) !important; font-size: calc(16px * var(--z, 1)); }
+  .card { overflow-wrap: break-word; word-wrap: break-word; }
+  .unit-chain { flex-wrap: wrap !important; row-gap: 10px !important; }
+  .unit-box { flex: 1 1 auto; }
+
+  .zoom-bar { display: inline-flex; align-items: center; gap: 6px; background: rgba(15,23,42,0.32); border: 1.5px solid rgba(255,255,255,0.38); padding: 5px 10px; border-radius: 999px; }
+  .zoom-label { font-size: 12.5px; font-weight: 700; color: #f0f9ff; white-space: nowrap; }
+  .zoom-btn { background: #ffffff; color: #0f172a; border: none; border-radius: 8px; padding: 4px 11px; font-size: 13.5px; font-weight: 900; cursor: pointer; touch-action: manipulation; }
+  .zoom-btn:active { transform: scale(0.95); }
+  .zoom-val { background: transparent; color: #fde047; border: 1px dashed rgba(253,224,71,0.65); border-radius: 8px; padding: 3px 9px; font-size: 13px; font-weight: 800; cursor: pointer; min-width: 50px; text-align: center; }
+
+  .btn-spotlight { background: #eef2ff; color: #3730a3; border: 1.5px solid #c7d2fe; padding: 6px 12px; border-radius: 9px; font-size: 13px !important; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; touch-action: manipulation; white-space: nowrap; }
+  .btn-spotlight:hover { background: #e0e7ff; border-color: #818cf8; }
+  .block-top-actions { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+
+  #spotlight-modal { display: none; position: fixed; inset: 0; z-index: 9600; background: rgba(15,23,42,0.85); backdrop-filter: blur(4px); padding: 14px; align-items: center; justify-content: center; }
+  #spotlight-modal.open { display: flex; }
+  .spotlight-sheet { background: #ffffff; width: 96vw; max-width: 1360px; max-height: 93vh; border-radius: 22px; box-shadow: 0 25px 60px rgba(0,0,0,0.45); display: flex; flex-direction: column; overflow: hidden; border: 2px solid #93c5fd; }
+  .spotlight-bar { background: linear-gradient(135deg, #0f172a, #1d4ed8); color: white; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .spotlight-bar-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .spotlight-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .spot-btn { background: rgba(255,255,255,0.18); color: white; border: 1.5px solid rgba(255,255,255,0.4); padding: 7px 14px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+  .spot-btn.hint-ctl { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+  .spot-btn.primary { background: #fde047; color: #0f172a; border-color: #facc15; }
+  .spot-btn.close { background: #ef4444; color: white; border-color: #f87171; }
+  .spotlight-body { padding: 28px 30px; overflow-y: auto; flex: 1; --z: var(--spot-z, 1.35); font-size: calc(16px * var(--z, 1.35)); overflow-wrap: break-word; word-wrap: break-word; }
+  .spotlight-body .ex-card, .spotlight-body .formula-hero, .spotlight-body .golden-box, .spotlight-body .unit-chain-container, .spotlight-body .unit-panel, .spotlight-body .triangle-box, .spotlight-body .method-box, .spotlight-body .sim-panel, .spotlight-body .sim-card { margin: 0; box-shadow: none; }
+
 </style>
 </head>
 <body>
@@ -483,12 +520,30 @@
 <div id="snip-overlay"></div>
 <div id="snip-rect"></div>
 
+<div id="spotlight-modal" onclick="if(event.target===this) closeSpotlight()">
+  <div class="spotlight-sheet">
+    <div class="spotlight-bar">
+      <div class="spotlight-bar-title">🔍 CHẾ ĐỘ PHÓNG TO RÕ NÉT (TỰ ĐỘNG XUỐNG DÒNG)</div>
+      <div class="spotlight-controls">
+        <button type="button" class="spot-btn" onclick="changeSpotScale(-0.15)">A&minus;</button>
+        <span id="spot-scale-label" style="font-weight:900; color:#fde047; min-width:52px; text-align:center;">135%</span>
+        <button type="button" class="spot-btn" onclick="changeSpotScale(0.15)">A+</button>
+        <button type="button" class="spot-btn hint-ctl" id="spot-hint-btn" style="display:none;" onclick="toggleSpotHint()">💡 Hiện / Ẩn gợi ý</button>
+        <button type="button" class="spot-btn primary" id="spot-sol-btn" style="display:none;" onclick="toggleSpotSolution()">👁️ Hiện / Ẩn lời giải</button>
+        <button type="button" class="spot-btn close" onclick="closeSpotlight()">✖ Thu nhỏ lại</button>
+      </div>
+    </div>
+    <div class="spotlight-body" id="spotlight-body"></div>
+  </div>
+</div>
+
 <div class="sticky-top-shell">
   <header>
     <div class="logo-title">
       <h1><span>🏃</span> KHTN 7 &mdash; CHƯƠNG III: TỐC ĐỘ (BUỔI 1)</h1>
       <p>Ôn tập đổi đơn vị Quãng đường - Thời gian & Bài 8: Tốc độ chuyển động</p>
     </div>
+    <div class="zoom-bar"><span class="zoom-label">🔍 Cỡ chữ:</span><button type="button" class="zoom-btn" onclick="changePageScale(-1)">A&minus;</button><button type="button" class="zoom-val" id="page-scale-label" onclick="resetPageScale()">100%</button><button type="button" class="zoom-btn" onclick="changePageScale(1)">A+</button></div>
   </header>
 
   <nav class="tab-bar">
@@ -563,7 +618,7 @@
       <hr style="margin:26px 0; border:none; border-top:2px dashed #cbd5e1;">
 
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-        <h3 style="font-size:19px; color:#0c4a6e;">🎮 Trò chơi phản xạ: 8 câu đổi quãng đường & thời gian (<span id="u-score" style="color:#059669;">0/8</span>)</h3>
+        <h3 style="font-size:calc(19px * var(--z, 1)); color:#0c4a6e;">🎮 Trò chơi phản xạ: 8 câu đổi quãng đường & thời gian (<span id="u-score" style="color:#059669;">0/8</span>)</h3>
         <button class="btn-reset" onclick="resetUnitGame()">🔄 Làm lại</button>
       </div>
       <div id="unit-game-box"></div>
@@ -593,13 +648,13 @@
           </div>
         </div>
         <canvas id="raceCanvas" width="820" height="215" style="width:100%; height:auto; background:white; border-radius:14px; border:1.5px solid #cbd5e1;"></canvas>
-        <div id="race-caption" style="margin-top:10px; padding:12px 16px; background:#e0f2fe; border-radius:10px; font-size:15.5px; font-weight:700; color:#0c4a6e;">
+        <div id="race-caption" style="margin-top:10px; padding:12px 16px; background:#e0f2fe; border-radius:10px; font-size:calc(15.5px * var(--z, 1)); font-weight:700; color:#0c4a6e;">
           Bấm chọn Trường hợp 1 hoặc Trường hợp 2 để xem cuộc đua giữa bạn An và bạn Bình!
         </div>
       </div>
 
       <!-- KẾT LUẬN ĐỊNH NGHĨA SGK -->
-      <div style="background:#f0fdf4; border-left:5px solid #10b981; padding:16px 20px; border-radius:0 14px 14px 0; margin:18px 0; font-size:16px; line-height:1.65;">
+      <div style="background:#f0fdf4; border-left:5px solid #10b981; padding:16px 20px; border-radius:0 14px 14px 0; margin:18px 0; font-size:calc(16px * var(--z, 1)); line-height:1.65;">
         <strong>📌 Hai cách so sánh nhanh / chậm trong đời sống:</strong><br>
         &bull; <strong>Cách 1:</strong> Trong <u>cùng một thời gian</u>, ai đi được quãng đường <strong>dài hơn</strong> thì người đó đi <strong>nhanh hơn</strong>.<br>
         &bull; <strong>Cách 2:</strong> Trên <u>cùng một quãng đường</u>, ai mất <strong>ít thời gian hơn</strong> thì người đó đi <strong>nhanh hơn</strong>.<br>
@@ -609,7 +664,7 @@
       <!-- TAM GIÁC CÔNG THỨC TƯƠNG TÁC (CHẠM CHE CHỮ NÀO RA CÔNG THỨC CHỮ ĐÓ) -->
       <div class="triangle-box">
         <div style="text-align:center;">
-          <div style="font-size:15px; font-weight:800; color:#0369a1; margin-bottom:8px;">👆 CHẠM VÀO CHỮ MUỐN TÌM TRONG TAM GIÁC:</div>
+          <div style="font-size:calc(15px * var(--z, 1)); font-weight:800; color:#0369a1; margin-bottom:8px;">👆 CHẠM VÀO CHỮ MUỐN TÌM TRONG TAM GIÁC:</div>
           <svg viewBox="0 0 280 230" style="max-width:270px; width:100%; cursor:pointer;">
             <!-- Khung tam giác -->
             <polygon points="140,15 20,215 260,215" fill="#ffffff" stroke="#0284c7" stroke-width="5" stroke-linejoin="round"/>
@@ -639,13 +694,13 @@
         </div>
 
         <div class="tri-result-card" id="tri-explain-panel">
-          <div style="font-size:14px; font-weight:800; color:#b45309; text-transform:uppercase;">Đang chọn tìm: TỐC ĐỘ (v)</div>
-          <div style="font-size:42px; font-weight:900; color:#0c4a6e; margin:10px 0; font-family:Georgia, serif;">
+          <div style="font-size:calc(14px * var(--z, 1)); font-weight:800; color:#b45309; text-transform:uppercase;">Đang chọn tìm: TỐC ĐỘ (v)</div>
+          <div style="font-size:calc(42px * var(--z, 1)); font-weight:900; color:#0c4a6e; margin:10px 0; font-family:Georgia, serif;">
             v = s : t &nbsp; (hay v = <sup>s</sup>&frasl;<sub>t</sub>)
           </div>
-          <p style="font-size:16px; color:#334155; line-height:1.55;">
+          <p style="font-size:calc(16px * var(--z, 1)); color:#334155; line-height:1.55;">
             Lấy tay che chữ <strong>v</strong> đi &rarr; Còn chữ <strong>s nằm trên</strong>, chữ <strong>t nằm dưới</strong> &rArr; Lấy trên <strong>CHIA</strong> dưới!<br>
-            <span style="font-size:14.5px; color:#0369a1; font-weight:700;">&bull; s: quãng đường (m hoặc km) &nbsp;|&nbsp; t: thời gian (s hoặc h) &nbsp;|&nbsp; v: tốc độ (m/s hoặc km/h)</span>
+            <span style="font-size:calc(14.5px * var(--z, 1)); color:#0369a1; font-weight:700;">&bull; s: quãng đường (m hoặc km) &nbsp;|&nbsp; t: thời gian (s hoặc h) &nbsp;|&nbsp; v: tốc độ (m/s hoặc km/h)</span>
           </p>
         </div>
       </div>
@@ -670,21 +725,21 @@
 
       <!-- MẸO SỐ 3,6 TRỰC QUAN -->
       <div style="background:linear-gradient(135deg,#fef3c7,#fffbeb); border:2px solid #f59e0b; border-radius:18px; padding:20px; margin-bottom:22px; text-align:center;">
-        <div style="font-size:17px; font-weight:800; color:#92400e; margin-bottom:10px;">⭐ BÍ KÍP CON SỐ 3,6 (1 m/s = 3,6 km/h)</div>
+        <div style="font-size:calc(17px * var(--z, 1)); font-weight:800; color:#92400e; margin-bottom:10px;">⭐ BÍ KÍP CON SỐ 3,6 (1 m/s = 3,6 km/h)</div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px;">
           <div style="background:white; border:2px solid #34d399; border-radius:14px; padding:14px;">
-            <div style="font-size:19px; font-weight:900; color:#047857;">m/s &rarr; km/h : NHÂN 3,6</div>
-            <div style="font-size:14.5px; color:#334155; margin-top:4px;">Ví dụ: <strong>10 m/s</strong> = 10 &times; 3,6 = <strong>36 km/h</strong></div>
+            <div style="font-size:calc(19px * var(--z, 1)); font-weight:900; color:#047857;">m/s &rarr; km/h : NHÂN 3,6</div>
+            <div style="font-size:calc(14.5px * var(--z, 1)); color:#334155; margin-top:4px;">Ví dụ: <strong>10 m/s</strong> = 10 &times; 3,6 = <strong>36 km/h</strong></div>
           </div>
           <div style="background:white; border:2px solid #60a5fa; border-radius:14px; padding:14px;">
-            <div style="font-size:19px; font-weight:900; color:#1d4ed8;">km/h &rarr; m/s : CHIA 3,6</div>
-            <div style="font-size:14.5px; color:#334155; margin-top:4px;">Ví dụ: <strong>54 km/h</strong> = 54 : 3,6 = <strong>15 m/s</strong></div>
+            <div style="font-size:calc(19px * var(--z, 1)); font-weight:900; color:#1d4ed8;">km/h &rarr; m/s : CHIA 3,6</div>
+            <div style="font-size:calc(14.5px * var(--z, 1)); color:#334155; margin-top:4px;">Ví dụ: <strong>54 km/h</strong> = 54 : 3,6 = <strong>15 m/s</strong></div>
           </div>
         </div>
       </div>
 
       <!-- 6 CÂU NHẨM ĐỔI m/s <-> km/h -->
-      <h3 style="font-size:18px; color:#0c4a6e; margin-bottom:12px;">3.1. Luyện tay đổi nhanh m/s và km/h (6 câu cơ bản)</h3>
+      <h3 style="font-size:calc(18px * var(--z, 1)); color:#0c4a6e; margin-bottom:12px;">3.1. Luyện tay đổi nhanh m/s và km/h (6 câu cơ bản)</h3>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px; margin-bottom:22px;">
         <div class="ex-card">
           <div class="ex-title">1) 5 m/s = ............. km/h</div>
@@ -722,7 +777,7 @@
 
       <hr style="margin:26px 0; border:none; border-top:2px dashed #cbd5e1;">
 
-      <h3 style="font-size:18.5px; color:#0c4a6e; margin-bottom:12px;">3.2. Trắc nghiệm củng cố Bài 8 (8 câu &mdash; Điểm: <span id="t8-score" style="color:#059669;">0/8</span>)</h3>
+      <h3 style="font-size:calc(18.5px * var(--z, 1)); color:#0c4a6e; margin-bottom:12px;">3.2. Trắc nghiệm củng cố Bài 8 (8 câu &mdash; Điểm: <span id="t8-score" style="color:#059669;">0/8</span>)</h3>
       <div id="t8-quiz-box"></div>
     </div>
   </section>
@@ -740,7 +795,7 @@
         <button class="btn-reset" onclick="resetPractice8()">🔄 Đặt lại toàn bộ 8 bài</button>
       </div>
 
-      <div style="background:#e0f2fe; border:1.5px solid #7dd3fc; border-radius:14px; padding:14px 18px; margin-bottom:20px; font-size:15.5px; color:#0c4a6e; line-height:1.6;">
+      <div style="background:#e0f2fe; border:1.5px solid #7dd3fc; border-radius:14px; padding:14px 18px; margin-bottom:20px; font-size:calc(15.5px * var(--z, 1)); color:#0c4a6e; line-height:1.6;">
         <strong>Quy trình 3 bước làm mọi bài toán Tốc độ không bao giờ nhầm:</strong><br>
         &bull; <strong>Bước 1 (Tóm tắt & kiểm tra đơn vị):</strong> Gạch chân đề cho <code>s</code>, <code>t</code> hay <code>v</code>? Nếu đơn vị lệch nhau (ví dụ km mà đi với phút) thì đổi về cùng cặp chuẩn <code>(m và s)</code> hoặc <code>(km và h)</code>.<br>
         &bull; <strong>Bước 2 (Chọn công thức từ Tam giác):</strong> Tìm tốc độ <code>v = s / t</code> &nbsp;|&nbsp; Tìm quãng đường <code>s = v &middot; t</code> &nbsp;|&nbsp; Tìm thời gian <code>t = s / v</code>.<br>
@@ -925,8 +980,8 @@
       </div>
 
       <div style="background:#f0f9ff; border:2px solid #7dd3fc; border-radius:16px; padding:20px; margin-bottom:18px;">
-        <h4 style="color:#0369a1; font-size:16.5px; margin-bottom:8px;">🎯 CỔNG TRÒ CHƠI ÔN TẬP TỐC ĐỘ LỚP 7 (CHỌN CHẶNG 1 - BUỔI 1)</h4>
-        <p style="font-size:15px; color:#0c4a6e; margin-bottom:14px; line-height:1.55;">
+        <h4 style="color:#0369a1; font-size:calc(16.5px * var(--z, 1)); margin-bottom:8px;">🎯 CỔNG TRÒ CHƠI ÔN TẬP TỐC ĐỘ LỚP 7 (CHỌN CHẶNG 1 - BUỔI 1)</h4>
+        <p style="font-size:calc(15px * var(--z, 1)); color:#0c4a6e; margin-bottom:14px; line-height:1.55;">
           Mỗi lượt gồm 10 câu cơ bản rèn đổi đơn vị thời gian, đổi m/s &harr; km/h và áp dụng Tam giác công thức <code>v = s / t</code>.
         </p>
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
@@ -935,7 +990,7 @@
         </div>
       </div>
 
-      <textarea id="zalo-g7b1" style="width:100%; height:175px; padding:14px; border:2px solid #cbd5e1; border-radius:12px; font-size:14.5px; line-height:1.55; outline:none;">Cô gửi các em bài tập trò chơi ôn luyện Buổi 1 môn KHTN 7 - Bài 8: Tốc độ chuyển động:
+      <textarea id="zalo-g7b1" style="width:100%; height:175px; padding:14px; border:2px solid #cbd5e1; border-radius:12px; font-size:calc(14.5px * var(--z, 1)); line-height:1.55; outline:none;">Cô gửi các em bài tập trò chơi ôn luyện Buổi 1 môn KHTN 7 - Bài 8: Tốc độ chuyển động:
 🔗 Link làm bài: https://manduong1502.github.io/khtn8-game/khtn7-tocdo-game.html?buoi=1
 
 Hướng dẫn làm bài:
@@ -995,21 +1050,21 @@ function selectTriVar(v) {
   const panel = document.getElementById('tri-explain-panel');
   if (v === 'v') {
     panel.innerHTML = `
-      <div style="font-size:14px; font-weight:800; color:#b45309; text-transform:uppercase;">Đang chọn tìm: TỐC ĐỘ (v)</div>
-      <div style="font-size:40px; font-weight:900; color:#0c4a6e; margin:10px 0;">v = s : t &nbsp;(hay v = <sup>s</sup>&frasl;<sub>t</sub>)</div>
-      <p style="font-size:16px; color:#334155; line-height:1.55;">Che chữ <strong>v</strong> đi &rarr; Còn <strong>s ở trên</strong>, <strong>t ở dưới</strong> &rArr; Lấy quãng đường <strong>CHIA</strong> thời gian!</p>
+      <div style="font-size:calc(14px * var(--z, 1)); font-weight:800; color:#b45309; text-transform:uppercase;">Đang chọn tìm: TỐC ĐỘ (v)</div>
+      <div style="font-size:calc(40px * var(--z, 1)); font-weight:900; color:#0c4a6e; margin:10px 0;">v = s : t &nbsp;(hay v = <sup>s</sup>&frasl;<sub>t</sub>)</div>
+      <p style="font-size:calc(16px * var(--z, 1)); color:#334155; line-height:1.55;">Che chữ <strong>v</strong> đi &rarr; Còn <strong>s ở trên</strong>, <strong>t ở dưới</strong> &rArr; Lấy quãng đường <strong>CHIA</strong> thời gian!</p>
     `;
   } else if (v === 's') {
     panel.innerHTML = `
-      <div style="font-size:14px; font-weight:800; color:#047857; text-transform:uppercase;">Đang chọn tìm: QUÃNG ĐƯỜNG (s)</div>
-      <div style="font-size:40px; font-weight:900; color:#047857; margin:10px 0;">s = v &times; t</div>
-      <p style="font-size:16px; color:#334155; line-height:1.55;">Che chữ <strong>s</strong> trên đỉnh đi &rarr; Còn <strong>v và t đứng cạnh nhau ở hàng dưới</strong> &rArr; Lấy tốc độ <strong>NHÂN</strong> thời gian!</p>
+      <div style="font-size:calc(14px * var(--z, 1)); font-weight:800; color:#047857; text-transform:uppercase;">Đang chọn tìm: QUÃNG ĐƯỜNG (s)</div>
+      <div style="font-size:calc(40px * var(--z, 1)); font-weight:900; color:#047857; margin:10px 0;">s = v &times; t</div>
+      <p style="font-size:calc(16px * var(--z, 1)); color:#334155; line-height:1.55;">Che chữ <strong>s</strong> trên đỉnh đi &rarr; Còn <strong>v và t đứng cạnh nhau ở hàng dưới</strong> &rArr; Lấy tốc độ <strong>NHÂN</strong> thời gian!</p>
     `;
   } else {
     panel.innerHTML = `
-      <div style="font-size:14px; font-weight:800; color:#6d28d9; text-transform:uppercase;">Đang chọn tìm: THỜI GIAN (t)</div>
-      <div style="font-size:40px; font-weight:900; color:#6d28d9; margin:10px 0;">t = s : v &nbsp;(hay t = <sup>s</sup>&frasl;<sub>v</sub>)</div>
-      <p style="font-size:16px; color:#334155; line-height:1.55;">Che chữ <strong>t</strong> đi &rarr; Còn <strong>s ở trên</strong>, <strong>v ở dưới</strong> &rArr; Lấy quãng đường <strong>CHIA</strong> tốc độ!</p>
+      <div style="font-size:calc(14px * var(--z, 1)); font-weight:800; color:#6d28d9; text-transform:uppercase;">Đang chọn tìm: THỜI GIAN (t)</div>
+      <div style="font-size:calc(40px * var(--z, 1)); font-weight:900; color:#6d28d9; margin:10px 0;">t = s : v &nbsp;(hay t = <sup>s</sup>&frasl;<sub>v</sub>)</div>
+      <p style="font-size:calc(16px * var(--z, 1)); color:#334155; line-height:1.55;">Che chữ <strong>t</strong> đi &rarr; Còn <strong>s ở trên</strong>, <strong>v ở dưới</strong> &rArr; Lấy quãng đường <strong>CHIA</strong> tốc độ!</p>
     `;
   }
 }
@@ -1162,7 +1217,7 @@ function buildMCBlock(dataArr, containerId, scoreId, prefix, scoreRefSetter) {
     const card = document.createElement('div');
     card.className = 'ex-card';
     card.style.background = '#f8fafc';
-    let html = `<div class="ex-title" style="font-size:16.5px;">${item.q}</div><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px;">`;
+    let html = `<div class="ex-title" style="font-size:calc(16.5px * var(--z, 1));">${item.q}</div><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px;">`;
     item.opts.forEach((opt, oIdx) => {
       html += `
         <button class="quiz-opt-btn" id="${prefix}-${idx}-${oIdx}" onclick="pickMC('${prefix}', ${idx}, ${oIdx})">
@@ -1171,7 +1226,7 @@ function buildMCBlock(dataArr, containerId, scoreId, prefix, scoreRefSetter) {
         </button>
       `;
     });
-    html += `</div><div id="${prefix}-exp-${idx}" style="display:none; margin-top:10px; padding:10px 14px; border-radius:8px; font-size:14.5px;"></div>`;
+    html += `</div><div id="${prefix}-exp-${idx}" style="display:none; margin-top:10px; padding:10px 14px; border-radius:8px; font-size:calc(14.5px * var(--z, 1));"></div>`;
     card.innerHTML = html;
     box.appendChild(card);
   });
@@ -1465,6 +1520,213 @@ window.addEventListener('DOMContentLoaded', () => {
   buildMCBlock(LESSON8_QUESTIONS, 't8-quiz-box', 't8-score', 'l8', v => t8Score = v);
   drawRaceCanvas();
 });
+
+
+// === TABLET REFLOW ZOOM & FULLSCREEN SPOTLIGHT ENGINE ===
+const PAGE_SCALES = [85, 100, 115, 130, 145, 165, 185];
+let pageScaleIdx = 1;
+let spotScale = 1.35;
+
+function applyPageScale() {
+  const pct = PAGE_SCALES[pageScaleIdx];
+  document.documentElement.style.setProperty('--z', (pct / 100).toFixed(2));
+  const lbl = document.getElementById('page-scale-label');
+  if (lbl) lbl.innerText = pct + '%';
+  if (typeof WB_REGISTRY !== 'undefined') {
+    setTimeout(() => Object.keys(WB_REGISTRY).forEach(id => resizeWB(id)), 45);
+  }
+}
+function changePageScale(dir) {
+  pageScaleIdx = Math.max(0, Math.min(PAGE_SCALES.length - 1, pageScaleIdx + dir));
+  applyPageScale();
+}
+function resetPageScale() {
+  pageScaleIdx = 1;
+  applyPageScale();
+}
+
+function attachSpotlightButtons() {
+  // 1. Key theory / formula / unit / simulation / rule containers
+  const blockSel = '.unit-chain-container, .unit-panel, .golden-box, .formula-hero, .triangle-box, .method-box, .sim-panel, .sim-card, .rule-cards-3, .signs-grid';
+  document.querySelectorAll(blockSel).forEach(blk => {
+    if (blk.closest('#tab-hw')) return;
+    if (blk.parentElement && blk.parentElement.closest('.unit-chain-container, .sim-panel, .sim-card') && blk.classList.contains('golden-box')) {
+      // still allow golden-box to have its own spotlight if desired, or skip duplicate nested
+    }
+    if (blk.querySelector(':scope > .block-top-actions')) return;
+    const bar = document.createElement('div');
+    bar.className = 'block-top-actions';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn-spotlight';
+    b.innerHTML = '🔍 Phóng to khung này';
+    b.onclick = () => openSpotlight(blk);
+    bar.appendChild(b);
+    blk.insertBefore(bar, blk.firstChild);
+  });
+
+  // 2. Standalone callout boxes inside .card (e.g. border-left theory boxes & standalone SVG/tables)
+  document.querySelectorAll('.card > div, .card > table.compare-table, .card > table.data-table').forEach(el => {
+    if (el.closest('#tab-hw')) return;
+    if (el.id && el.id.startsWith('wb-')) return;
+    if (el.classList.contains('section-header') || el.classList.contains('smart-wb-wrapper') || el.classList.contains('timer-bar')) return;
+    if (el.matches(blockSel) || el.classList.contains('ex-card')) return;
+    if (el.tagName === 'TABLE') {
+      if (el.previousElementSibling && el.previousElementSibling.classList.contains('table-spot-bar')) return;
+      const bar = document.createElement('div');
+      bar.className = 'block-top-actions table-spot-bar';
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn-spotlight';
+      b.innerHTML = '🔍 Phóng to bảng này';
+      b.onclick = () => openSpotlight(el);
+      bar.appendChild(b);
+      el.parentNode.insertBefore(bar, el);
+      return;
+    }
+    const st = el.getAttribute('style') || '';
+    if ((st.includes('border-left') || st.includes('border:') || st.includes('border :')) && !el.querySelector('.btn-spotlight')) {
+      const bar = document.createElement('div');
+      bar.className = 'block-top-actions';
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn-spotlight';
+      b.innerHTML = '🔍 Phóng to khung này';
+      b.onclick = () => openSpotlight(el);
+      bar.appendChild(b);
+      el.insertBefore(bar, el.firstChild);
+    }
+  });
+
+  // 3. Every exercise / quiz card (.ex-card)
+  document.querySelectorAll('.ex-card').forEach(card => {
+    if (card.querySelector('.btn-spotlight')) return;
+    const row = card.querySelector('.ex-btn-row');
+    const ansBtn = card.querySelector('.ans-toggle-btn');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-spotlight';
+    btn.innerHTML = row || ansBtn ? '🔍 Phóng to chép bài' : '🔍 Phóng to';
+    btn.onclick = () => openSpotlight(card);
+    if (row) {
+      row.appendChild(btn);
+    } else if (ansBtn) {
+      ansBtn.insertAdjacentElement('afterend', btn);
+      btn.style.marginLeft = '8px';
+    } else {
+      const titleEl = card.querySelector('.ex-title');
+      if (titleEl && !card.querySelector('.ex-badge')) {
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'display:flex; justify-content:space-between; align-items:flex-start; gap:10px;';
+        titleEl.parentNode.insertBefore(wrap, titleEl);
+        titleEl.style.flex = '1';
+        wrap.appendChild(titleEl);
+        wrap.appendChild(btn);
+      } else {
+        const bar = document.createElement('div');
+        bar.className = 'block-top-actions';
+        bar.appendChild(btn);
+        card.insertBefore(bar, card.firstChild);
+      }
+    }
+  });
+}
+
+function openSpotlight(sourceEl) {
+  if (!sourceEl) return;
+  const body = document.getElementById('spotlight-body');
+  body.innerHTML = '';
+  const clone = sourceEl.cloneNode(true);
+  clone.querySelectorAll('.smart-wb-wrapper, [id$="-wrap"], .wb-toggle-btn, .ans-toggle-btn, .hint-btn, .btn-spotlight, .block-top-actions, .btn-action-soft, .btn-reset').forEach(el => el.remove());
+
+  const srcCanvases = sourceEl.querySelectorAll('canvas');
+  const dstCanvases = clone.querySelectorAll('canvas');
+  srcCanvases.forEach((sc, i) => {
+    if (dstCanvases[i] && sc.width > 0 && sc.height > 0) {
+      dstCanvases[i].width = sc.width;
+      dstCanvases[i].height = sc.height;
+      dstCanvases[i].getContext('2d').drawImage(sc, 0, 0);
+    }
+  });
+
+  const hint = clone.querySelector('.hint-strip');
+  const hintBtn = document.getElementById('spot-hint-btn');
+  if (hint) {
+    hintBtn.style.display = 'inline-block';
+    const srcHint = sourceEl.querySelector('.hint-strip');
+    hint.style.display = (srcHint && srcHint.style.display === 'block') ? 'block' : 'none';
+    hintBtn.innerHTML = hint.style.display === 'block' ? '🙈 Ẩn gợi ý' : '💡 Hiện gợi ý';
+  } else {
+    hintBtn.style.display = 'none';
+  }
+
+  const sol = clone.querySelector('.solution-box');
+  const solBtn = document.getElementById('spot-sol-btn');
+  if (sol) {
+    solBtn.style.display = 'inline-block';
+    sol.style.display = 'block';
+    solBtn.innerHTML = '🙈 Ẩn lời giải';
+  } else {
+    solBtn.style.display = 'none';
+  }
+
+  body.appendChild(clone);
+  document.documentElement.style.setProperty('--spot-z', spotScale.toFixed(2));
+  document.getElementById('spot-scale-label').innerText = Math.round(spotScale * 100) + '%';
+  document.getElementById('spotlight-modal').classList.add('open');
+}
+
+function toggleSpotHint() {
+  const hint = document.querySelector('#spotlight-body .hint-strip');
+  const btn = document.getElementById('spot-hint-btn');
+  if (!hint) return;
+  if (hint.style.display === 'none') {
+    hint.style.display = 'block';
+    btn.innerHTML = '🙈 Ẩn gợi ý';
+  } else {
+    hint.style.display = 'none';
+    btn.innerHTML = '💡 Hiện gợi ý';
+  }
+}
+
+function toggleSpotSolution() {
+  const sol = document.querySelector('#spotlight-body .solution-box');
+  const btn = document.getElementById('spot-sol-btn');
+  if (!sol) return;
+  if (sol.style.display === 'none') {
+    sol.style.display = 'block';
+    btn.innerHTML = '🙈 Ẩn lời giải';
+  } else {
+    sol.style.display = 'none';
+    btn.innerHTML = '👁️ Hiện lời giải';
+  }
+}
+
+function changeSpotScale(delta) {
+  spotScale = Math.max(0.95, Math.min(2.25, spotScale + delta));
+  document.documentElement.style.setProperty('--spot-z', spotScale.toFixed(2));
+  document.getElementById('spot-scale-label').innerText = Math.round(spotScale * 100) + '%';
+}
+
+function closeSpotlight() {
+  document.getElementById('spotlight-modal').classList.remove('open');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    attachSpotlightButtons();
+    const mainEl = document.querySelector('main');
+    if (mainEl && window.MutationObserver) {
+      let raf = null;
+      const obs = new MutationObserver(() => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => { raf = null; attachSpotlightButtons(); });
+      });
+      obs.observe(mainEl, { childList: true, subtree: true });
+    }
+  }, 60);
+});
+
 </script>
 </body>
 </html>
