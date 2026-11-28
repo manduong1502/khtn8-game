@@ -122,8 +122,8 @@
   <!-- QUIZ -->
   <div id="screen-quiz" class="screen">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <span id="q-counter" style="font-weight:800; color:#1e3a8a; font-size:15px;">Câu 1 / 12</span>
-      <span id="q-timer" style="background:#fef3c7; color:#b45309; padding:5px 12px; border-radius:999px; font-weight:800; font-size:14px;">⏱️ 55s</span>
+      <span id="q-counter" style="font-weight:800; color:#1e3a8a; font-size:calc(15px * var(--z, 1));">Câu 1 / 12</span>
+      <span id="q-timer" style="background:#fef3c7; color:#b45309; padding:5px 12px; border-radius:999px; font-weight:800; font-size:calc(14px * var(--z, 1));">⏱️ 55s</span>
     </div>
     <div class="progress-track"><div class="progress-fill" id="q-progress"></div></div>
     <div class="q-box" id="q-text"></div>
@@ -136,7 +136,7 @@
   <div id="screen-result" class="screen" style="text-align:center;">
     <div style="font-size:62px; margin-bottom:6px;" id="res-trophy">🏆</div>
     <span class="hero-badge" id="res-badge">CHUYÊN GIA ÁP SUẤT</span>
-    <h2 id="res-title" style="font-size:22px; margin-bottom:6px;">Hoàn thành xuất sắc!</h2>
+    <h2 id="res-title" style="font-size:calc(22px * var(--z, 1)); margin-bottom:6px;">Hoàn thành xuất sắc!</h2>
     <div class="score-stats">
       <div class="stat-card"><div class="num" id="res-xp">0</div><div class="txt">Điểm XP</div></div>
       <div class="stat-card"><div class="num" id="res-correct">0/12</div><div class="txt">Số câu đúng</div></div>
