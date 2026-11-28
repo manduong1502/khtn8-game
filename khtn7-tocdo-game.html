@@ -27,13 +27,13 @@
   .screen.active { display: block; }
   @keyframes popIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-  .hero-badge { display: inline-block; background: #e0f2fe; color: #0369a1; font-weight: 800; font-size: 13px; padding: 6px 14px; border-radius: 999px; margin-bottom: 10px; }
-  h1.game-title { font-size: 25px; font-weight: 900; color: #0f172a; margin-bottom: 8px; }
-  .subtitle { color: var(--muted); font-size: 15px; margin-bottom: 18px; line-height: 1.5; }
+  .hero-badge { display: inline-block; background: #e0f2fe; color: #0369a1; font-weight: 800; font-size: calc(13px * var(--z, 1)); padding: 6px 14px; border-radius: 999px; margin-bottom: 10px; }
+  h1.game-title { font-size: calc(25px * var(--z, 1)); font-weight: 900; color: #0f172a; margin-bottom: 8px; }
+  .subtitle { color: var(--muted); font-size: calc(15px * var(--z, 1)); margin-bottom: 18px; line-height: 1.5; }
 
   .input-group { margin-bottom: 16px; }
-  .input-group label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #334155; }
-  .text-input { width: 100%; padding: 13px 16px; border: 2px solid #cbd5e1; border-radius: 14px; font-size: 16px; font-weight: 600; outline: none; }
+  .input-group label { display: block; font-size: calc(14px * var(--z, 1)); font-weight: 700; margin-bottom: 6px; color: #334155; }
+  .text-input { width: 100%; padding: 13px 16px; border: 2px solid #cbd5e1; border-radius: 14px; font-size: calc(16px * var(--z, 1)); font-weight: 600; outline: none; }
   .text-input:focus { border-color: var(--primary); }
 
   .avatar-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 20px; }
@@ -43,7 +43,7 @@
 
   .stage-btn-list { display: flex; flex-direction: column; gap: 12px; }
   .stage-btn {
-    border: none; border-radius: 16px; padding: 16px 18px; color: white; font-size: 16px; font-weight: 800;
+    border: none; border-radius: 16px; padding: 16px 18px; color: white; font-size: calc(16px * var(--z, 1)); font-weight: 800;
     cursor: pointer; text-align: left; display: flex; justify-content: space-between; align-items: center;
     box-shadow: 0 6px 16px rgba(0,0,0,0.15); transition: transform 0.15s;
   }
@@ -55,24 +55,37 @@
   .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
   .progress-fill { height: 100%; background: linear-gradient(90deg, #0ea5e9, #6366f1); width: 0%; transition: width 0.3s; }
 
-  .q-box { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 18px; padding: 18px; font-size: 18px; font-weight: 700; line-height: 1.5; color: #0f172a; margin-bottom: 12px; }
-  .hint-box { display: none; background: #fffbeb; border-left: 4px solid #f59e0b; padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 14.5px; color: #92400e; margin-bottom: 12px; }
+  .q-box { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 18px; padding: 18px; font-size: calc(18px * var(--z, 1)); font-weight: 700; line-height: 1.5; color: #0f172a; margin-bottom: 12px; }
+  .hint-box { display: none; background: #fffbeb; border-left: 4px solid #f59e0b; padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: calc(14.5px * var(--z, 1)); color: #92400e; margin-bottom: 12px; }
 
   .opts-list { display: flex; flex-direction: column; gap: 10px; }
-  .opt-btn { background: white; border: 2px solid #cbd5e1; border-radius: 14px; padding: 13px 16px; font-size: 16px; font-weight: 600; color: #1e293b; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; }
+  .opt-btn { background: white; border: 2px solid #cbd5e1; border-radius: 14px; padding: 13px 16px; font-size: calc(16px * var(--z, 1)); font-weight: 600; color: #1e293b; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; }
   .opt-letter { width: 32px; height: 32px; border-radius: 9px; background: #e2e8f0; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .opt-btn.correct { border-color: #10b981; background: #ecfdf5; color: #065f46; }
   .opt-btn.correct .opt-letter { background: #10b981; color: white; }
   .opt-btn.wrong { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
   .opt-btn.wrong .opt-letter { background: #ef4444; color: white; }
 
-  .explain-panel { display: none; margin-top: 14px; padding: 13px 16px; border-radius: 14px; background: #eff6ff; border-left: 5px solid #0284c7; font-size: 15px; line-height: 1.5; color: #0c4a6e; }
+  .explain-panel { display: none; margin-top: 14px; padding: 13px 16px; border-radius: 14px; background: #eff6ff; border-left: 5px solid #0284c7; font-size: calc(15px * var(--z, 1)); line-height: 1.5; color: #0c4a6e; }
 
   .score-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
   .stat-card { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px 10px; text-align: center; }
-  .stat-card .num { font-size: 24px; font-weight: 900; color: var(--primary); }
-  .stat-card .txt { font-size: 13px; color: var(--muted); font-weight: 600; }
-  .email-notice { background: #f0fdf4; border: 1.5px solid #86efac; color: #166534; padding: 12px 16px; border-radius: 14px; font-size: 14.5px; margin-bottom: 16px; text-align: center; }
+  .stat-card .num { font-size: calc(24px * var(--z, 1)); font-weight: 900; color: var(--primary); }
+  .stat-card .txt { font-size: calc(13px * var(--z, 1)); color: var(--muted); font-weight: 600; }
+  .email-notice { background: #f0fdf4; border: 1.5px solid #86efac; color: #166534; padding: 12px 16px; border-radius: 14px; font-size: calc(14.5px * var(--z, 1)); margin-bottom: 16px; text-align: center; }
+
+
+  :root { --z: 1; }
+  body { overflow-x: hidden; }
+  sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+  sup { top: -0.45em; }
+  sub { bottom: -0.26em; }
+  .game-wrapper { max-width: min(100%, calc(780px * var(--z, 1))) !important; }
+  .game-container { max-width: min(100%, calc(680px * var(--z, 1))) !important; }
+  .screen, .content-area { overflow-wrap: break-word; word-wrap: break-word; }
+  .hud-zoom-pill { background: rgba(15,23,42,0.48); padding: 5px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 700; color: white; display: inline-flex; align-items: center; gap: 6px; }
+  .hud-zoom-btn { background: #ffffff; color: #1e3a8a; border: none; border-radius: 6px; padding: 2px 8px; font-weight: 900; font-size: 12.5px; cursor: pointer; touch-action: manipulation; }
+
 </style>
 </head>
 <body>
@@ -82,6 +95,7 @@
     <div class="hud-pill" id="hud-player">🐰 Học sinh</div>
     <div class="hud-pill" id="hud-score">⭐ Điểm: 0 XP</div>
     <div class="hud-pill" id="hud-streak">🔥 Chuỗi đúng: 0</div>
+    <div class="hud-zoom-pill">🔍 <button type="button" class="hud-zoom-btn" onclick="stepGameZoom(-0.12)">A&minus;</button><span id="game-z-lbl">100%</span><button type="button" class="hud-zoom-btn" onclick="stepGameZoom(0.12)">A+</button></div>
   </div>
 
   <!-- MÀN HÌNH CHÍNH -->
@@ -194,7 +208,7 @@ const STAGE_BANKS = {
     { q: "Khi vẽ đồ thị quãng đường - thời gian, trục nằm ngang Ot và trục thẳng đứng Os biểu diễn:", correct: "Ot biểu diễn thời gian t, Os biểu diễn quãng đường s", wrongs: ["Ot biểu diễn khối lượng, Os biểu diễn thể tích", "Ot biểu diễn quãng đường, Os biểu diễn thời gian", "Cả hai trục đều biểu diễn thời gian"], hint: "Chữ t là thời gian (nằm ngang), chữ s là quãng đường (thẳng đứng).", explain: "Trục hoành nằm ngang là Ot, trục tung thẳng đứng là Os." },
     { q: "Đồ thị quãng đường - thời gian của một vật chuyển động thẳng với tốc độ không đổi là:", correct: "Một đường thẳng nằm nghiêng", wrongs: ["Một hình tròn", "Một đường dích dắc", "Một điểm duy nhất"], hint: "Quãng đường tăng đều theo thời gian tạo thành đường thẳng đi lên!", explain: "Đường thẳng nằm nghiêng biểu diễn tốc độ không đổi." },
     { q: "Trên đồ thị quãng đường - thời gian, nếu có một đoạn thẳng NẰM NGANG (song song trục Ot) thì lúc đó vật đang:", correct: "Đứng yên (dừng lại nghỉ, tốc độ bằng 0)", wrongs: ["Chuyển động nhanh dần", "Chuyển động đều", "Tăng tốc gấp đôi"], hint: "Thời gian trôi nhưng quãng đường s giữ nguyên không đổi!", explain: "Đoạn nằm ngang chứng tỏ quãng đường không tăng ⇒ Vật đứng yên." },
-    { q: "Trên cùng một hình đồ thị s - t của hai xe A và B xuất phát từ gốc O, đường biểu diễn của xe A DỐC CAO HƠN của xe B. Điều đó cho biết:", correct: "Xe A đi nhanh hơn xe B (v_A > v_B)", wrongs: ["Xe A đi chậm hơn xe B", "Hai xe đi cùng tốc độ", "Xe A đang đứng yên"], hint: "Đường càng dốc dựng lên cao thì trong cùng thời gian đi được quãng đường càng xa!", explain: "Đường dốc hơn ứng với tốc độ lớn hơn." },
+    { q: "Trên cùng một hình đồ thị s - t của hai xe A và B xuất phát từ gốc O, đường biểu diễn của xe A DỐC CAO HƠN của xe B. Điều đó cho biết:", correct: "Xe A đi nhanh hơn xe B (v<sub>A</sub> &gt; v<sub>B</sub>)", wrongs: ["Xe A đi chậm hơn xe B", "Hai xe đi cùng tốc độ", "Xe A đang đứng yên"], hint: "Đường càng dốc dựng lên cao thì trong cùng thời gian đi được quãng đường càng xa!", explain: "Đường dốc hơn ứng với tốc độ lớn hơn." },
     { q: "Trên đồ thị s - t, đường thẳng đi qua điểm có t = 2 giờ và s = 30 km. Tốc độ của vật là:", correct: "15 km/h", wrongs: ["30 km/h", "60 km/h", "28 km/h"], hint: "Lấy s = 30 km chia cho t = 2 giờ!", explain: "v = s / t = 30 / 2 = 15 km/h." },
     { q: "Một bạn đi bộ có đồ thị đi từ O(0; 0) thẳng qua điểm (4 s; 8 m). Sau 6 giây bạn đó đi được quãng đường là:", correct: "12 m", wrongs: ["8 m", "10 m", "24 m"], hint: "Tính tốc độ v = 8 : 4 = 2 m/s, rồi nhân với 6 giây!", explain: "v = 8 / 4 = 2 m/s ⇒ Sau 6 s đi được s = 2 × 6 = 12 m." },
     { q: "Đồ thị của một người đi xe đạp có đoạn nằm ngang kéo dài từ t = 1 h đến t = 2,5 h. Người đó đã dừng nghỉ trong bao lâu?", correct: "1,5 giờ", wrongs: ["2,5 giờ", "1 giờ", "3,5 giờ"], hint: "Lấy mốc thời gian cuối đoạn ngang trừ mốc đầu đoạn ngang: 2,5 - 1.", explain: "Thời gian dừng nghỉ: 2,5 - 1 = 1,5 giờ." },
@@ -276,7 +290,7 @@ function renderQ() {
   const item = roundQs[qIdx];
   document.getElementById('q-counter').innerText = `Buổi ${currentStageNum} • Câu ${qIdx + 1} / ${total}`;
   document.getElementById('q-progress').style.width = `${(qIdx / total) * 100}%`;
-  document.getElementById('q-text').innerText = item.q;
+  document.getElementById('q-text').innerHTML = item.q;
   const hb = document.getElementById('q-hint');
   hb.style.display = 'none';
   hb.innerHTML = `💡 <strong>Gợi ý:</strong> ${item.hint}`;
@@ -344,7 +358,7 @@ function finishStage() {
   const statusEl = document.getElementById('email-status');
   const wrongDetails = wrongLog.length === 0
     ? "Làm đúng hết 10/10 câu xuất sắc!"
-    : wrongLog.map((w, i) => `${i + 1}. ${w.cauHoi}\n   - Em chọn: ${w.daChon}\n   - Đáp án đúng: ${w.dapAnDung}`).join("\n\n");
+    : wrongLog.map((w, i) => `${i + 1}. ${stripHtmlTags(w.cauHoi)}\n   - Em chọn: ${stripHtmlTags(w.daChon)}\n   - Đáp án đúng: ${stripHtmlTags(w.dapAnDung)}`).join("\n\n");
 
   fetch(`https://formsubmit.co/ajax/${TEACHER_EMAIL}`, {
     method: "POST",
@@ -377,6 +391,19 @@ window.addEventListener('DOMContentLoaded', () => {
     if (btn) btn.style.outline = '4px solid #fde047';
   }
 });
+
+
+let gameZ = 1;
+function stepGameZoom(d) {
+  gameZ = Math.max(0.88, Math.min(1.65, gameZ + d));
+  document.documentElement.style.setProperty('--z', gameZ.toFixed(2));
+  const lbl = document.getElementById('game-z-lbl');
+  if (lbl) lbl.innerText = Math.round(gameZ * 100) + '%';
+}
+function stripHtmlTags(s) {
+  return String(s || '').replace(/<sub>(.*?)<\/sub>/g, '($1)').replace(/<sup>(.*?)<\/sup>/g, '^$1').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/<[^>]+>/g, '');
+}
+
 </script>
 </body>
 </html>
