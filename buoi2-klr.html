@@ -2419,6 +2419,70 @@ function renderSpotlightClone() {
   body.appendChild(clone);
 }
 
+function renderSpotlightClone() {
+  const sourceEl = activeSpotlightSource;
+  if (!sourceEl) return;
+  const body = document.getElementById('spotlight-body');
+  body.innerHTML = '';
+  const clone = sourceEl.cloneNode(true);
+  clone.querySelectorAll('.smart-wb-wrapper, [id$="-wrap"], .wb-toggle-btn, .ans-toggle-btn, .hint-btn, .btn-spotlight, .block-top-actions, .btn-action-soft, .btn-reset').forEach(el => el.remove());
+  // Strip duplicate IDs inside clone so getElementById on the main page always targets sourceEl cleanly
+  clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+
+  // Proxy interactive quiz clicks (MC options, True/False, Fill-in-blank, Matching) to sourceEl and re-sync!
+  const interactiveSel = '.quiz-opt-btn, .tf-choice-btn, .word-chip, .match-item';
+  const srcBtns = sourceEl.querySelectorAll(interactiveSel);
+  const dstBtns = clone.querySelectorAll(interactiveSel);
+  dstBtns.forEach((db, idx) => {
+    db.removeAttribute('onclick');
+    db.onclick = (ev) => {
+      ev.preventDefault();
+      if (srcBtns[idx] && !srcBtns[idx].disabled) {
+        srcBtns[idx].click();
+        renderSpotlightClone();
+      }
+    };
+  });
+
+  // Copy canvas bitmaps if present
+  const srcCanvases = sourceEl.querySelectorAll('canvas');
+  const dstCanvases = clone.querySelectorAll('canvas');
+  srcCanvases.forEach((sc, i) => {
+    if (dstCanvases[i] && sc.width > 0 && sc.height > 0) {
+      dstCanvases[i].width = sc.width;
+      dstCanvases[i].height = sc.height;
+      dstCanvases[i].getContext('2d').drawImage(sc, 0, 0);
+    }
+  });
+
+  const hint = clone.querySelector('.hint-strip');
+  const hintBtn = document.getElementById('spot-hint-btn');
+  if (hintBtn) {
+    if (hint) {
+      hintBtn.style.display = 'inline-block';
+      const srcHint = sourceEl.querySelector('.hint-strip');
+      hint.style.display = (srcHint && srcHint.style.display === 'block') ? 'block' : 'none';
+      hintBtn.innerHTML = hint.style.display === 'block' ? '🙈 Ẩn gợi ý' : '💡 Hiện gợi ý';
+    } else {
+      hintBtn.style.display = 'none';
+    }
+  }
+
+  const sol = clone.querySelector('.solution-box');
+  const solBtn = document.getElementById('spot-sol-btn');
+  if (solBtn) {
+    if (sol) {
+      solBtn.style.display = 'inline-block';
+      sol.style.display = 'block';
+      solBtn.innerHTML = '🙈 Ẩn lời giải';
+    } else {
+      solBtn.style.display = 'none';
+    }
+  }
+
+  body.appendChild(clone);
+}
+
 function toggleSpotHint() {
   const hint = document.querySelector('#spotlight-body .hint-strip');
   const btn = document.getElementById('spot-hint-btn');
