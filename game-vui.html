@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trung Tâm Game Khởi Động & Ôn Tập Vui KHTN 7 & 8</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --card: #ffffff;
+    --primary: #3b82f6;
+    --purple: #8b5cf6;
+    --pink: #ec4899;
+    --amber: #f59e0b;
+    --emerald: #10b981;
+    --danger: #ef4444;
+    --text: #0f172a;
+    --muted: #64748b;
+    --z: 1;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
+  body { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #172554 100%); color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+  sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+  sup { top: -0.45em; }
+  sub { bottom: -0.25em; }
+
+  /* STICKY TOP BAR */
+  .sticky-top { position: sticky; top: 0; z-index: 900; background: rgba(15,23,42,0.95); backdrop-filter: blur(12px); border-bottom: 1.5px solid rgba(148,163,184,0.22); }
+  header { padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .brand h1 { font-size: 19.5px; font-weight: 900; background: linear-gradient(90deg, #fde047, #38bdf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: flex; align-items: center; gap: 8px; }
+  .brand p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+
+  .hdr-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill-btn { background: rgba(255,255,255,0.12); color: white; border: 1.5px solid rgba(255,255,255,0.28); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; touch-action: manipulation; }
+  .pill-btn.active { background: #10b981; border-color: #34d399; }
+  .zoom-pill { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.25); padding: 4px 9px; border-radius: 999px; }
+  .z-btn { background: #fff; color: #0f172a; border: none; border-radius: 7px; padding: 3px 9px; font-weight: 900; cursor: pointer; }
+
+  nav.game-tabs { display: flex; overflow-x: auto; padding: 0 14px; gap: 6px; background: rgba(30,41,59,0.85); }
+  .g-tab { padding: 11px 16px; border: none; background: transparent; color: #94a3b8; font-size: 14px; font-weight: 800; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: all 0.18s; }
+  .g-tab:hover { color: #f8fafc; background: rgba(255,255,255,0.06); }
+  .g-tab.active { color: #fde047; border-bottom-color: #fde047; background: rgba(253,224,71,0.1); }
+
+  main { flex: 1; width: 100%; max-width: min(100%, calc(1220px * var(--z, 1))); margin: 0 auto; padding: 20px 16px 70px; font-size: calc(15.5px * var(--z, 1)); }
+  .game-section { display: none; animation: popIn 0.25s ease; }
+  .game-section.active { display: block; }
+  @keyframes popIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .stage-card { background: #ffffff; color: var(--text); border-radius: 24px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); margin-bottom: 20px; overflow-wrap: break-word; }
+  .stage-hdr { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; }
+  .stage-hdr h2 { font-size: calc(22px * var(--z, 1)); font-weight: 900; color: #1e3a8a; display: flex; align-items: center; gap: 8px; }
+  .stage-hdr p { font-size: calc(14px * var(--z, 1)); color: var(--muted); margin-top: 3px; }
+
+  .btn { border: none; border-radius: 12px; padding: 10px 17px; font-size: calc(14.5px * var(--z, 1)); font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: transform 0.12s, box-shadow 0.15s; touch-action: manipulation; }
+  .btn:active { transform: scale(0.96); }
+  .btn-play { background: linear-gradient(135deg, #2563eb, #7c3aed); color: white; box-shadow: 0 6px 16px rgba(79,70,229,0.3); }
+  .btn-emerald { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+  .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+  .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+  .btn-soft { background: #eff6ff; color: #1d4ed8; border: 2px solid #bfdbfe; }
+  .btn-ghost { background: #f1f5f9; color: #334155; border: 2px solid #cbd5e1; }
+  .btn-chip { background: #f8fafc; color: #334155; border: 2px solid #cbd5e1; padding: 8px 14px; border-radius: 999px; font-size: calc(13.5px * var(--z, 1)); font-weight: 800; cursor: pointer; }
+  .btn-chip.active { background: #1e3a8a; color: #fde047; border-color: #1e3a8a; }
+
+  /* ===================================================================== */
+  /* GAME 1: ĐỌC THEO NHỊP (SAY THE WORD ON BEAT)                          */
+  /* ===================================================================== */
+  .beat-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; }
+  .beat-dots { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 14px 0 18px; }
+  .beat-dot { width: 24px; height: 24px; border-radius: 50%; background: #cbd5e1; transition: all 0.08s; }
+  .beat-dot.on { background: #f59e0b; transform: scale(1.45); box-shadow: 0 0 18px #f59e0b; }
+  .beat-dot.accent.on { background: #ef4444; box-shadow: 0 0 22px #ef4444; }
+
+  .beat-status-banner { text-align: center; font-size: calc(22px * var(--z, 1)); font-weight: 900; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; color: #1e3a8a; background: #eff6ff; border-radius: 14px; padding: 8px 14px; border: 2px solid #bfdbfe; }
+
+  .beat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 760px) { .beat-grid { grid-template-columns: repeat(2, 1fr); } }
+  .beat-tile { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border: 3px solid #cbd5e1; border-radius: 20px; padding: 20px 12px; text-align: center; min-height: 152px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; transition: transform 0.09s, border-color 0.09s, background 0.09s, box-shadow 0.09s; }
+  .beat-tile .tile-idx { position: absolute; top: 8px; left: 12px; font-size: 13px; font-weight: 900; color: #94a3b8; }
+  .beat-tile .tile-sym { font-size: calc(40px * var(--z, 1)); font-weight: 900; color: #1e293b; font-family: 'Cambria Math', Georgia, serif; line-height: 1.15; }
+  .beat-tile .tile-ans { font-size: calc(15px * var(--z, 1)); font-weight: 800; color: #059669; margin-top: 8px; background: #ecfdf5; padding: 3px 10px; border-radius: 999px; border: 1px solid #a7f3d0; }
+  .beat-tile.hide-ans .tile-ans { visibility: hidden; }
+  .beat-tile.lit { border-color: #f59e0b; background: linear-gradient(135deg, #fef08a 0%, #fde047 100%); transform: scale(1.07); box-shadow: 0 12px 28px rgba(245,158,11,0.45); z-index: 5; }
+  .beat-tile.lit .tile-sym { color: #b91c1c; }
+  .beat-tile.lit .tile-idx { color: #92400e; }
+  .beat-tile.done { border-color: #86efac; background: #f0fdf4; opacity: 0.85; }
+
+  /* ===================================================================== */
+  /* GAME 2: VIDEO TƯƠNG TÁC NHẬP VAI (CINEMATIC INTERACTIVE CANVAS)       */
+  /* ===================================================================== */
+  .video-theater { background: #0f172a; border-radius: 20px; padding: 14px; border: 3px solid #334155; margin-bottom: 16px; position: relative; }
+  .video-theater canvas { width: 100%; height: auto; display: block; border-radius: 14px; background: #020617; }
+  .subtitle-bar { margin-top: 12px; background: rgba(30,41,59,0.92); color: #f8fafc; padding: 14px 18px; border-radius: 14px; border-left: 5px solid #fde047; font-size: calc(16.5px * var(--z, 1)); font-weight: 700; line-height: 1.55; }
+  .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 14px; }
+  .story-choice-btn { background: #ffffff; border: 2.5px solid #cbd5e1; border-radius: 16px; padding: 15px 16px; text-align: left; font-size: calc(15.5px * var(--z, 1)); font-weight: 800; color: #0f172a; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: all 0.15s; }
+  .story-choice-btn:hover:not(:disabled) { border-color: #2563eb; background: #eff6ff; transform: translateY(-2px); }
+  .story-choice-btn.correct { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+  .story-choice-btn.wrong { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+  .story-feedback { display: none; margin-top: 14px; padding: 14px 18px; border-radius: 14px; font-size: calc(15.5px * var(--z, 1)); font-weight: 700; line-height: 1.55; }
+
+  /* ===================================================================== */
+  /* GAME 3: GAME NHẬP VAI NHIỀU LOẠI (3 NGHỀ NGHIỆP TƯƠNG TÁC)            */
+  /* ===================================================================== */
+  .role-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .role-tab-card { background: #f8fafc; border: 2.5px solid #cbd5e1; border-radius: 16px; padding: 14px 16px; cursor: pointer; text-align: left; transition: all 0.15s; }
+  .role-tab-card.active { border-color: #7c3aed; background: #f5f3ff; box-shadow: 0 6px 16px rgba(124,58,237,0.16); }
+  .role-stage { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 18px; padding: 18px; }
+  .hud-strip { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #0f172a; color: white; padding: 10px 16px; border-radius: 12px; margin-bottom: 14px; font-weight: 800; font-size: calc(15px * var(--z, 1)); }
+
+  .liquid-btn { padding: 11px 14px; border-radius: 12px; border: 2px solid #cbd5e1; background: white; font-weight: 800; font-size: calc(14.5px * var(--z, 1)); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .liquid-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .swatch { width: 18px; height: 18px; border-radius: 50%; display: inline-block; border: 1.5px solid rgba(0,0,0,0.2); }
+
+  /* ===================================================================== */
+  /* GAME 4: GIẢI ĐỐ LIÊN HOÀN (ESCAPE ROOM 5 Ổ KHÓA)                      */
+  /* ===================================================================== */
+  .vault-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: linear-gradient(135deg, #0f172a, #312e81); color: white; padding: 16px 20px; border-radius: 18px; margin-bottom: 18px; }
+  .lock-chain { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .lock-digit { width: 52px; height: 58px; border-radius: 12px; background: rgba(255,255,255,0.12); border: 2px dashed #94a3b8; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 22px; color: #94a3b8; }
+  .lock-digit.unlocked { background: #10b981; border: 2px solid #6ee7b7; color: white; box-shadow: 0 0 18px rgba(16,185,129,0.6); }
+  .lock-digit small { font-size: 10px; font-weight: 700; opacity: 0.85; }
+
+  .puzzle-box { background: #f8fafc; border: 2.5px solid #93c5fd; border-radius: 18px; padding: 22px; }
+  .puzzle-step-tag { display: inline-block; background: #dbeafe; color: #1d4ed8; font-weight: 800; font-size: calc(13px * var(--z, 1)); padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+  .puzzle-q { font-size: calc(18.5px * var(--z, 1)); font-weight: 800; color: #0f172a; line-height: 1.55; margin-bottom: 16px; }
+  .code-input { font-size: calc(22px * var(--z, 1)); font-weight: 900; padding: 11px 16px; border: 2.5px solid #3b82f6; border-radius: 14px; width: 220px; text-align: center; letter-spacing: 3px; outline: none; }
+
+  #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9999; display: none; }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="sticky-top">
+  <header>
+    <div class="brand">
+      <h1><span>🎮</span> SÂN CHƠI KHỞI ĐỘNG &amp; GIẢI LAO KHTN 7 &amp; 8</h1>
+      <p>Vừa chơi vui giảm căng thẳng, vừa khắc sâu kí hiệu, công thức &amp; ứng dụng thực tế ngay trên màn hình TV</p>
+    </div>
+    <div class="hdr-controls">
+      <button type="button" class="pill-btn active" id="btn-sound" onclick="toggleSound()">🔊 Âm thanh: BẬT</button>
+      <div class="zoom-pill">
+        <span style="font-size:12px; font-weight:700; color:#e0f2fe;">🔍 Cỡ chữ:</span>
+        <button type="button" class="z-btn" onclick="stepZoom(-1)">A&minus;</button>
+        <span id="z-lbl" style="color:#fde047; font-weight:800; font-size:12.5px; min-width:44px; text-align:center; cursor:pointer;" onclick="resetZoom()">100%</span>
+        <button type="button" class="z-btn" onclick="stepZoom(1)">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="game-tabs">
+    <button class="g-tab active" onclick="switchGame('sec-beat', this)">🎵 1. Đọc Theo Nhịp (Khó dần)</button>
+    <button class="g-tab" onclick="switchGame('sec-video', this)">🎬 2. Video Tương Tác Nhập Vai</button>
+    <button class="g-tab" onclick="switchGame('sec-roleplay', this)">🎭 3. Nhập Vai Đa Nghề (3 Mini-Game)</button>
+    <button class="g-tab" onclick="switchGame('sec-escape', this)">🔐 4. Giải Đố Liên Hoàn (Thoát Hiểm)</button>
+  </nav>
+</div>
+
+<main>
+
+  <!-- ===================================================================== -->
+  <!-- GAME 1: ĐỌC THEO NHỊP (SAY THE WORD ON BEAT)                          -->
+  <!-- ===================================================================== -->
+  <section id="sec-beat" class="game-section active">
+    <div class="stage-card">
+      <div class="stage-hdr">
+        <div>
+          <h2><span>🎵</span> 1. THỬ THÁCH ĐỌC THEO NHỊP (SAY IT ON BEAT!)</h2>
+          <p>Nhìn ô sáng lên theo tiếng trống và đồng thanh đọc to tên đại lượng / đơn vị / công thức đúng nhịp — Sai nhịp là thua!</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-soft" onclick="shuffleBeatDeck()">🔀 Đổi bộ 8 thẻ mới</button>
+          <button class="btn btn-ghost" id="btn-toggle-beat-ans" onclick="toggleBeatAnswers()">👁️ Đang ẨN đáp án (Chế độ thi)</button>
+        </div>
+      </div>
+
+      <div class="beat-toolbar">
+        <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+          <strong style="font-size:13.5px; color:#334155;">📚 Chủ đề:</strong>
+          <button class="btn-chip active" data-bdeck="khtn8" onclick="setBeatDeck('khtn8', this)">KHTN 8 (KLR &amp; Áp suất)</button>
+          <button class="btn-chip" data-bdeck="khtn7" onclick="setBeatDeck('khtn7', this)">KHTN 7 (Tốc độ &amp; ATGT)</button>
+          <button class="btn-chip" data-bdeck="mix" onclick="setBeatDeck('mix', this)">🔥 Bẫy dễ nhầm (s/S, p/P, v/V)</button>
+        </div>
+        <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+          <strong style="font-size:13.5px; color:#334155;">⚡ Cấp độ nhịp:</strong>
+          <button class="btn-chip active" data-blvl="1" onclick="setBeatLevel(1, this)">Cấp 1 (85 BPM)</button>
+          <button class="btn-chip" data-blvl="2" onclick="setBeatLevel(2, this)">Cấp 2 (108 BPM)</button>
+          <button class="btn-chip" data-blvl="3" onclick="setBeatLevel(3, this)">Cấp 3 (128 BPM)</button>
+          <button class="btn-chip" data-blvl="4" onclick="setBeatLevel(4, this)">🔥 Cấp 4 (146 BPM)</button>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn btn-play" id="btn-beat-play" onclick="startBeatGame()">▶️ BẮT ĐẦU ĐÁNH NHỊP!</button>
+          <button class="btn btn-danger" id="btn-beat-stop" style="display:none;" onclick="stopBeatGame()">⏹️ Dừng lại</button>
+        </div>
+      </div>
+
+      <div class="beat-dots">
+        <div class="beat-dot accent" id="bdot-0"></div>
+        <div class="beat-dot" id="bdot-1"></div>
+        <div class="beat-dot" id="bdot-2"></div>
+        <div class="beat-dot" id="bdot-3"></div>
+      </div>
+
+      <div class="beat-status-banner" id="beat-banner">
+        🎵 Chọn Chủ đề &amp; Cấp độ, rồi bấm &ldquo;▶️ BẮT ĐẦU ĐÁNH NHỊP!&rdquo; (Sẽ đếm 1 - 2 - 3 - 4 lấy đà trước!)
+      </div>
+
+      <div class="beat-grid" id="beat-grid"></div>
+
+      <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#fffbeb; border:1.5px solid #fcd34d; border-radius:12px; padding:12px 16px; color:#92400e; font-size:calc(14px * var(--z, 1)); font-weight:700;">
+        <span>💡 Mẹo khuấy động lớp: Bật chế độ <strong>&ldquo;Tự động tăng tốc sau mỗi vòng&rdquo;</strong> để cả lớp vượt từ Cấp 1 → Cấp 4 không nghỉ!</span>
+        <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer;">
+          <input type="checkbox" id="chk-auto-speedup" checked style="width:18px; height:18px;">
+          <span>Tự động tăng cấp sau mỗi vòng 8 thẻ</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- GAME 2: VIDEO TƯƠNG TÁC NHẬP VAI (3 TẬP PHIM HOẠT HÌNH TƯƠNG TÁC)     -->
+  <!-- ===================================================================== -->
+  <section id="sec-video" class="game-section">
+    <div class="stage-card">
+      <div class="stage-hdr">
+        <div>
+          <h2><span>🎬</span> 2. PHIM TƯƠNG TÁC NHẬP VAI (XEM &amp; QUYẾT ĐỊNH SỐ PHẬN NHÂN VẬT!)</h2>
+          <p>Phim hoạt hình tự chạy tới tình huống gay cấn rồi TẠM DỪNG để cả lớp vận dụng kiến thức bài học chọn cách giải cứu!</p>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+        <button class="btn-chip active" id="ep-btn-0" onclick="loadEpisode(0)">🧊 Tập 1 (KHTN 8 - Áp suất): Giải cứu trên băng mỏng</button>
+        <button class="btn-chip" id="ep-btn-1" onclick="loadEpisode(1)">👑 Tập 2 (KHTN 8 - KLR): Thám tử kiểm tra Vương miện</button>
+        <button class="btn-chip" id="ep-btn-2" onclick="loadEpisode(2)">🚑 Tập 3 (KHTN 7 - Tốc độ &amp; ATGT): Xe cấp cứu vượt bão</button>
+      </div>
+
+      <div class="video-theater">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <span id="ep-scene-badge" style="background:#ef4444; color:white; padding:4px 12px; border-radius:999px; font-size:13px; font-weight:800;">● ĐANG PHÁT • CẢNH 1 / 3</span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-amber" style="padding:6px 13px; font-size:13px;" onclick="replayCurrentScene()">🔄 Phát lại cảnh này</button>
+          </div>
+        </div>
+        <canvas id="videoCanvas" width="900" height="390"></canvas>
+        <div class="subtitle-bar" id="video-subtitle">Đang chuẩn bị khởi chiếu...</div>
+      </div>
+
+      <div id="video-choices-area"></div>
+      <div class="story-feedback" id="video-feedback"></div>
+      <div style="margin-top:14px; text-align:right;">
+        <button class="btn btn-play" id="btn-next-scene" style="display:none;" onclick="nextVideoScene()">▶️ Chiếu tiếp cảnh sau &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- GAME 3: NHẬP VAI ĐA NGHỀ (3 MINI-GAME TƯƠNG TÁC KHÁC NHAU)            -->
+  <!-- ===================================================================== -->
+  <section id="sec-roleplay" class="game-section">
+    <div class="stage-card">
+      <div class="stage-hdr">
+        <div>
+          <h2><span>🎭</span> 3. GAME NHẬP VAI ĐA NGHỀ (CHỌN VAI &amp; THỬ TÀI THỰC CHIẾN!)</h2>
+          <p>3 trò chơi nhập vai hoàn toàn khác biệt: Cảnh sát bắn tốc độ, Nghệ nhân tháp chất lỏng &amp; Kỹ sư áp suất</p>
+        </div>
+      </div>
+
+      <div class="role-cards">
+        <button type="button" class="role-tab-card active" id="rtab-police" onclick="switchRoleGame('police', this)">
+          <div style="font-size:26px;">🚔</div>
+          <div style="font-weight:900; font-size:16px; color:#1e3a8a; margin:4px 0;">Cảnh sát Bắn Tốc Độ</div>
+          <div style="font-size:13px; color:var(--muted);">KHTN 7 • Tính nhẩm v = s/t, đổi m/s ↔ km/h để thổi còi xe vượt tốc độ!</div>
+        </button>
+        <button type="button" class="role-tab-card" id="rtab-barista" onclick="switchRoleGame('barista', this)">
+          <div style="font-size:26px;">🧪</div>
+          <div style="font-weight:900; font-size:16px; color:#6d28d9; margin:4px 0;">Phù thủy Tháp Chất Lỏng</div>
+          <div style="font-size:13px; color:var(--muted);">KHTN 8 • Dựa vào Khối lượng riêng D rót 4 chất lỏng xếp tầng cầu vồng &amp; thả vật!</div>
+        </button>
+        <button type="button" class="role-tab-card" id="rtab-engineer" onclick="switchRoleGame('engineer', this)">
+          <div style="font-size:26px;">🏗️</div>
+          <div style="font-weight:900; font-size:16px; color:#047857; margin:4px 0;">Kỹ sư Chống Lún &amp; Áp Suất</div>
+          <div style="font-size:13px; color:var(--muted);">KHTN 8 • Chỉnh diện tích móng S hoặc chọn thiết bị xử lí 5 công trình thực tế!</div>
+        </button>
+      </div>
+
+      <!-- ROLE 1: CẢNH SÁT GIAO THÔNG BẮN TỐC ĐỘ -->
+      <div id="role-police" class="role-stage">
+        <div class="hud-strip">
+          <span>🚔 TRẠM KIỂM SOÁT TỐC ĐỘ (GIỚI HẠN: <span id="pol-limit" style="color:#fde047;">60 km/h</span>)</span>
+          <span>⭐ Điểm: <span id="pol-score">0</span> &nbsp;|&nbsp; 🔥 Chuỗi: <span id="pol-streak">0</span> &nbsp;|&nbsp; Xe: <span id="pol-round">0/8</span></span>
+        </div>
+        <canvas id="policeCanvas" width="880" height="270" style="width:100%; height:auto; border-radius:14px; background:#0f172a; display:block; margin-bottom:14px;"></canvas>
+        <div id="pol-info" style="text-align:center; font-size:calc(18px * var(--z, 1)); font-weight:900; color:#1e3a8a; background:#eff6ff; padding:12px; border-radius:12px; margin-bottom:14px;">
+          Bấm &ldquo;▶️ Bắt đầu ca trực&rdquo; — Nhìn thông số xe chạy qua và hô to CHO QUA hay THỔI CÒI PHẠT!
+        </div>
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+          <button class="btn btn-play" id="btn-pol-start" onclick="startPoliceGame()">▶️ Bắt đầu ca trực (8 xe)</button>
+          <button class="btn btn-emerald" id="btn-pol-pass" style="display:none; font-size:calc(17px * var(--z, 1)); padding:13px 26px;" onclick="judgePolice(false)">✅ ĐÚNG LUẬT — CHO QUA!</button>
+          <button class="btn btn-danger" id="btn-pol-ticket" style="display:none; font-size:calc(17px * var(--z, 1)); padding:13px 26px;" onclick="judgePolice(true)">🚨 VƯỢT TỐC ĐỘ — THỔI CÒI!</button>
+        </div>
+        <div id="pol-fb" style="margin-top:12px; text-align:center; font-weight:800; font-size:calc(15.5px * var(--z, 1)); min-height:28px;"></div>
+      </div>
+
+      <!-- ROLE 2: PHÙ THỦY THÁP CHẤT LỎNG (KLR) -->
+      <div id="role-barista" class="role-stage" style="display:none;">
+        <div class="hud-strip">
+          <span>🧪 THỬ THÁCH XẾP THÁP 4 TẦNG CHẤT LỎNG THEO KHỐI LƯỢNG RIÊNG D</span>
+          <button class="btn btn-amber" style="padding:5px 12px; font-size:13px;" onclick="resetBarista()">🔄 Rót lại từ đầu</button>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:18px; align-items:center;">
+          <canvas id="baristaCanvas" width="420" height="330" style="width:100%; height:auto; background:white; border-radius:16px; border:2px solid #cbd5e1;"></canvas>
+          <div>
+            <div style="background:#f5f3ff; border-left:5px solid #7c3aed; padding:12px 15px; border-radius:0 12px 12px 0; font-weight:700; color:#4c1d95; margin-bottom:14px; line-height:1.5;">
+              <strong>Nhiệm vụ:</strong> Rót lần lượt 4 chất lỏng vào cốc sao cho chất có <strong>KLR lớn nhất nằm ở đáy trước</strong>, nhẹ dần lên trên để tạo tháp 4 tầng sắc màu không bị trộn lẫn! Sau đó thả 3 vật rắn vào xem chúng nổi ở tầng nào!
+            </div>
+            <div style="font-weight:800; color:#1e3a8a; margin-bottom:8px;">1. Chọn thứ tự rót 4 chất lỏng (Nặng nhất → Nhẹ nhất):</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;" id="liquid-btns">
+              <button class="liquid-btn" id="lq-oil" onclick="pourLiquid('oil')"><span class="swatch" style="background:#facc15;"></span>Dầu ăn (D = 0,8 g/cm³)</button>
+              <button class="liquid-btn" id="lq-honey" onclick="pourLiquid('honey')"><span class="swatch" style="background:#b45309;"></span>Mật ong (D = 1,42 g/cm³)</button>
+              <button class="liquid-btn" id="lq-alcohol" onclick="pourLiquid('alcohol')"><span class="swatch" style="background:#ec4899;"></span>Cồn màu (D = 0,79 g/cm³)</button>
+              <button class="liquid-btn" id="lq-water" onclick="pourLiquid('water')"><span class="swatch" style="background:#38bdf8;"></span>Nước xanh (D = 1,0 g/cm³)</button>
+            </div>
+            <div style="font-weight:800; color:#1e3a8a; margin-bottom:8px;">2. Thả thử vật rắn xem nổi / lơ lửng ở tầng nào:</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <button class="btn btn-soft" style="padding:8px 12px; font-size:13.5px;" onclick="dropBaristaObj('iron')">🔩 Bi sắt (7,8 g/cm³)</button>
+              <button class="btn btn-soft" style="padding:8px 12px; font-size:13.5px;" onclick="dropBaristaObj('grape')">🍇 Quả nho (1,15 g/cm³)</button>
+              <button class="btn btn-soft" style="padding:8px 12px; font-size:13.5px;" onclick="dropBaristaObj('cork')">🪵 Nút bần (0,24 g/cm³)</button>
+            </div>
+            <div id="barista-msg" style="padding:11px 14px; border-radius:10px; background:#eff6ff; color:#1e3a8a; font-weight:700; line-height:1.5;">
+              Hãy chọn chất lỏng CÓ KHỐI LƯỢNG RIÊNG LỚN NHẤT để rót vào đáy cốc trước nhé!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROLE 3: KỸ SƯ CHỐNG LÚN & ÁP SUẤT -->
+      <div id="role-engineer" class="role-stage" style="display:none;">
+        <div class="hud-strip">
+          <span>🏗️ PHÒNG THIẾT KẾ KỸ SƯ ÁP SUẤT (ĐẠT AN TOÀN CÔNG TRÌNH)</span>
+          <span>🏆 Công trình đạt: <span id="eng-score">0 / 4</span></span>
+        </div>
+        <div id="eng-problem" style="background:#eff6ff; border-left:5px solid #2563eb; padding:14px 18px; border-radius:0 14px 14px 0; font-size:calc(16.5px * var(--z, 1)); font-weight:800; color:#1e3a8a; margin-bottom:14px; line-height:1.5;"></div>
+        <canvas id="engCanvas" width="840" height="220" style="width:100%; height:auto; background:white; border-radius:14px; border:2px solid #cbd5e1; margin-bottom:14px;"></canvas>
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; background:white; padding:14px 18px; border-radius:14px; border:2px solid #e2e8f0; margin-bottom:14px;">
+          <div style="flex:1; min-width:240px;">
+            <label style="font-weight:800; color:#0f172a; display:block; margin-bottom:6px;">
+              📐 Kéo chỉnh diện tích tiếp xúc bệ đỡ S = <span id="eng-s-val" style="color:#2563eb; font-size:calc(19px * var(--z, 1));">0,5 m²</span>
+            </label>
+            <input type="range" id="eng-slider" min="0.1" max="2.5" step="0.1" value="0.5" style="width:100%; cursor:pointer; height:10px;" oninput="updateEngPreview()">
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:13px; color:var(--muted); font-weight:700;">Áp suất thực tế p = F / S:</div>
+            <div id="eng-p-val" style="font-size:calc(24px * var(--z, 1)); font-weight:900; color:#dc2626;">60 000 Pa</div>
+          </div>
+          <button class="btn btn-emerald" onclick="testEngBuild()">🏗️ THỬ ĐẶT CÔNG TRÌNH!</button>
+        </div>
+        <div id="eng-fb" style="font-weight:800; font-size:calc(15.5px * var(--z, 1)); padding:10px 14px; border-radius:10px; display:none;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- GAME 4: GIẢI ĐỐ LIÊN HOÀN (ESCAPE ROOM 5 Ổ KHÓA)                      -->
+  <!-- ===================================================================== -->
+  <section id="sec-escape" class="game-section">
+    <div class="stage-card">
+      <div class="stage-hdr">
+        <div>
+          <h2><span>🔐</span> 4. GIẢI ĐỐ LIÊN HOÀN: THOÁT KHỎI PHÒNG THÍ NGHIỆM BÍ ẨN</h2>
+          <p>Vượt qua 4 thử thách liên hoàn để gom đủ 4 chữ số mật mã mở cánh cửa kho báu cuối cùng trước khi hết giờ!</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-chip active" id="esc-m0" onclick="startEscapeMission(0)">🔐 Nhiệm vụ KHTN 8 (KLR &amp; Áp suất)</button>
+          <button class="btn-chip" id="esc-m1" onclick="startEscapeMission(1)">🔐 Nhiệm vụ KHTN 7 (Tốc độ &amp; Đồ thị)</button>
+        </div>
+      </div>
+
+      <div class="vault-bar">
+        <div>
+          <div style="font-size:12px; color:#cbd5e1; font-weight:700; margin-bottom:6px;">🔑 BỘ MẬT MÃ ĐÃ THU THẬP ĐƯỢC:</div>
+          <div class="lock-chain" id="escape-locks"></div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:12px; color:#cbd5e1; font-weight:700;">⏱️ THỜI GIAN ĐÃ CHẠY</div>
+          <div id="escape-timer" style="font-size:28px; font-weight:900; font-family:monospace; color:#fde047;">00:00</div>
+          <button class="btn btn-amber" style="padding:5px 12px; font-size:12.5px; margin-top:4px;" onclick="startEscapeMission(curEscapeMission)">🔄 Chơi lại từ Ổ khóa 1</button>
+        </div>
+      </div>
+
+      <div class="puzzle-box" id="escape-stage"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// =============================================================================
+// HỆ THỐNG ÂM THANH WEB AUDIO API (KHÔNG CẦN TẢI FILE MP3 — CHẠY MƯỢT 100%)
+// =============================================================================
+let soundOn = true;
+let audioCtx = null;
+
+function getAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  const b = document.getElementById('btn-sound');
+  b.classList.toggle('active', soundOn);
+  b.innerHTML = soundOn ? '🔊 Âm thanh: BẬT' : '🔇 Âm thanh: TẮT';
+}
+
+function playDrum(isAccent) {
+  if (!soundOn) return;
+  const ctx = getAudio(), t = ctx.currentTime;
+  // Punchy bass kick / woodblock beat
+  const osc = ctx.createOscillator(), gain = ctx.createGain();
+  osc.type = isAccent ? 'triangle' : 'sine';
+  osc.frequency.setValueAtTime(isAccent ? 210 : 140, t);
+  osc.frequency.exponentialRampToValueAtTime(isAccent ? 55 : 42, t + 0.11);
+  gain.gain.setValueAtTime(isAccent ? 0.55 : 0.35, t);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(t); osc.stop(t + 0.15);
+
+  // Crisp hi-hat tick
+  const osc2 = ctx.createOscillator(), g2 = ctx.createGain();
+  osc2.type = 'square';
+  osc2.frequency.setValueAtTime(isAccent ? 1100 : 820, t);
+  g2.gain.setValueAtTime(isAccent ? 0.14 : 0.08, t);
+  g2.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+  osc2.connect(g2); g2.connect(ctx.destination);
+  osc2.start(t); osc2.stop(t + 0.05);
+}
+
+function playSfx(type) {
+  if (!soundOn) return;
+  const ctx = getAudio(), t = ctx.currentTime;
+  if (type === 'ok') {
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(freq, t + i * 0.08);
+      g.gain.setValueAtTime(0.22, t + i * 0.08); g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.08 + 0.25);
+      o.connect(g); g.connect(ctx.destination); o.start(t + i * 0.08); o.stop(t + i * 0.08 + 0.26);
+    });
+  } else if (type === 'bad') {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(220, t); o.frequency.linearRampToValueAtTime(110, t + 0.28);
+    g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.31);
+  } else if (type === 'win') {
+    [523, 659, 784, 1046].forEach((freq, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(freq, t + i * 0.11);
+      g.gain.setValueAtTime(0.28, t + i * 0.11); g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.11 + 0.4);
+      o.connect(g); g.connect(ctx.destination); o.start(t + i * 0.11); o.stop(t + i * 0.11 + 0.42);
+    });
+  }
+}
+
+// =============================================================================
+// ĐIỀU HƯỚNG TAB & PHÓNG TO CỠ CHỮ TABLET
+// =============================================================================
+const Z_STEPS = [88, 100, 115, 130, 145, 165];
+let zIdx = 1;
+function stepZoom(d) { zIdx = Math.max(0, Math.min(Z_STEPS.length - 1, zIdx + d)); applyZ(); }
+function resetZoom() { zIdx = 1; applyZ(); }
+function applyZ() {
+  document.documentElement.style.setProperty('--z', (Z_STEPS[zIdx] / 100).toFixed(2));
+  document.getElementById('z-lbl').innerText = Z_STEPS[zIdx] + '%';
+}
+
+function switchGame(secId, btn) {
+  stopBeatGame();
+  document.querySelectorAll('.game-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.g-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(secId).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (secId === 'sec-video') drawVideoScene();
+  if (secId === 'sec-roleplay') { drawPoliceIdle(); drawBarista(); drawEngCanvas(); }
+}
+
+// PHÁO GIẤY CHÚC MỪNG
+function launchConfetti() {
+  const cv = document.getElementById('confetti-canvas');
+  cv.style.display = 'block';
+  cv.width = window.innerWidth; cv.height = window.innerHeight;
+  const ctx = cv.getContext('2d');
+  const pieces = Array.from({ length: 110 }, () => ({
+    x: Math.random() * cv.width, y: -20 - Math.random() * 200,
+    vx: (Math.random() - 0.5) * 6, vy: 3 + Math.random() * 5,
+    sz: 6 + Math.random() * 8, rot: Math.random() * 360,
+    color: ['#fde047', '#38bdf8', '#10b981', '#f472b6', '#a78bfa', '#fb923c'][Math.floor(Math.random() * 6)]
+  }));
+  let frames = 0;
+  function step() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    pieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.rot += 6;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.sz / 2, -p.sz / 2, p.sz, p.sz * 0.6);
+      ctx.restore();
+    });
+    if (++frames < 130) requestAnimationFrame(step);
+    else cv.style.display = 'none';
+  }
+  requestAnimationFrame(step);
+}
+
+// =============================================================================
+// GAME 1: ĐỌC THEO NHỊP (SAY IT ON BEAT)
+// =============================================================================
+const BEAT_DECKS = {
+  khtn8: [
+    { sym: 'm', ans: 'Khối lượng' }, { sym: 'V', ans: 'Thể tích' },
+    { sym: 'D', ans: 'Khối lượng riêng' }, { sym: 'F', ans: 'Áp lực' },
+    { sym: 'S', ans: 'Diện tích bị ép' }, { sym: 'p', ans: 'Áp suất' },
+    { sym: 'P', ans: 'Trọng lượng' }, { sym: 'Pa', ans: 'Paxcan (N/m²)' },
+    { sym: 'kg/m³', ans: 'Đơn vị KLR chuẩn' }, { sym: 'g/cm³', ans: 'Gam trên cm khối' },
+    { sym: 'atm', ans: 'Atmôtphe' }, { sym: 'mmHg', ans: 'Milimét thủy ngân' },
+    { sym: 'Bar', ans: 'Đơn vị Bar (10⁵ Pa)' }, { sym: 'D = m/V', ans: 'Công thức KLR' },
+    { sym: 'p = F/S', ans: 'Công thức Áp suất' }, { sym: 'P = 10·m', ans: 'Trọng lượng = 10m' }
+  ],
+  khtn7: [
+    { sym: 's', ans: 'Quãng đường' }, { sym: 't', ans: 'Thời gian' },
+    { sym: 'v', ans: 'Tốc độ' }, { sym: 'm/s', ans: 'Mét trên giây' },
+    { sym: 'km/h', ans: 'Kilômét trên giờ' }, { sym: 'v = s/t', ans: 'Tính tốc độ' },
+    { sym: 's = v·t', ans: 'Tính quãng đường' }, { sym: 't = s/v', ans: 'Tính thời gian' },
+    { sym: '× 3,6', ans: 'Đổi m/s sang km/h' }, { sym: ': 3,6', ans: 'Đổi km/h sang m/s' },
+    { sym: ': 60', ans: 'Đổi phút sang giờ' }, { sym: '3 giây', ans: 'Quy tắc an toàn' },
+    { sym: 'Os', ans: 'Trục quãng đường' }, { sym: 'Ot', ans: 'Trục thời gian' },
+    { sym: 'Đường ngang', ans: 'Vật đứng yên' }, { sym: 'Đường dốc hơn', ans: 'Đi nhanh hơn' }
+  ],
+  mix: [
+    { sym: 'p', ans: 'Áp suất (chữ thường)' }, { sym: 'P', ans: 'Trọng lượng (chữ HOA)' },
+    { sym: 's', ans: 'Quãng đường / Giây' }, { sym: 'S', ans: 'Diện tích bị ép' },
+    { sym: 'v', ans: 'Tốc độ (chữ thường)' }, { sym: 'V', ans: 'Thể tích (chữ HOA)' },
+    { sym: 'm', ans: 'Khối lượng / Mét' }, { sym: 'D', ans: 'Khối lượng riêng' },
+    { sym: 'F', ans: 'Áp lực (N)' }, { sym: 'Pa', ans: 'N/m² (Paxcan)' },
+    { sym: 'mL', ans: 'Bằng 1 cm³' }, { sym: '10 000', ans: '1 m² = 10 000 cm²' }
+  ]
+};
+
+const BEAT_BPMS = { 1: 85, 2: 108, 3: 128, 4: 146 };
+let curBeatDeckKey = 'khtn8';
+let curBeatLevel = 1;
+let showBeatAns = false;
+let current8Cards = [];
+let beatTimer = null;
+let beatTick = -4; // -4..-1 count-in, 0..7 cards
+
+function shuffleArr(a) {
+  const c = [...a];
+  for (let i = c.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [c[i], c[j]] = [c[j], c[i]];
+  }
+  return c;
+}
+
+function setBeatDeck(key, btn) {
+  stopBeatGame();
+  curBeatDeckKey = key;
+  document.querySelectorAll('[data-bdeck]').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  shuffleBeatDeck();
+}
+
+function setBeatLevel(lvl, btn) {
+  curBeatLevel = lvl;
+  document.querySelectorAll('[data-blvl]').forEach(b => b.classList.remove('active'));
+  const target = btn || document.querySelector(`[data-blvl="${lvl}"]`);
+  if (target) target.classList.add('active');
+  if (beatTimer) { stopBeatGame(); startBeatGame(); }
+}
+
+function toggleBeatAnswers() {
+  showBeatAns = !showBeatAns;
+  document.getElementById('btn-toggle-beat-ans').innerHTML = showBeatAns
+    ? '🙈 Đang HIỆN đáp án (Chế độ tập)'
+    : '👁️ Đang ẨN đáp án (Chế độ thi)';
+  renderBeatGrid();
+}
+
+function shuffleBeatDeck() {
+  const pool = BEAT_DECKS[curBeatDeckKey];
+  current8Cards = shuffleArr(pool).slice(0, 8);
+  renderBeatGrid();
+}
+
+function renderBeatGrid() {
+  const g = document.getElementById('beat-grid');
+  g.innerHTML = current8Cards.map((c, i) => `
+    <div class="beat-tile ${showBeatAns ? '' : 'hide-ans'}" id="btile-${i}">
+      <span class="tile-idx">#${i + 1}</span>
+      <div class="tile-sym">${c.sym}</div>
+      <div class="tile-ans">${c.ans}</div>
+    </div>
+  `).join('');
+}
+
+function startBeatGame() {
+  stopBeatGame();
+  getAudio();
+  beatTick = -4;
+  document.getElementById('btn-beat-play').style.display = 'none';
+  document.getElementById('btn-beat-stop').style.display = 'inline-flex';
+  const intervalMs = Math.round(60000 / BEAT_BPMS[curBeatLevel]);
+
+  function step() {
+    const dotIdx = ((beatTick % 4) + 4) % 4;
+    for (let i = 0; i < 4; i++) document.getElementById('bdot-' + i).classList.toggle('on', i === dotIdx);
+    playDrum(dotIdx === 0);
+
+    for (let i = 0; i < 8; i++) {
+      const t = document.getElementById('btile-' + i);
+      if (!t) continue;
+      t.classList.remove('lit', 'done');
+      if (beatTick >= 0 && i < beatTick) t.classList.add('done');
+    }
+
+    const banner = document.getElementById('beat-banner');
+    if (beatTick < 0) {
+      const cnt = 4 + beatTick + 1; // 1, 2, 3, 4
+      banner.innerHTML = `🥁 CHUẨN BỊ LẤY ĐÀ... <span style="color:#dc2626; font-size:1.35em;">${cnt}</span> ! (Cấp ${curBeatLevel} — ${BEAT_BPMS[curBeatLevel]} BPM)`;
+    } else if (beatTick < 8) {
+      const tile = document.getElementById('btile-' + beatTick);
+      if (tile) tile.classList.add('lit');
+      banner.innerHTML = `🎤 ĐỌC TO Ô #${beatTick + 1}: <span style="color:#b91c1c;">${current8Cards[beatTick].sym}</span> !`;
+    } else {
+      // Finished round of 8!
+      playSfx('ok');
+      const autoUp = document.getElementById('chk-auto-speedup').checked;
+      if (autoUp && curBeatLevel < 4) {
+        curBeatLevel++;
+        document.querySelectorAll('[data-blvl]').forEach(b => b.classList.toggle('active', Number(b.dataset.blvl) === curBeatLevel));
+        shuffleBeatDeck();
+        clearInterval(beatTimer);
+        beatTick = -4;
+        banner.innerHTML = `🔥 XUẤT SẮC! TỰ ĐỘNG ĐỔI THẺ &amp; LÊN CẤP ${curBeatLevel} (${BEAT_BPMS[curBeatLevel]} BPM)!`;
+        beatTimer = setInterval(step, Math.round(60000 / BEAT_BPMS[curBeatLevel]));
+        return;
+      } else {
+        banner.innerHTML = `🎉 HOÀN THÀNH VÒNG 8 THẺ CẤP ${curBeatLevel}! Bấm Bắt đầu để thử lại hoặc đổi thẻ mới!`;
+        stopBeatGame(true);
+        return;
+      }
+    }
+    beatTick++;
+  }
+
+  step();
+  beatTimer = setInterval(step, intervalMs);
+}
+
+function stopBeatGame(keepBanner) {
+  clearInterval(beatTimer);
+  beatTimer = null;
+  document.getElementById('btn-beat-play').style.display = 'inline-flex';
+  document.getElementById('btn-beat-stop').style.display = 'none';
+  for (let i = 0; i < 4; i++) {
+    const d = document.getElementById('bdot-' + i);
+    if (d) d.classList.remove('on');
+  }
+  for (let i = 0; i < 8; i++) {
+    const t = document.getElementById('btile-' + i);
+    if (t) t.classList.remove('lit', 'done');
+  }
+  if (!keepBanner) {
+    const b = document.getElementById('beat-banner');
+    if (b) b.innerHTML = '🎵 Đã tạm dừng. Bấm &ldquo;▶️ BẮT ĐẦU ĐÁNH NHỊP!&rdquo; khi cả lớp sẵn sàng!';
+  }
+}
+
+// =============================================================================
+// GAME 2: VIDEO TƯƠNG TÁC NHẬP VAI (ANIMATED CANVAS STORYBOOK)
+// =============================================================================
+const EPISODES = [
+  {
+    name: 'Tập 1 (Áp suất): Giải cứu trên mặt băng mỏng',
+    scenes: [
+      {
+        theme: 'ice',
+        introSub: '🎬 CẢNH 1: Một chú cún con bị mắc kẹt giữa hồ đóng băng mỏng đang kêu cứu! Lớp băng rất giòn, nếu áp suất lớn hơn 1 500 Pa băng sẽ vỡ ngay! Cả lớp chọn cách cứu hộ nào?',
+        choices: [
+          { txt: '🏃 A. Chạy thật nhanh bằng hai chân thẳng tới ôm cún', ok: false, outcome: 'fail_ice', fb: '💦 Ôi không! Chạy bằng 2 chân làm toàn bộ trọng lượng dồn lên diện tích bàn chân rất nhỏ S ⇒ Áp suất p = F/S quá lớn làm vỡ băng! Hãy thử chọn lại nhé!' },
+          { txt: '🪵 B. Nằm sấp trườn người trên một tấm ván gỗ bản rộng dài', ok: true, outcome: 'ok_ice', fb: '🎉 CHUẨN XÁC! Nằm trên tấm ván rộng giúp TĂNG diện tích bị ép S lên gấp nhiều lần ⇒ GIẢM mạnh áp suất p tác dụng lên mặt băng, giải cứu chú cún an toàn!' },
+          { txt: '👠 C. Đứng nhón bằng một mũi chân cho đỡ chạm băng', ok: false, outcome: 'fail_ice', fb: '💦 Nguy hiểm quá! Nhón một mũi chân làm diện tích S nhỏ xíu ⇒ Áp suất p tăng vọt lên gấp chục lần làm băng nứt ngay!' }
+        ]
+      },
+      {
+        theme: 'stake',
+        introSub: '🎬 CẢNH 2: Đã đưa được chú cún lên bờ an toàn! Bây giờ cần đóng cọc gỗ neo dây kéo chiếc xe trượt đồ nặng khỏi tuyết. Có 2 đầu cọc: một đầu vót nhọn, một đầu phẳng to. Chọn đầu nào cắm xuống đất?',
+        choices: [
+          { txt: '📌 A. Cắm đầu cọc VÓT NHỌN xuống đất rồi đóng búa vào đầu phẳng', ok: true, outcome: 'ok_stake', fb: '✅ TUYỆT VỜI! Đầu cọc vót nhọn có diện tích S cực nhỏ ⇒ Tăng áp suất p = F/S giúp cọc xuyên sâu chắc chắn xuống nền đất cứng!' },
+          { txt: '🧱 B. Lật ngược đầu cọc PHẲNG BÈ RỘNG xuống đất để đóng', ok: false, outcome: 'fail_stake', fb: '😅 Đầu phẳng rộng làm S lớn ⇒ Áp suất nhỏ, gõ mãi cọc chỉ nảy lên chứ không cắm xuống đất được!' }
+        ]
+      },
+      {
+        theme: 'milk',
+        introSub: '🎬 CẢNH 3 (TẬP CUỐI): Nhiệm vụ thành công! Cả đội pha sữa đặc nóng ăn mừng, nhưng khi đục 1 lỗ nhỏ trên nắp hộp sữa sắt thì dốc xuống sữa bị tắc không chảy ra! Phải xử lí thế nào?',
+        choices: [
+          { txt: '🕳️ A. Đục thêm LỖ THỨ HAI ở phía đối diện trên nắp hộp', ok: true, outcome: 'ok_milk', fb: '🏆 CHIẾN THẮNG! Nhờ có lỗ thứ hai, không khí bên ngoài tràn vào tạo ÁP SUẤT KHÍ QUYỂN đẩy dòng sữa chảy ra đều và mượt mà!' },
+          { txt: '❄️ B. Đem hộp sữa bỏ vào tủ lạnh cho sữa tự chảy', ok: false, outcome: 'fail_milk', fb: '😅 Sữa càng lạnh càng đặc lại và bên trong vẫn thiếu không khí đẩy ra! Hãy nhớ kiến thức Bài 16 Áp suất khí quyển nhé!' }
+        ]
+      }
+    ]
+  },
+  {
+    name: 'Tập 2 (Khối lượng riêng): Thám tử & Chiếc Vương miện',
+    scenes: [
+      {
+        theme: 'crown_vol',
+        introSub: '🎬 CẢNH 1: Nhà vua nghi ngờ người thợ kim hoàn đã tráo đồng mạ vàng thay vì vàng nguyên chất (D = 19,3 g/cm³) để đúc chiếc vương miện có hình dáng chạm trổ phức tạp. Thám tử cần đo thể tích V bằng cách nào?',
+        choices: [
+          { txt: '📏 A. Dùng thước thẳng đo chiều dài × rộng × cao', ok: false, outcome: 'fail_crown', fb: '😅 Vương miện có hình dạng bất kì lồi lõm, không thể dùng công thức hình hộp chữ nhật được!' },
+          { txt: '🧪 B. Thả chìm hoàn toàn vào bình chia độ chứa nước, tính V = V₂ − V₁', ok: true, outcome: 'ok_crown', fb: '🎉 CHÍNH XÁC! Vương miện là vật rắn hình dạng bất kì, không thấm nước nên dùng bình chia độ đo độ dâng mực nước V = V₂ − V₁!' }
+        ]
+      },
+      {
+        theme: 'crown_calc',
+        introSub: '🎬 CẢNH 2: Đã đo được kết quả thí nghiệm: Khối lượng m = 178 g; mực nước dâng từ V₁ = 100 mL lên V₂ = 120 mL (tức V = 20 cm³). Tính D = m / V để vạch mặt chất làm vương miện!',
+        choices: [
+          { txt: '🥇 A. D = 19,3 g/cm³ → Đây là Vàng nguyên chất!', ok: false, outcome: 'fail_calc', fb: '❌ Tính lại phép chia D = 178 : 20 nhé cả lớp!' },
+          { txt: '🟠 B. D = 8,9 g/cm³ → Đây là ĐỒNG MẠ VÀNG (Giả mạo!)', ok: true, outcome: 'ok_calc', fb: '🏆 BẮT QUẢ TANG! D = 178 / 20 = 8,9 g/cm³ đúng bằng khối lượng riêng của Đồng! Biết KLR là biết ngay chất làm vật!' },
+          { txt: '⚪ C. D = 2,7 g/cm³ → Đây là Nhôm!', ok: false, outcome: 'fail_calc', fb: '❌ 178 chia 20 không bằng 2,7 đâu nhé!' }
+        ]
+      },
+      {
+        theme: 'crown_escape',
+        introSub: '🎬 CẢNH 3 (TẬP CUỐI): Kẻ gian bỏ chạy ra sông mang theo 2 chiếc rương kích thước y hệt nhau (cùng thể tích V): một rương đựng đầy Bông, một rương đựng đầy Sắt. Chiếc rương nào nhẹ hơn dễ ôm chạy hơn?',
+        choices: [
+          { txt: '☁️ A. Rương Bông nhẹ hơn rất nhiều vì D bông nhỏ hơn D sắt rất nhiều', ok: true, outcome: 'ok_cotton', fb: '🎉 KẾT THÚC HOÀN HẢO! Cùng thể tích V, chất nào có khối lượng riêng D lớn hơn thì khối lượng m = D·V lớn hơn rất nhiều!' },
+          { txt: '⚖️ B. Hai rương nặng bằng nhau vì có kích thước y hệt nhau', ok: false, outcome: 'fail_cotton', fb: '😅 Cùng thể tích V nhưng sắt nặng gấp hàng chục lần bông vì D sắt = 7 800 kg/m³!' }
+        ]
+      }
+    ]
+  },
+  {
+    name: 'Tập 3 (KHTN 7 - Tốc độ & ATGT): Xe cấp cứu vượt bão',
+    scenes: [
+      {
+        theme: 'road_sign',
+        introSub: '🎬 CẢNH 1: Xe đang chạy trên đoạn đường có biển báo tròn viền đỏ ghi số 60 (tối đa 60 km/h). Màn hình báo xe đang chạy 20 m/s! Bác tài phải làm gì để không vi phạm tốc độ?',
+        choices: [
+          { txt: '🛑 A. Giảm tốc ngay! Vì 20 m/s = 20 × 3,6 = 72 km/h (đang vượt quá 60 km/h!)', ok: true, outcome: 'ok_speed', fb: '✅ QUÁ ĐỈNH! Đổi 20 m/s × 3,6 = 72 km/h > 60 km/h nên phải giảm ga ngay để đảm bảo an toàn!' },
+          { txt: '🚀 B. Cứ giữ nguyên ga vì số 20 nhỏ hơn số 60', ok: false, outcome: 'fail_speed', fb: '🚨 Bị máy bắn tốc độ chụp lại rồi! 20 m/s khác hoàn toàn 20 km/h — phải nhân 3,6 ra 72 km/h nhé!' }
+        ]
+      },
+      {
+        theme: 'road_rain',
+        introSub: '🎬 CẢNH 2: Trời đổ mưa lớn đường rất trơn! Xe đang chạy ổn định ở mức 15 m/s. Theo quy tắc "3 giây", bác tài phải giữ khoảng cách an toàn tối thiểu bao nhiêu mét với xe phía trước?',
+        choices: [
+          { txt: '📏 A. Ít nhất 45 m (15 m/s × 3 s) — trời mưa nên giữ xa hơn nữa!', ok: true, outcome: 'ok_rain', fb: '🎉 CHÍNH XÁC! Quy tắc 3 giây: s = 15 × 3 = 45 m, đường trơn ướt còn cần giữ khoảng cách rộng hơn để phanh kịp!' },
+          { txt: '📏 B. Chỉ cần cách 18 m (15 + 3) là đủ phanh', ok: false, outcome: 'fail_rain', fb: '⚠️ Chú ý quy tắc 3 giây là lấy tốc độ (m/s) NHÂN với 3 giây, không phải phép cộng nhé!' }
+        ]
+      },
+      {
+        theme: 'road_graph',
+        introSub: '🎬 CẢNH 3 (TẬP CUỐI): Nhìn vào đồ thị quãng đường - thời gian (s - t) trên màn hình GPS của chuyến xe: từ phút thứ 10 đến phút thứ 15, đồ thị là một ĐOẠN THẲNG NẰM NGANG. Lúc đó xe đang làm gì?',
+        choices: [
+          { txt: '⏸️ A. Xe đang ĐỨNG YÊN (dừng đèn đỏ / chờ đường thoáng, v = 0)', ok: true, outcome: 'ok_graph', fb: '🏆 VỀ ĐÍCH AN TOÀN! Đường nằm ngang trên đồ thị s - t nghĩa là thời gian trôi nhưng quãng đường không đổi ⇒ Vật đứng yên!' },
+          { txt: '🏎️ B. Xe đang phóng với tốc độ đều rất nhanh', ok: false, outcome: 'fail_graph', fb: '😅 Chuyển động tốc độ đều là đường thẳng NẰM NGHIÊNG ĐI LÊN nhé!' }
+        ]
+      }
+    ]
+  }
+];
+
+let curEpIdx = 0, curSceneIdx = 0, videoAnimState = 'idle', videoAnimTick = 0, videoRaf = null;
+
+function loadEpisode(epIdx) {
+  curEpIdx = epIdx;
+  curSceneIdx = 0;
+  for (let i = 0; i < 3; i++) document.getElementById('ep-btn-' + i).classList.toggle('active', i === epIdx);
+  loadVideoScene();
+}
+
+function replayCurrentScene() {
+  videoAnimState = 'idle';
+  videoAnimTick = 0;
+  loadVideoScene();
+}
+
+function loadVideoScene() {
+  const ep = EPISODES[curEpIdx], sc = ep.scenes[curSceneIdx];
+  videoAnimState = 'idle';
+  videoAnimTick = 0;
+  document.getElementById('ep-scene-badge').innerText = `● ${ep.name} • CẢNH ${curSceneIdx + 1} / ${ep.scenes.length}`;
+  document.getElementById('video-subtitle').innerText = sc.introSub;
+  document.getElementById('video-feedback').style.display = 'none';
+  document.getElementById('btn-next-scene').style.display = 'none';
+
+  const area = document.getElementById('video-choices-area');
+  area.innerHTML = `<div class="choice-grid">` + sc.choices.map((c, idx) => `
+    <button type="button" class="story-choice-btn" id="sc-opt-${idx}" onclick="pickVideoChoice(${idx})">
+      <span>${c.txt}</span>
+    </button>
+  `).join('') + `</div>`;
+
+  cancelAnimationFrame(videoRaf);
+  animateVideoLoop();
+}
+
+function pickVideoChoice(idx) {
+  const sc = EPISODES[curEpIdx].scenes[curSceneIdx];
+  const ch = sc.choices[idx];
+  videoAnimState = ch.outcome;
+  videoAnimTick = 0;
+
+  const fb = document.getElementById('video-feedback');
+  fb.style.display = 'block';
+  if (ch.ok) {
+    playSfx('ok');
+    document.querySelectorAll('.story-choice-btn').forEach((b, i) => { b.disabled = true; if (i === idx) b.classList.add('correct'); });
+    fb.style.background = '#ecfdf5'; fb.style.color = '#065f46'; fb.style.borderLeft = '5px solid #10b981';
+    fb.innerText = ch.fb;
+    const nxt = document.getElementById('btn-next-scene');
+    nxt.style.display = 'inline-flex';
+    nxt.innerText = (curSceneIdx < EPISODES[curEpIdx].scenes.length - 1) ? '▶️ Chiếu tiếp cảnh sau →' : '🏆 Hoàn thành tập phim! (Pháo giấy)';
+  } else {
+    playSfx('bad');
+    const b = document.getElementById('sc-opt-' + idx);
+    if (b) { b.classList.add('wrong'); b.disabled = true; }
+    fb.style.background = '#fef2f2'; fb.style.color = '#991b1b'; fb.style.borderLeft = '5px solid #ef4444';
+    fb.innerText = ch.fb;
+  }
+}
+
+function nextVideoScene() {
+  const ep = EPISODES[curEpIdx];
+  if (curSceneIdx < ep.scenes.length - 1) {
+    curSceneIdx++;
+    loadVideoScene();
+  } else {
+    playSfx('win');
+    launchConfetti();
+    document.getElementById('video-subtitle').innerText = '🎉 CHÚC MỪNG CẢ LỚP ĐÃ HOÀN THÀNH XUẤT SẮC TẬP PHIM TƯƠNG TÁC! Chọn tập khác phía trên để tiếp tục nhé!';
+    document.getElementById('btn-next-scene').style.display = 'none';
+  }
+}
+
+function animateVideoLoop() {
+  videoAnimTick++;
+  drawVideoScene();
+  if (document.getElementById('sec-video').classList.contains('active')) {
+    videoRaf = requestAnimationFrame(animateVideoLoop);
+  }
+}
+
+function drawVideoScene() {
+  const cv = document.getElementById('videoCanvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const sc = EPISODES[curEpIdx].scenes[curSceneIdx];
+  const t = videoAnimTick;
+
+  // Sky / backdrop
+  const grad = ctx.createLinearGradient(0, 0, 0, H);
+  if (sc.theme === 'ice' || sc.theme === 'stake') { grad.addColorStop(0, '#0c4a6e'); grad.addColorStop(1, '#bae6fd'); }
+  else if (sc.theme === 'road_sign' || sc.theme === 'road_rain' || sc.theme === 'road_graph') { grad.addColorStop(0, '#1e293b'); grad.addColorStop(1, '#334155'); }
+  else { grad.addColorStop(0, '#312e81'); grad.addColorStop(1, '#6366f1'); }
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+  if (sc.theme === 'ice') {
+    // Frozen lake & snow banks
+    ctx.fillStyle = '#e0f2fe'; ctx.fillRect(0, 250, W, 140);
+    ctx.fillStyle = '#7dd3fc'; ctx.fillRect(140, 255, 620, 120);
+    // Puppy in middle
+    ctx.font = '56px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('🐶', 450, 290 + Math.sin(t * 0.12) * 3);
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px sans-serif';
+    ctx.fillText('Cứu với! Băng mỏng quá!', 450, 232);
+
+    // Rescuer animation
+    const prog = Math.min(1, t / 85);
+    if (videoAnimState === 'ok_ice') {
+      const rx = 120 + prog * 280;
+      ctx.fillStyle = '#b45309'; ctx.fillRect(rx - 65, 290, 130, 14); // wide plank
+      ctx.font = '44px sans-serif'; ctx.fillText('🦸', rx, 286);
+      ctx.fillStyle = '#065f46'; ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('S lớn → Áp suất p NHỎ → Trượt băng an toàn!', 450, 80);
+    } else if (videoAnimState === 'fail_ice') {
+      const rx = 160 + Math.min(1, t / 30) * 140;
+      const sink = t > 30 ? Math.min(60, (t - 30) * 3) : 0;
+      ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(rx - 40, 295); ctx.lineTo(rx, 315); ctx.lineTo(rx + 45, 290); ctx.stroke();
+      ctx.font = '48px sans-serif'; ctx.fillText(sink > 10 ? '💦' : '🏃', rx, 285 + sink);
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('VỠ BĂNG! Diện tích S nhỏ → Áp suất p quá lớn!', 450, 80);
+    } else {
+      ctx.font = '48px sans-serif'; ctx.fillText('🧑', 90, 285);
+    }
+  } else if (sc.theme === 'stake') {
+    ctx.fillStyle = '#92400e'; ctx.fillRect(0, 260, W, 130);
+    const depth = videoAnimState === 'ok_stake' ? Math.min(95, t * 2.2) : (videoAnimState === 'fail_stake' ? Math.abs(Math.sin(t * 0.25)) * 12 : 0);
+    // Draw wooden stake
+    ctx.fillStyle = '#d97706'; ctx.strokeStyle = '#78350f'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    if (videoAnimState === 'fail_stake') {
+      ctx.rect(425, 130 + depth, 50, 130);
+    } else {
+      ctx.moveTo(425, 120 + depth); ctx.lineTo(475, 120 + depth); ctx.lineTo(475, 210 + depth); ctx.lineTo(450, 260 + depth); ctx.lineTo(425, 210 + depth); ctx.closePath();
+    }
+    ctx.fill(); ctx.stroke();
+    ctx.font = '48px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('🔨', 485, 110 + Math.sin(t * 0.25) * 14);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 20px sans-serif';
+    ctx.fillText(videoAnimState === 'ok_stake' ? 'Mũi nhọn (S nhỏ) → p cực lớn → Cọc cắm sâu!' : 'Chọn đầu cọc cắm xuống đất cứng!', 450, 60);
+  } else if (sc.theme === 'milk') {
+    // Milk can tilted
+    ctx.fillStyle = '#e2e8f0'; ctx.fillRect(360, 110, 180, 150);
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = 4; ctx.strokeRect(360, 110, 180, 150);
+    ctx.fillStyle = '#1d4ed8'; ctx.font = 'bold 22px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('SỮA ĐẶC', 450, 190);
+    ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(385, 118, 7, 0, Math.PI * 2); ctx.fill();
+    if (videoAnimState === 'ok_milk') {
+      ctx.beginPath(); ctx.arc(515, 118, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 16px sans-serif';
+      ctx.fillText('⬇️ Không khí tràn vào (Áp suất khí quyển)', 540, 88);
+      ctx.fillStyle = '#fef9c3'; ctx.fillRect(378, 260, 16, Math.min(110, t * 4));
+    } else {
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('Chỉ đục 1 lỗ → Sữa bị khí quyển chặn lại không chảy!', 450, 72);
+    }
+  } else if (sc.theme === 'crown_vol' || sc.theme === 'crown_calc') {
+    // Cylinder + Crown
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 310, W, 80);
+    const sub = (videoAnimState === 'ok_crown' || sc.theme === 'crown_calc');
+    const waterH = sub ? 170 : 135;
+    ctx.fillStyle = 'rgba(56,189,248,0.6)'; ctx.fillRect(370, 310 - waterH, 160, waterH);
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4; ctx.strokeRect(370, 90, 160, 220);
+    ctx.font = '52px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('👑', 450, sub ? 290 : 120 + Math.sin(t * 0.1) * 6);
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 20px sans-serif';
+    ctx.fillText(sub ? 'V₁ = 100 mL → V₂ = 120 mL (V = 20 cm³) | m = 178 g' : 'Làm sao đo thể tích chiếc vương miện chạm trổ này?', 450, 52);
+  } else if (sc.theme === 'crown_escape') {
+    ctx.fillStyle = '#334155'; ctx.fillRect(0, 300, W, 90);
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(200, 190, 140, 110);
+    ctx.fillStyle = '#475569'; ctx.fillRect(560, 190, 140, 110);
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('☁️ BÔNG', 270, 250);
+    ctx.fillStyle = '#ffffff'; ctx.fillText('⚙️ SẮT', 630, 250);
+    ctx.fillStyle = '#fde047'; ctx.fillText('Hai rương CÙNG THỂ TÍCH V — Rương nào nhẹ hơn?', 450, 70);
+  } else {
+    // Highway scenes (KHTN 7)
+    ctx.fillStyle = '#475569'; ctx.fillRect(0, 240, W, 150);
+    ctx.strokeStyle = '#fde047'; ctx.setLineDash([28, 22]); ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(0, 315); ctx.lineTo(W, 315); ctx.stroke(); ctx.setLineDash([]);
+    // Raindrops
+    if (sc.theme === 'road_rain') {
+      ctx.strokeStyle = 'rgba(186,230,253,0.5)'; ctx.lineWidth = 2;
+      for (let i = 0; i < 40; i++) {
+        const rx = (i * 47 + t * 4) % W, ry = (i * 31 + t * 9) % H;
+        ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 6, ry + 16); ctx.stroke();
+      }
+    }
+    // Speed limit sign 60
+    if (sc.theme === 'road_sign') {
+      ctx.fillStyle = 'white'; ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.arc(740, 130, 48, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = '900 34px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('60', 740, 142);
+    }
+    // Graph overlay for scene 3
+    if (sc.theme === 'road_graph') {
+      ctx.fillStyle = 'white'; ctx.fillRect(280, 40, 340, 180);
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(320, 60); ctx.lineTo(320, 195); ctx.lineTo(590, 195); ctx.stroke();
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(320, 195); ctx.lineTo(420, 120); ctx.lineTo(520, 120); ctx.lineTo(580, 75); ctx.stroke();
+      ctx.fillStyle = '#dc2626'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Đoạn nằm ngang (10p → 15p)', 470, 108);
+    }
+    const carX = ((t * (videoAnimState.startsWith('ok') ? 3 : 6)) % (W + 120)) - 60;
+    ctx.font = '60px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('🚑', sc.theme === 'road_graph' ? 200 : carX, 300);
+  }
+}
+
+// =============================================================================
+// GAME 3A: CẢNH SÁT GIAO THÔNG BẮN TỐC ĐỘ (KHTN 7)
+// =============================================================================
+const POLICE_CASES = [
+  { icon: '🚗', limit: 60, prompt: 'Đo được v = 20 m/s', actualKmh: 72, over: true, exp: '20 m/s × 3,6 = 72 km/h > 60 km/h (Vượt tốc độ!)' },
+  { icon: '🏍️', limit: 60, prompt: 'Đo được v = 15 m/s', actualKmh: 54, over: false, exp: '15 m/s × 3,6 = 54 km/h ≤ 60 km/h (Đúng luật!)' },
+  { icon: '🚚', limit: 50, prompt: 'Đi s = 100 m trong t = 5 s', actualKmh: 72, over: true, exp: 'v = 100/5 = 20 m/s = 72 km/h > 50 km/h (Phạt ngay!)' },
+  { icon: '🚌', limit: 60, prompt: 'Đi s = 90 km trong t = 2 giờ', actualKmh: 45, over: false, exp: 'v = 90/2 = 45 km/h ≤ 60 km/h (An toàn!)' },
+  { icon: '🏎️', limit: 80, prompt: 'Đo được v = 25 m/s', actualKmh: 90, over: true, exp: '25 m/s × 3,6 = 90 km/h > 80 km/h (Quá tốc độ!)' },
+  { icon: '🚕', limit: 50, prompt: 'Đo được v = 10 m/s', actualKmh: 36, over: false, exp: '10 m/s × 3,6 = 36 km/h ≤ 50 km/h (Cho qua!)' },
+  { icon: '🚐', limit: 60, prompt: 'Đi s = 40 km trong 30 phút (0,5 h)', actualKmh: 80, over: true, exp: 'v = 40 / 0,5 = 80 km/h > 60 km/h (Vượt tốc độ!)' },
+  { icon: '🚙', limit: 70, prompt: 'Đi s = 120 m trong t = 8 s', actualKmh: 54, over: false, exp: 'v = 120/8 = 15 m/s = 54 km/h ≤ 70 km/h (Đúng luật!)' }
+];
+
+let polIdx = -1, polScore = 0, polStreak = 0, polCarX = -80, polRaf = null, polDeck = [];
+
+function switchRoleGame(role, btn) {
+  document.querySelectorAll('.role-tab-card').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  ['police', 'barista', 'engineer'].forEach(r => {
+    document.getElementById('role-' + r).style.display = (r === role) ? 'block' : 'none';
+  });
+  if (role === 'police') drawPoliceIdle();
+  if (role === 'barista') drawBarista();
+  if (role === 'engineer') loadEngMission(curEngIdx);
+}
+
+function drawPoliceIdle() {
+  const cv = document.getElementById('policeCanvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = '#475569'; ctx.fillRect(0, 145, cv.width, 110);
+  ctx.strokeStyle = '#fde047'; ctx.lineWidth = 4; ctx.setLineDash([30, 20]);
+  ctx.beginPath(); ctx.moveTo(0, 200); ctx.lineTo(cv.width, 200); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('🚔 Sẵn sàng bật súng đo tốc độ! Nhấn Bắt đầu ca trực bên dưới!', cv.width / 2, 85);
+}
+
+function startPoliceGame() {
+  polDeck = shuffleArr(POLICE_CASES);
+  polIdx = 0; polScore = 0; polStreak = 0;
+  document.getElementById('btn-pol-start').style.display = 'none';
+  document.getElementById('btn-pol-pass').style.display = 'inline-flex';
+  document.getElementById('btn-pol-ticket').style.display = 'inline-flex';
+  document.getElementById('pol-fb').innerText = '';
+  nextPoliceCar();
+}
+
+function nextPoliceCar() {
+  cancelAnimationFrame(polRaf);
+  if (polIdx >= polDeck.length) {
+    playSfx('win'); launchConfetti();
+    document.getElementById('btn-pol-pass').style.display = 'none';
+    document.getElementById('btn-pol-ticket').style.display = 'none';
+    document.getElementById('btn-pol-start').style.display = 'inline-flex';
+    document.getElementById('btn-pol-start').innerText = '🔄 Trực ca mới (Đảo xe)';
+    document.getElementById('pol-info').innerHTML = `🏆 KẾT THÚC CA TRỰC! Tổng điểm: <span style="color:#059669;">${polScore} / 800</span>!`;
+    return;
+  }
+  const c = polDeck[polIdx];
+  polCarX = -40;
+  document.getElementById('pol-limit').innerText = c.limit + ' km/h';
+  document.getElementById('pol-score').innerText = polScore;
+  document.getElementById('pol-streak').innerText = polStreak;
+  document.getElementById('pol-round').innerText = `${polIdx + 1}/${polDeck.length}`;
+  document.getElementById('pol-info').innerHTML = `${c.icon} ĐO ĐƯỢC: <span style="color:#dc2626;">${c.prompt}</span> &nbsp;|&nbsp; Biển giới hạn: <span style="color:#b45309;">${c.limit} km/h</span>`;
+
+  function anim() {
+    const cv = document.getElementById('policeCanvas'), ctx = cv.getContext('2d');
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = '#334155'; ctx.fillRect(0, 145, cv.width, 110);
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 4; ctx.setLineDash([30, 20]);
+    ctx.beginPath(); ctx.moveTo(0, 200); ctx.lineTo(cv.width, 200); ctx.stroke(); ctx.setLineDash([]);
+    // Sign
+    ctx.fillStyle = 'white'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(780, 75, 38, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#0f172a'; ctx.font = '900 26px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(c.limit, 780, 84);
+    // Moving vehicle
+    polCarX += 2.2;
+    if (polCarX > cv.width + 60) polCarX = -40;
+    ctx.font = '64px sans-serif'; ctx.fillText(c.icon, polCarX, 198);
+    // Radar bubble above car
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 18px sans-serif';
+    ctx.fillText(c.prompt, polCarX, 132);
+    polRaf = requestAnimationFrame(anim);
+  }
+  polRaf = requestAnimationFrame(anim);
+}
+
+function judgePolice(calledOver) {
+  const c = polDeck[polIdx];
+  const fb = document.getElementById('pol-fb');
+  if (calledOver === c.over) {
+    polScore += 100; polStreak++;
+    playSfx('ok');
+    fb.style.color = '#059669';
+    fb.innerText = `✅ CHÍNH XÁC! ${c.exp}`;
+  } else {
+    polStreak = 0;
+    playSfx('bad');
+    fb.style.color = '#dc2626';
+    fb.innerText = `❌ NHẦM RỒI! ${c.exp}`;
+  }
+  polIdx++;
+  nextPoliceCar();
+}
+
+// =============================================================================
+// GAME 3B: PHÙ THỦY THÁP CHẤT LỎNG (KHTN 8 - KHỐI LƯỢNG RIÊNG)
+// =============================================================================
+const LIQUIDS = {
+  honey:   { name: 'Mật ong (1,42)', d: 1.42, color: '#b45309' },
+  water:   { name: 'Nước (1,00)',    d: 1.00, color: '#38bdf8' },
+  oil:     { name: 'Dầu ăn (0,80)',  d: 0.80, color: '#facc15' },
+  alcohol: { name: 'Cồn (0,79)',     d: 0.79, color: '#ec4899' }
+};
+const CORRECT_LIQ_ORDER = ['honey', 'water', 'oil', 'alcohol'];
+let pouredLayers = [];
+let droppedObjs = [];
+
+function resetBarista() {
+  pouredLayers = []; droppedObjs = [];
+  Object.keys(LIQUIDS).forEach(k => { const b = document.getElementById('lq-' + k); if (b) b.disabled = false; });
+  document.getElementById('barista-msg').innerHTML = 'Hãy chọn chất lỏng <strong>NẶNG NHẤT (KLR lớn nhất)</strong> để rót xuống đáy cốc trước!';
+  drawBarista();
+}
+
+function pourLiquid(key) {
+  const expectedKey = CORRECT_LIQ_ORDER[pouredLayers.length];
+  const msg = document.getElementById('barista-msg');
+  if (key === expectedKey) {
+    playSfx('ok');
+    pouredLayers.push(key);
+    document.getElementById('lq-' + key).disabled = true;
+    if (pouredLayers.length === 4) {
+      playSfx('win'); launchConfetti();
+      msg.style.background = '#ecfdf5'; msg.style.color = '#065f46';
+      msg.innerHTML = '🎉 XUẤT SẮC! Đã xếp xong Tháp 4 tầng cầu vồng theo đúng thứ tự KLR giảm dần từ đáy lên! Hãy thả thử Bi sắt, Quả nho, Nút bần vào xem nhé!';
+    } else {
+      msg.style.background = '#eff6ff'; msg.style.color = '#1e3a8a';
+      msg.innerHTML = `✅ Rất chuẩn! Đã xếp tầng ${pouredLayers.length}: <strong>${LIQUIDS[key].name}</strong>. Chọn chất tiếp theo nhẹ hơn một chút nào!`;
+    }
+  } else {
+    playSfx('bad');
+    msg.style.background = '#fef2f2'; msg.style.color = '#991b1b';
+    msg.innerHTML = `❌ Chưa đúng thứ tự! ${LIQUIDS[key].name} nhẹ hơn chất còn lại nên nếu rót trước sẽ bị khuấy trộn mất! Tìm chất có D LỚN NHẤT trong các chất còn lại nhé!`;
+  }
+  drawBarista();
+}
+
+function dropBaristaObj(kind) {
+  if (pouredLayers.length < 4) {
+    playSfx('bad');
+    document.getElementById('barista-msg').innerHTML = '⏳ Hãy rót đủ 4 tầng chất lỏng trước rồi thả vật rắn vào kiểm chứng nhé!';
+    return;
+  }
+  playSfx('ok');
+  const map = {
+    iron:  { icon: '🔩', label: 'Bi sắt (7,8) → Chìm sát đáy!', y: 278 },
+    grape: { icon: '🍇', label: 'Quả nho (1,15) → Nổi trên Mật ong (1,42), chìm dưới Nước (1,0)!', y: 220 },
+    cork:  { icon: '🪵', label: 'Nút bần (0,24) → Nổi bồng bềnh trên cùng mặt Cồn!', y: 82 }
+  };
+  if (!droppedObjs.some(o => o.kind === kind)) droppedObjs.push({ kind, ...map[kind] });
+  document.getElementById('barista-msg').innerHTML = `✨ <strong>${map[kind].label}</strong>`;
+  drawBarista();
+}
+
+function drawBarista() {
+  const cv = document.getElementById('baristaCanvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const gx = 120, gy = 45, gw = 180, gh = 250;
+  const layerH = 54;
+  pouredLayers.forEach((k, idx) => {
+    const y = gy + gh - (idx + 1) * layerH;
+    ctx.fillStyle = LIQUIDS[k].color;
+    ctx.fillRect(gx, y, gw, layerH);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(LIQUIDS[k].name, gx + gw / 2, y + 32);
+  });
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.lineTo(gx + gw, gy); ctx.stroke();
+
+  droppedObjs.forEach((o, i) => {
+    ctx.font = '32px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(o.icon, gx + 45 + i * 45, o.y);
+  });
+}
+
+// =============================================================================
+// GAME 3C: KỸ SƯ CHỐNG LÚN & ÁP SUẤT (KHTN 8)
+// =============================================================================
+const ENG_MISSIONS = [
+  { title: 'Công trình 1/4: Đặt bức tượng đá trọng lượng F = 30 000 N lên nền công viên chỉ chịu tối đa 25 000 Pa (không được để lún!).', F: 30000, maxP: 25000, icon: '🗿' },
+  { title: 'Công trình 2/4: Đặt cỗ máy công nghiệp nặng 2 tấn (F = 20 000 N) lên nền đất yếu chịu tối đa 12 500 Pa.', F: 20000, maxP: 12500, icon: '⚙️' },
+  { title: 'Công trình 3/4: Đặt xe cẩu 4,5 tấn (F = 45 000 N) lên bãi bùn chịu tối đa 30 000 Pa.', F: 45000, maxP: 30000, icon: '🏗️' },
+  { title: 'Công trình 4/4: Xây chân cột trụ F = 60 000 N trên nền đất mềm chịu tối đa 25 000 Pa.', F: 60000, maxP: 25000, icon: '🏛️' }
+];
+let curEngIdx = 0, engCleared = 0, engSunk = false;
+
+function loadEngMission(idx) {
+  curEngIdx = idx % ENG_MISSIONS.length;
+  engSunk = false;
+  const m = ENG_MISSIONS[curEngIdx];
+  document.getElementById('eng-problem').innerHTML = `${m.icon} ${m.title}`;
+  document.getElementById('eng-slider').value = '0.5';
+  document.getElementById('eng-fb').style.display = 'none';
+  updateEngPreview();
+}
+
+function updateEngPreview() {
+  const m = ENG_MISSIONS[curEngIdx];
+  const S = parseFloat(document.getElementById('eng-slider').value);
+  const p = Math.round(m.F / S);
+  document.getElementById('eng-s-val').innerText = S.toFixed(1).replace('.', ',') + ' m²';
+  const pEl = document.getElementById('eng-p-val');
+  pEl.innerText = p.toLocaleString('vi-VN') + ' Pa';
+  pEl.style.color = p <= m.maxP ? '#059669' : '#dc2626';
+  engSunk = false;
+  drawEngCanvas();
+}
+
+function testEngBuild() {
+  const m = ENG_MISSIONS[curEngIdx];
+  const S = parseFloat(document.getElementById('eng-slider').value);
+  const p = Math.round(m.F / S);
+  const fb = document.getElementById('eng-fb');
+  fb.style.display = 'block';
+  if (p <= m.maxP) {
+    playSfx('ok');
+    engSunk = false;
+    engCleared = Math.min(4, engCleared + 1);
+    document.getElementById('eng-score').innerText = `${engCleared} / 4`;
+    fb.style.background = '#ecfdf5'; fb.style.color = '#065f46';
+    fb.innerHTML = `✅ CÔNG TRÌNH VỮNG CHẮC! p = ${p.toLocaleString('vi-VN')} Pa ≤ ${m.maxP.toLocaleString('vi-VN')} Pa! <button class="btn btn-play" style="margin-left:10px; padding:5px 12px; font-size:13px;" onclick="loadEngMission(curEngIdx + 1)">Công trình tiếp theo →</button>`;
+    if (engCleared === 4) { playSfx('win'); launchConfetti(); }
+  } else {
+    playSfx('bad');
+    engSunk = true;
+    fb.style.background = '#fef2f2'; fb.style.color = '#991b1b';
+    fb.innerHTML = `💥 SỤT LÚN RỒI! Áp suất ${p.toLocaleString('vi-VN')} Pa vượt quá giới hạn ${m.maxP.toLocaleString('vi-VN')} Pa! Hãy kéo TĂNG diện tích bệ đỡ S rộng thêm nữa!`;
+  }
+  drawEngCanvas();
+}
+
+function drawEngCanvas() {
+  const cv = document.getElementById('engCanvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d'), m = ENG_MISSIONS[curEngIdx];
+  const S = parseFloat(document.getElementById('eng-slider').value);
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  // Ground
+  ctx.fillStyle = '#fde68a'; ctx.fillRect(0, 145, cv.width, 75);
+  ctx.strokeStyle = '#d97706'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 145); ctx.lineTo(cv.width, 145); ctx.stroke();
+  const sinkY = engSunk ? 34 : 0;
+  const baseW = 70 + S * 150;
+  const cx = cv.width / 2;
+  ctx.fillStyle = '#475569'; ctx.fillRect(cx - baseW / 2, 125 + sinkY, baseW, 20);
+  ctx.font = '56px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(m.icon, cx, 115 + sinkY);
+  ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px sans-serif';
+  ctx.fillText(`Giới hạn đất: tối đa ${m.maxP.toLocaleString('vi-VN')} Pa | Bệ đỡ S = ${S.toFixed(1)} m²`, cx, 32);
+}
+
+// =============================================================================
+// GAME 4: GIẢI ĐỐ LIÊN HOÀN (ESCAPE ROOM 5 Ổ KHÓA)
+// =============================================================================
+const ESCAPE_MISSIONS = [
+  {
+    name: 'KHTN 8: Khối lượng riêng & Áp suất',
+    code: ['4', '5', '2', '3'],
+    steps: [
+      {
+        title: 'Ổ KHÓA 1/5 • Cửa Đổi Đơn Vị Diện Tích',
+        q: 'Đổi diện tích S = 400 cm² sang mét vuông (m²) ta được 0,0? m². Chữ số cần điền vào dấu ? chính là MẬT MÃ SỐ 1!',
+        hint: 'Gợi ý: Đổi cm² sang m² ta chia cho 10 000 (400 : 10 000 = ?).',
+        type: 'mc',
+        opts: ['A. Chữ số 4 (vì 0,04 m²)', 'B. Chữ số 2 (vì 0,02 m²)', 'C. Chữ số 8 (vì 0,08 m²)', 'D. Chữ số 1 (vì 0,01 m²)'],
+        ans: 0, digit: '4'
+      },
+      {
+        title: 'Ổ KHÓA 2/5 • Két Khối Lượng Riêng Nhôm',
+        q: 'Một khối nhôm đặc có thể tích V = 200 cm³ (biết D<sub>nhôm</sub> = 2,7 g/cm³). Tính khối lượng m = D·V của khối nhôm (ra gam), sau đó lấy CHỮ SỐ HÀNG TRĂM để mở Ổ khóa 2!',
+        hint: 'Gợi ý: m = 2,7 × 200 = 540 g → Chữ số hàng trăm là mấy?',
+        type: 'mc',
+        opts: ['A. Chữ số 2', 'B. Chữ số 5 (từ 540 g)', 'C. Chữ số 7', 'D. Chữ số 4'],
+        ans: 1, digit: '5'
+      },
+      {
+        title: 'Ổ KHÓA 3/5 • Tắt Tia Laser Áp Suất',
+        q: 'Một người đang đứng bằng 2 chân trên sàn nhà bỗng co 1 chân lên (chỉ đứng bằng 1 chân). Áp suất người đó tác dụng lên sàn nhà tăng lên GẤP MẤY LẦN? Con số đó là MẬT MÃ SỐ 3!',
+        hint: 'Gợi ý: Áp lực F giữ nguyên, diện tích bị ép S giảm đi một nửa!',
+        type: 'mc',
+        opts: ['A. Gấp 2 lần (Mật mã: 2)', 'B. Gấp 4 lần (Mật mã: 4)', 'C. Không đổi (Mật mã: 1)', 'D. Gấp 10 lần (Mật mã: 0)'],
+        ans: 0, digit: '2'
+      },
+      {
+        title: 'Ổ KHÓA 4/5 • Áp Suất Lớn Nhất Viên Gạch',
+        q: 'Một viên gạch có trọng lượng P = 16 N đặt dựng đứng trên mặt nhỏ nhất S<sub>min</sub> = 0,005 m². Tính áp suất p<sub>max</sub> = F / S<sub>min</sub> (Pa), lấy CHỮ SỐ ĐẦU TIÊN (hàng nghìn) làm MẬT MÃ SỐ 4!',
+        hint: 'Gợi ý: Lấy 16 chia 0,005 = 3 200 Pa!',
+        type: 'mc',
+        opts: ['A. Chữ số 8', 'B. Chữ số 1', 'C. Chữ số 3 (từ 3 200 Pa)', 'D. Chữ số 6'],
+        ans: 2, digit: '3'
+      },
+      {
+        title: 'Ổ KHÓA CUỐI 5/5 • NHẬP MÃ 4 CHỮ SỐ MỞ CỬA THOÁT HIỂM!',
+        q: 'Ghép 4 chữ số mật mã mà cả lớp vừa giải được từ Ổ khóa 1 → Ổ khóa 4 vào bàn phím dưới đây để thoát khỏi Phòng Thí Nghiệm Bí Ẩn!',
+        type: 'final',
+        finalCode: '4523'
+      }
+    ]
+  },
+  {
+    name: 'KHTN 7: Tốc độ, Quy tắc 3 giây & Đồ thị s - t',
+    code: ['1', '6', '2', '6'],
+    steps: [
+      {
+        title: 'Ổ KHÓA 1/5 • Cánh Cửa Đổi Tốc Độ',
+        q: 'Đổi 36 km/h sang m/s ta được 10 m/s! Lấy CHỮ SỐ ĐẦU TIÊN của kết quả 10 làm MẬT MÃ SỐ 1!',
+        hint: 'Gợi ý: 36 : 3,6 = 10 m/s → Chữ số đầu tiên là 1!',
+        type: 'mc',
+        opts: ['A. Chữ số 1', 'B. Chữ số 3', 'C. Chữ số 6', 'D. Chữ số 9'],
+        ans: 0, digit: '1'
+      },
+      {
+        title: 'Ổ KHÓA 2/5 • Tốc Độ Xe Đạp',
+        q: 'Một ô tô chạy quãng đường s = 120 km trong thời gian t = 2 giờ. Tính tốc độ v = s / t (km/h), lấy CHỮ SỐ HÀNG CHỤC làm MẬT MÃ SỐ 2!',
+        hint: 'Gợi ý: v = 120 : 2 = 60 km/h → Chữ số hàng chục là mấy?',
+        type: 'mc',
+        opts: ['A. Chữ số 2', 'B. Chữ số 4', 'C. Chữ số 6 (từ 60 km/h)', 'D. Chữ số 8'],
+        ans: 2, digit: '6'
+      },
+      {
+        title: 'Ổ KHÓA 3/5 • Giải Mã Đồ Thị Đứng Yên',
+        q: 'Trên đồ thị quãng đường - thời gian, một đoạn nằm ngang kéo dài từ t = 1 giờ đến t = 3 giờ. Hỏi xe đã đứng yên nghỉ ngơi bao nhiêu giờ? Con số đó là MẬT MÃ SỐ 3!',
+        hint: 'Gợi ý: Lấy mốc cuối trừ mốc đầu: 3 − 1 = ? giờ.',
+        type: 'mc',
+        opts: ['A. 1 giờ (Mã: 1)', 'B. 2 giờ (Mã: 2)', 'C. 3 giờ (Mã: 3)', 'D. 4 giờ (Mã: 4)'],
+        ans: 1, digit: '2'
+      },
+      {
+        title: 'Ổ KHÓA 4/5 • Hàng Rào An Toàn 3 Giây',
+        q: 'Một ô tô chạy cao tốc với tốc độ 20 m/s. Theo quy tắc "3 giây", khoảng cách an toàn tối thiểu là bao nhiêu mét? Lấy CHỮ SỐ HÀNG CHỤC làm MẬT MÃ SỐ 4!',
+        hint: 'Gợi ý: 20 m/s × 3 s = 60 m!',
+        type: 'mc',
+        opts: ['A. Chữ số 6 (từ 60 m)', 'B. Chữ số 2 (từ 23 m)', 'C. Chữ số 3 (từ 30 m)', 'D. Chữ số 9 (từ 90 m)'],
+        ans: 0, digit: '6'
+      },
+      {
+        title: 'Ổ KHÓA CUỐI 5/5 • NHẬP MÃ 4 CHỮ SỐ MỞ CỔNG THOÁT HIỂM!',
+        q: 'Ghép 4 chữ số mật mã thu được từ Ổ khóa 1 → 4 để mở khóa kho báu Tốc độ Lớp 7!',
+        type: 'final',
+        finalCode: '1626'
+      }
+    ]
+  }
+];
+
+let curEscapeMission = 0, escapeStep = 0, unlockedDigits = [], escSec = 0, escTimerId = null;
+
+function startEscapeMission(mIdx) {
+  curEscapeMission = mIdx;
+  escapeStep = 0;
+  unlockedDigits = [];
+  escSec = 0;
+  clearInterval(escTimerId);
+  document.getElementById('esc-m0').classList.toggle('active', mIdx === 0);
+  document.getElementById('esc-m1').classList.toggle('active', mIdx === 1);
+  document.getElementById('escape-timer').innerText = '00:00';
+  escTimerId = setInterval(() => {
+    escSec++;
+    const mm = String(Math.floor(escSec / 60)).padStart(2, '0');
+    const ss = String(escSec % 60).padStart(2, '0');
+    document.getElementById('escape-timer').innerText = `${mm}:${ss}`;
+  }, 1000);
+  renderEscapeUI();
+}
+
+function renderEscapeUI() {
+  const m = ESCAPE_MISSIONS[curEscapeMission];
+  // Render 4 lock digits
+  document.getElementById('escape-locks').innerHTML = [0, 1, 2, 3].map(i => {
+    const unlocked = i < unlockedDigits.length;
+    return `<div class="lock-digit ${unlocked ? 'unlocked' : ''}">
+      <span>${unlocked ? unlockedDigits[i] : '🔒'}</span>
+      <small>Số ${i + 1}</small>
+    </div>`;
+  }).join('');
+
+  const st = m.steps[escapeStep];
+  const stage = document.getElementById('escape-stage');
+  if (st.type === 'mc') {
+    stage.innerHTML = `
+      <span class="puzzle-step-tag">${st.title}</span>
+      <div class="puzzle-q">${st.q}</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:10px;">
+        ${st.opts.map((o, idx) => `<button type="button" class="story-choice-btn" id="esc-opt-${idx}" onclick="answerEscapeMC(${idx})">${o}</button>`).join('')}
+      </div>
+      <div style="margin-top:12px;">
+        <button type="button" class="btn btn-ghost" style="font-size:13.5px; padding:7px 13px;" onclick="document.getElementById('esc-hint').style.display='block'">💡 Bật gợi ý giải khóa</button>
+        <div id="esc-hint" style="display:none; margin-top:8px; background:#fffbeb; border-left:4px solid #f59e0b; padding:10px 14px; border-radius:0 10px 10px 0; color:#92400e; font-weight:700;">${st.hint}</div>
+      </div>
+      <div id="esc-fb" style="margin-top:10px; font-weight:800; font-size:calc(16px * var(--z, 1));"></div>
+    `;
+  } else {
+    stage.innerHTML = `
+      <span class="puzzle-step-tag" style="background:#fef3c7; color:#b45309;">${st.title}</span>
+      <div class="puzzle-q">${st.q}</div>
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <input type="text" id="esc-final-inp" class="code-input" maxlength="4" placeholder="Nhập 4 số...">
+        <button type="button" class="btn btn-emerald" style="font-size:calc(17px * var(--z, 1)); padding:13px 22px;" onclick="checkEscapeFinal()">🔓 MỞ CỬA KHO BÁU!</button>
+      </div>
+      <div id="esc-fb" style="margin-top:14px; font-weight:800; font-size:calc(17px * var(--z, 1));"></div>
+    `;
+  }
+}
+
+function answerEscapeMC(idx) {
+  const st = ESCAPE_MISSIONS[curEscapeMission].steps[escapeStep];
+  const fb = document.getElementById('esc-fb');
+  if (idx === st.ans) {
+    playSfx('ok');
+    unlockedDigits.push(st.digit);
+    document.getElementById('esc-opt-' + idx).classList.add('correct');
+    fb.style.color = '#059669';
+    fb.innerHTML = `🔓 ĐÃ MỞ Ổ KHÓA! Thu được chữ số mật mã: <strong style="font-size:1.3em; background:#dcfce7; padding:2px 10px; border-radius:8px;">${st.digit}</strong>`;
+    setTimeout(() => { escapeStep++; renderEscapeUI(); }, 950);
+  } else {
+    playSfx('bad');
+    const b = document.getElementById('esc-opt-' + idx);
+    b.classList.add('wrong'); b.disabled = true;
+    fb.style.color = '#dc2626';
+    fb.innerText = '❌ Chưa mở được khóa! Cả lớp tính kỹ lại hoặc bấm nút Gợi ý nhé!';
+  }
+}
+
+function checkEscapeFinal() {
+  const st = ESCAPE_MISSIONS[curEscapeMission].steps[escapeStep];
+  const val = document.getElementById('esc-final-inp').value.trim();
+  const fb = document.getElementById('esc-fb');
+  if (val === st.finalCode) {
+    clearInterval(escTimerId);
+    playSfx('win');
+    launchConfetti();
+    const tStr = document.getElementById('escape-timer').innerText;
+    document.getElementById('escape-stage').innerHTML = `
+      <div style="text-align:center; padding:24px 10px;">
+        <div style="font-size:72px; margin-bottom:10px;">🏆🎉🔓</div>
+        <h3 style="font-size:calc(26px * var(--z, 1)); color:#059669; font-weight:900; margin-bottom:8px;">CHÚC MỪNG CẢ LỚP ĐÃ THOÁT HIỂM THÀNH CÔNG!</h3>
+        <p style="font-size:calc(17px * var(--z, 1)); color:#334155; font-weight:700; margin-bottom:18px;">
+          Mật mã chính xác: <strong style="color:#1d4ed8;">${st.finalCode}</strong> &nbsp;|&nbsp; Tổng thời gian phá giải: <strong style="color:#b45309;">${tStr}</strong>!
+        </p>
+        <button class="btn btn-play" onclick="startEscapeMission(curEscapeMission)">🔄 Chơi lại lập kỉ lục mới</button>
+      </div>
+    `;
+  } else {
+    playSfx('bad');
+    fb.style.color = '#dc2626';
+    fb.innerText = `❌ Sai mật mã! Nhìn lại 4 ô màu xanh ở thanh phía trên xem ghép thành 4 số nào nhé!`;
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  shuffleBeatDeck();
+  loadEpisode(0);
+  drawPoliceIdle();
+  drawBarista();
+  loadEngMission(0);
+  startEscapeMission(0);
+});
+</script>
+</body>
+</html>
