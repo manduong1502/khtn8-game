@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sổ Quản Lí Dạy Thêm & Kho Học Liệu KHTN</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --indigo: #4f46e5;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #ef4444;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --z: 1;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+
+  /* STICKY TOP HEADER & TABS */
+  .sticky-shell { position: sticky; top: 0; z-index: 900; background: #fff; box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08); }
+  header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #3730a3 100%); color: white; padding: 11px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .brand h1 { font-size: 19.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .brand p { font-size: 12.5px; opacity: 0.9; margin-top: 2px; }
+
+  .hdr-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .zoom-bar { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.14); border: 1.5px solid rgba(255,255,255,0.32); padding: 4px 9px; border-radius: 999px; }
+  .zoom-btn { background: #fff; color: #1e3a8a; border: none; border-radius: 7px; padding: 3px 9px; font-size: 13px; font-weight: 900; cursor: pointer; touch-action: manipulation; }
+  .zoom-val { color: #fde047; font-size: 12.5px; font-weight: 800; min-width: 44px; text-align: center; cursor: pointer; }
+  .hdr-btn { background: rgba(255,255,255,0.16); color: white; border: 1px solid rgba(255,255,255,0.35); padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .hdr-btn:hover { background: rgba(255,255,255,0.26); }
+
+  nav.tab-bar { display: flex; overflow-x: auto; padding: 0 14px; border-bottom: 2px solid var(--border); background: #fff; }
+  .nav-tab { padding: 12px 16px; font-size: 14px; font-weight: 700; color: var(--muted); background: transparent; border: none; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; transition: all 0.18s; }
+  .nav-tab:hover { color: var(--primary); background: #f8fafc; }
+  .nav-tab.active { color: var(--primary); border-bottom-color: var(--primary); background: #eff6ff; }
+  .tab-badge { background: #ef4444; color: white; font-size: 11.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px; display: none; }
+  .tab-badge.show { display: inline-block; }
+
+  main { flex: 1; width: 100%; max-width: min(100%, calc(1280px * var(--z, 1))); margin: 0 auto; padding: 20px 16px 80px; font-size: calc(15px * var(--z, 1)); }
+  .view-pane { display: none; animation: fadeIn 0.2s ease; }
+  .view-pane.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* CARDS & COMMON UI */
+  .card { background: var(--card); border-radius: 18px; padding: 22px; border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(15,23,42,0.035); margin-bottom: 20px; overflow-wrap: break-word; }
+  .card-hdr { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 2px solid #f1f5f9; }
+  .card-hdr h2 { font-size: calc(20px * var(--z, 1)); font-weight: 800; color: #1e3a8a; display: flex; align-items: center; gap: 8px; }
+  .card-hdr p { font-size: calc(13.5px * var(--z, 1)); color: var(--muted); margin-top: 3px; }
+
+  /* KPI GRID */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .kpi-card { background: white; border-radius: 16px; padding: 18px; border: 1.5px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+  .kpi-card .k-lbl { font-size: calc(13px * var(--z, 1)); font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .kpi-card .k-num { font-size: calc(28px * var(--z, 1)); font-weight: 900; color: #0f172a; }
+  .kpi-card .k-sub { font-size: calc(13px * var(--z, 1)); color: #475569; font-weight: 600; }
+  .kpi-card.danger { border-color: #fca5a5; background: linear-gradient(135deg, #fff, #fef2f2); }
+  .kpi-card.danger .k-num { color: #dc2626; }
+  .kpi-card.warn { border-color: #fcd34d; background: linear-gradient(135deg, #fff, #fffbeb); }
+  .kpi-card.warn .k-num { color: #d97706; }
+  .kpi-card.ok { border-color: #86efac; background: linear-gradient(135deg, #fff, #f0fdf4); }
+  .kpi-card.ok .k-num { color: #059669; }
+
+  /* BUTTONS */
+  .btn { border: none; border-radius: 10px; padding: 9px 15px; font-size: calc(13.5px * var(--z, 1)); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; transition: all 0.15s; touch-action: manipulation; }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: linear-gradient(135deg, #2563eb, #4f46e5); color: white; }
+  .btn-emerald { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+  .btn-amber { background: #fef3c7; color: #b45309; border: 1.5px solid #fcd34d; }
+  .btn-soft { background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe; }
+  .btn-purple { background: #f5f3ff; color: #6d28d9; border: 1.5px solid #ddd6fe; }
+  .btn-danger { background: #fff1f2; color: #be123c; border: 1.5px solid #fda4af; }
+  .btn-ghost { background: #f8fafc; color: #334155; border: 1.5px solid #cbd5e1; }
+  .btn-sm { padding: 6px 11px; font-size: calc(12.5px * var(--z, 1)); border-radius: 8px; }
+
+  /* FORMS & INPUTS */
+  .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .field label { display: block; font-size: calc(13px * var(--z, 1)); font-weight: 700; color: #334155; margin-bottom: 5px; }
+  .inp, select.inp, textarea.inp { width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: calc(14.5px * var(--z, 1)); color: #0f172a; background: white; outline: none; }
+  .inp:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+
+  /* TABLES */
+  .table-wrap { width: 100%; overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); }
+  table.data-tbl { width: 100%; border-collapse: collapse; font-size: calc(14.5px * var(--z, 1)); }
+  table.data-tbl th, table.data-tbl td { padding: 11px 13px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+  table.data-tbl th { background: #f8fafc; color: #1e3a8a; font-weight: 800; font-size: calc(13px * var(--z, 1)); text-transform: uppercase; white-space: nowrap; }
+  table.data-tbl tr:last-child td { border-bottom: none; }
+  table.data-tbl tr:hover td { background: #f8fafc; }
+
+  /* PROGRESS & BADGES */
+  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: calc(12px * var(--z, 1)); font-weight: 800; white-space: nowrap; }
+  .pill-due { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+  .pill-soon { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+  .pill-ok { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+  .pill-c1 { background: #ede9fe; color: #6d28d9; border: 1px solid #c4b5fd; }
+  .pill-std { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+
+  .prog-bar { width: 120px; height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 5px; }
+  .prog-fill { height: 100%; border-radius: 999px; transition: width 0.25s; }
+
+  /* WEEKLY SCHEDULE BOARD */
+  .week-grid { display: grid; grid-template-columns: repeat(7, minmax(155px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+  .day-col { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 14px; padding: 10px; min-height: 190px; display: flex; flex-direction: column; gap: 8px; }
+  .day-col.today { border-color: #2563eb; background: #eff6ff; box-shadow: 0 0 0 2px rgba(37,99,235,0.15); }
+  .day-hdr { font-weight: 800; font-size: calc(14px * var(--z, 1)); color: #1e293b; text-align: center; padding-bottom: 7px; border-bottom: 1.5px dashed #cbd5e1; }
+  .day-col.today .day-hdr { color: #1d4ed8; }
+  .slot-card { background: white; border-left: 4px solid var(--primary); border-radius: 10px; padding: 9px 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+  .slot-time { font-size: calc(12.5px * var(--z, 1)); font-weight: 800; color: #1d4ed8; }
+  .slot-cls { font-size: calc(14px * var(--z, 1)); font-weight: 800; color: #0f172a; margin: 2px 0; }
+  .slot-note { font-size: calc(12px * var(--z, 1)); color: var(--muted); }
+
+  /* ATTENDANCE STATUS BUTTONS */
+  .att-btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .att-opt { padding: 7px 11px; border-radius: 9px; border: 1.5px solid #cbd5e1; background: white; font-size: calc(13px * var(--z, 1)); font-weight: 700; color: #475569; cursor: pointer; touch-action: manipulation; }
+  .att-opt.st-present.active { background: #ecfdf5; border-color: #10b981; color: #065f46; box-shadow: 0 0 0 2px rgba(16,185,129,0.2); }
+  .att-opt.st-makeup.active { background: #eff6ff; border-color: #2563eb; color: #1e40af; box-shadow: 0 0 0 2px rgba(37,99,235,0.2); }
+  .att-opt.st-excused.active { background: #fffbeb; border-color: #f59e0b; color: #92400e; box-shadow: 0 0 0 2px rgba(245,158,11,0.2); }
+  .att-opt.st-unexcused.active { background: #fef2f2; border-color: #ef4444; color: #991b1b; box-shadow: 0 0 0 2px rgba(239,68,68,0.2); }
+
+  /* LEARNING RESOURCE CARDS */
+  .res-topic-group { margin-bottom: 24px; }
+  .res-topic-hdr { background: linear-gradient(90deg, #eff6ff, #f8fafc); border-left: 5px solid #2563eb; padding: 10px 16px; border-radius: 0 12px 12px 0; font-size: calc(16.5px * var(--z, 1)); font-weight: 800; color: #1e3a8a; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+  .res-card { background: white; border: 1.5px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: border-color 0.18s, box-shadow 0.18s; }
+  .res-card:hover { border-color: #93c5fd; box-shadow: 0 6px 18px rgba(37,99,235,0.08); }
+  .res-type-tag { display: inline-block; padding: 3px 9px; border-radius: 8px; font-size: calc(11.5px * var(--z, 1)); font-weight: 800; }
+  .type-lesson { background: #dbeafe; color: #1d4ed8; }
+  .type-game { background: #ede9fe; color: #6d28d9; }
+  .type-exam { background: #fef3c7; color: #b45309; }
+  .type-key { background: #dcfce7; color: #15803d; }
+  .res-title { font-size: calc(15.5px * var(--z, 1)); font-weight: 800; color: #0f172a; margin-top: 6px; line-height: 1.4; }
+  .res-desc { font-size: calc(13px * var(--z, 1)); color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+  /* MODALS */
+  .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 9500; background: rgba(15,23,42,0.68); backdrop-filter: blur(3px); padding: 14px; align-items: center; justify-content: center; }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background: white; width: 100%; max-width: 680px; max-height: 92vh; border-radius: 20px; box-shadow: 0 25px 50px rgba(0,0,0,0.35); display: flex; flex-direction: column; overflow: hidden; }
+  .modal-box.wide { max-width: 920px; }
+  .modal-hdr { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .modal-hdr h3 { font-size: 17px; font-weight: 800; }
+  .modal-close { background: rgba(255,255,255,0.2); color: white; border: none; border-radius: 8px; padding: 5px 11px; font-weight: 800; cursor: pointer; }
+  .modal-body { padding: 20px; overflow-y: auto; flex: 1; }
+  .modal-ftr { padding: 12px 20px; background: #f8fafc; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+
+  .empty-box { text-align: center; padding: 28px 16px; background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 14px; color: var(--muted); }
+  .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; background: #0f172a; color: white; padding: 12px 18px; border-radius: 12px; font-weight: 700; font-size: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); display: none; border-left: 4px solid #10b981; }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<div class="sticky-shell">
+  <header>
+    <div class="brand">
+      <h1><span>🎓</span> QUẢN LÍ LỚP DẠY THÊM & KHO HỌC LIỆU KHTN</h1>
+      <p>Lịch dạy &bull; Điểm danh &bull; Đếm chu kì 8 buổi & Học phí linh hoạt &bull; Kho bài giảng, BTVN & Đề in giấy</p>
+    </div>
+    <div class="hdr-tools">
+      <div class="zoom-bar" title="Tăng/giảm cỡ chữ hiển thị vừa màn hình máy tính bảng">
+        <span style="font-size:12px; font-weight:700; color:#e0f2fe;">🔍 Cỡ chữ:</span>
+        <button type="button" class="zoom-btn" onclick="stepZoom(-1)">A&minus;</button>
+        <span class="zoom-val" id="z-lbl" onclick="resetZoom()">100%</span>
+        <button type="button" class="zoom-btn" onclick="stepZoom(1)">A+</button>
+      </div>
+      <button type="button" class="hdr-btn" onclick="exportExcelCSV()">📊 Xuất Excel</button>
+      <button type="button" class="hdr-btn" onclick="openModal('modal-sync')">☁️ Sao lưu / Chuyển máy</button>
+    </div>
+  </header>
+
+  <nav class="tab-bar">
+    <button class="nav-tab active" onclick="switchView('view-overview', this)">📊 1. Tổng quan <span id="badge-due-top" class="tab-badge">0</span></button>
+    <button class="nav-tab" onclick="switchView('view-schedule', this)">📅 2. Lịch học & Lớp</button>
+    <button class="nav-tab" onclick="switchView('view-attendance', this)">✅ 3. Điểm danh HS</button>
+    <button class="nav-tab" onclick="switchView('view-tuition', this)">💰 4. Số buổi & Học phí <span id="badge-due-tuition" class="tab-badge">0</span></button>
+    <button class="nav-tab" onclick="switchView('view-materials', this)">📚 5. Kho Học Liệu (Lớp 7 & 8)</button>
+  </nav>
+</div>
+
+<main>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 1: TỔNG QUAN & NHẮC ĐẾN KÌ NỘP HỌC PHÍ                            -->
+  <!-- ===================================================================== -->
+  <section id="view-overview" class="view-pane active">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <span class="k-lbl">👩‍🏫 Quy mô lớp học</span>
+        <span class="k-num" id="kpi-students">0 học sinh</span>
+        <span class="k-sub" id="kpi-classes">Đang mở 2 nhóm lớp</span>
+      </div>
+      <div class="kpi-card ok">
+        <span class="k-lbl">📅 Lịch dạy hôm nay (<span id="kpi-today-name"></span>)</span>
+        <span class="k-num" id="kpi-today-slots">0 ca dạy</span>
+        <span class="k-sub" id="kpi-today-hint">Bấm điểm danh ngay sau buổi học</span>
+      </div>
+      <div class="kpi-card danger">
+        <span class="k-lbl">🔴 Đến kì nộp học phí (Đủ buổi)</span>
+        <span class="k-num" id="kpi-due-count">0 bạn</span>
+        <span class="k-sub" id="kpi-due-money">Dự thu: 0 đ</span>
+      </div>
+      <div class="kpi-card warn">
+        <span class="k-lbl">🟡 Sắp đến kì (Còn 1 buổi nữa)</span>
+        <span class="k-num" id="kpi-soon-count">0 bạn</span>
+        <span class="k-sub" id="kpi-month-collected">Đã thu tháng này: 0 đ</span>
+      </div>
+    </div>
+
+    <!-- CA DẠY HÔM NAY + LỐI TẮT NHANH -->
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2><span>⏰</span> Ca dạy hôm nay & Thao tác nhanh</h2>
+          <p id="today-full-date"></p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="goTabByIndex(2)">✅ Mở bảng Điểm danh</button>
+          <button class="btn btn-soft btn-sm" onclick="openAddStudentModal()">➕ Thêm học sinh mới</button>
+          <button class="btn btn-purple btn-sm" onclick="goTabByIndex(4)">📚 Mở Kho học liệu</button>
+          <button class="btn btn-ghost btn-sm" id="btn-demo-seed" onclick="loadDemoData()">🧪 Nạp thử dữ liệu mẫu</button>
+        </div>
+      </div>
+      <div id="today-schedule-box"></div>
+    </div>
+
+    <!-- DANH SÁCH ĐẾN KÌ & SẮP ĐẾN KÌ ĐÓNG HỌC PHÍ -->
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2><span>🔔</span> Danh sách báo đến kì nộp học phí</h2>
+          <p>Tự động cảnh báo khi học sinh chạm mốc chu kì 8 buổi (hoặc mốc buổi riêng ở tháng đầu tiên)</p>
+        </div>
+        <button class="btn btn-soft btn-sm" onclick="goTabByIndex(3)">Xem toàn bộ bảng học phí &rarr;</button>
+      </div>
+      <div id="overview-due-box"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 2: QUẢN LÍ LỚP / NHÓM & THỜI KHÓA BIỂU TUẦN                       -->
+  <!-- ===================================================================== -->
+  <section id="view-schedule" class="view-pane">
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2><span>📅</span> Thời khóa biểu dạy thêm trong tuần</h2>
+          <p>Chạm vào nút &ldquo;Điểm danh&rdquo; trên từng ca học để chuyển thẳng sang điểm danh đúng lớp đó</p>
+        </div>
+        <button class="btn btn-primary" onclick="openSlotModal()">➕ Thêm ca học vào lịch</button>
+      </div>
+      <div class="week-grid" id="week-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2><span>🏫</span> Danh sách các Lớp / Nhóm đang dạy</h2>
+          <p>Thiết lập đơn giá chuẩn 1 buổi học và chu kì thu học phí mặc định (8 buổi) cho từng nhóm lớp</p>
+        </div>
+        <button class="btn btn-emerald" onclick="openClassModal()">➕ Tạo lớp / nhóm mới</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-tbl">
+          <thead>
+            <tr>
+              <th>Tên Lớp / Nhóm</th>
+              <th>Khối</th>
+              <th>Sĩ số</th>
+              <th>Đơn giá chuẩn / buổi</th>
+              <th>Học phí chuẩn 1 kì (8 buổi)</th>
+              <th>Ghi chú</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="class-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 3: ĐIỂM DANH HỌC SINH & NHẬT KÝ GIẢNG DẠY                         -->
+  <!-- ===================================================================== -->
+  <section id="view-attendance" class="view-pane">
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2><span>✅</span> Điểm danh buổi học</h2>
+          <p>Mỗi buổi đánh dấu &ldquo;Có mặt&rdquo; hoặc &ldquo;Học bù&rdquo; sẽ tự động cộng +1 buổi vào chu kì tính học phí của học sinh</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-soft btn-sm" onclick="markAllAttendance('present')">⚡ Đánh dấu Tất cả Có mặt</button>
+          <button class="btn btn-emerald" onclick="saveCurrentAttendance()">💾 Lưu điểm danh buổi này</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>1. Chọn Lớp / Nhóm điểm danh:</label>
+          <select class="inp" id="att-class-sel" onchange="onChangeAttClassOrDate()"></select>
+        </div>
+        <div class="field">
+          <label>2. Ngày dạy:</label>
+          <input type="date" class="inp" id="att-date-inp" onchange="onChangeAttClassOrDate()">
+        </div>
+        <div class="field" style="grid-column: span 2;">
+          <label>3. Bài dạy / Nội dung buổi học (Sổ đầu bài):</label>
+          <input type="text" class="inp" id="att-topic-inp" list="lesson-suggestions" placeholder="VD: Chuyên đề Áp suất - Buổi 1 (Bài 15 & 16)...">
+          <datalist id="lesson-suggestions"></datalist>
+        </div>
+      </div>
+
+      <div id="att-saved-banner" style="display:none; background:#ecfdf5; border:1.5px solid #6ee7b7; color:#065f46; padding:10px 14px; border-radius:10px; margin-bottom:14px; font-weight:700; font-size:14px;"></div>
+
+      <div id="att-roster-box"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2><span>📖</span> Nhật ký các buổi đã dạy & Điểm danh</h2>
+          <p>Xem lại các ngày đã dạy, sĩ số chuyên cần hoặc bấm &ldquo;Sửa&rdquo; để điều chỉnh lại điểm danh</p>
+        </div>
+        <select class="inp" id="history-class-filter" style="width:auto; min-width:210px;" onchange="renderAttendanceHistory()"></select>
+      </div>
+      <div id="att-history-box"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 4: THEO DÕI SỐ BUỔI & HỌC PHÍ (CHU KÌ 8 BUỔI + THÁNG ĐẦU LINH HOẠT)-->
+  <!-- ===================================================================== -->
+  <section id="view-tuition" class="view-pane">
+    <div class="card" style="background:linear-gradient(135deg,#eff6ff 0%,#f8fafc 100%); border-color:#93c5fd;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div style="flex:1; min-width:280px;">
+          <strong style="color:#1e3a8a; font-size:calc(15.5px * var(--z, 1));">💡 Cơ chế tính học phí thông minh 2 giai đoạn (Đúng thực tế dạy thêm):</strong>
+          <div style="font-size:calc(13.5px * var(--z, 1)); color:#334155; margin-top:4px; line-height:1.55;">
+            &bull; <strong>Tháng đầu (Đợt 1 — Vào trước / vào sau lệch ngày):</strong> Cho phép đặt số buổi chốt riêng hoặc nhập số tiền thu riêng cho từng bạn. Có nút <strong>&ldquo;🔄 Chốt Tháng Đầu đồng bộ cả lớp&rdquo;</strong> để thu theo số buổi thực học từng bạn và đưa cả lớp về vạch xuất phát <code>0 / 8 buổi</code>.<br>
+            &bull; <strong>Từ tháng thứ 2 trở đi (Chu kì đều 8 buổi):</strong> Sau khi chốt Đợt 1, hệ thống tự động chuyển sang đếm đều <strong>đủ 8 buổi báo nộp 1 lần</strong> (nếu học lố sang buổi thứ 9 mới nộp thì buổi dư tự động bảo lưu sang kì tiếp theo!).
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-amber" onclick="openBatchSyncModal()">🔄 Chốt Tháng Đầu đồng bộ cả lớp</button>
+          <button class="btn btn-soft" onclick="openBulkStudentModal()">📋 Dán nhanh danh sách HS</button>
+          <button class="btn btn-primary" onclick="openAddStudentModal()">➕ Thêm 1 học sinh</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2><span>💰</span> Bảng theo dõi số buổi học & Báo kì học phí</h2>
+          <p>Bấm vào tên học sinh hoặc nút &ldquo;Chi tiết&rdquo; để xem cụ thể từng ngày đi học / nghỉ học của bạn đó</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <select class="inp" id="tui-class-filter" style="width:auto;" onchange="renderTuitionTable()"></select>
+          <select class="inp" id="tui-status-filter" style="width:auto;" onchange="renderTuitionTable()">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="due">🔴 Đã đến hạn thu tiền</option>
+            <option value="soon">🟡 Sắp đến hạn (còn 1 buổi)</option>
+            <option value="cycle1">🟣 Đang ở Đợt 1 (Tháng đầu)</option>
+          </select>
+        </div>
+      </div>
+      <div id="tuition-table-box"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2><span>🧾</span> Lịch sử đã thu học phí</h2>
+          <p>Lưu vết đầy đủ ngày thu, đợt thu, số buổi thanh toán và số tiền thực nhận</p>
+        </div>
+      </div>
+      <div id="payment-history-box"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 5: KHO HỌC LIỆU TẬP TRUNG (LỚP / CHỦ ĐỀ / BUỔI HỌC)               -->
+  <!-- ===================================================================== -->
+  <section id="view-materials" class="view-pane">
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2><span>📚</span> Kho Học Liệu Dạy Thêm KHTN (Web bài giảng, Game BTVN & Đề in giấy)</h2>
+          <p>Tập hợp đầy đủ toàn bộ bài trình chiếu tương tác, trò chơi bài tập về nhà tự chấm gửi email và bộ đề Word in giấy</p>
+        </div>
+        <button class="btn btn-primary" onclick="openMaterialModal()">➕ Thêm học liệu mới</button>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>Lọc theo Khối lớp:</label>
+          <select class="inp" id="mat-grade-filter" onchange="renderMaterials()">
+            <option value="all">Tất cả các khối (Lớp 7 & Lớp 8)</option>
+            <option value="8">Lớp 8 — Khoa học tự nhiên 8</option>
+            <option value="7">Lớp 7 — Khoa học tự nhiên 7</option>
+            <option value="6">Lớp 6 — Khoa học tự nhiên 6</option>
+            <option value="9">Lớp 9 — Khoa học tự nhiên 9</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Loại học liệu:</label>
+          <select class="inp" id="mat-type-filter" onchange="renderMaterials()">
+            <option value="all">Tất cả loại học liệu</option>
+            <option value="lesson">🖥️ Web Bài giảng trình chiếu trên lớp</option>
+            <option value="game">🎮 Bài tập Online về nhà (Game nộp điểm)</option>
+            <option value="exam">📄 Đề kiểm tra / Phiếu bài tập in giấy (Word)</option>
+            <option value="key">🔑 Đáp án & Biểu điểm chấm (Word)</option>
+          </select>
+        </div>
+        <div class="field" style="grid-column: span 2;">
+          <label>Tìm kiếm nhanh bài học / chủ đề:</label>
+          <input type="text" class="inp" id="mat-search-inp" placeholder="Gõ từ khóa: Áp suất, Khối lượng riêng, Tốc độ, Đồ thị, Đòn bẩy..." oninput="renderMaterials()">
+        </div>
+      </div>
+
+      <div id="materials-container"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================================================================= -->
+<!-- CÁC HỘP THOẠI (MODALS)                                                  -->
+<!-- ======================================================================= -->
+
+<!-- MODAL 1: THÊM / SỬA HỌC SINH -->
+<div class="modal-backdrop" id="modal-student" onclick="if(event.target===this) closeModal('modal-student')">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <h3 id="stu-modal-title">➕ Thêm học sinh mới</h3>
+      <button class="modal-close" onclick="closeModal('modal-student')">✖ Đóng</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="stu-id">
+      <div class="form-row">
+        <div class="field">
+          <label>Họ và tên học sinh (*):</label>
+          <input type="text" class="inp" id="stu-name" placeholder="VD: Nguyễn Minh Khôi">
+        </div>
+        <div class="field">
+          <label>Thuộc Lớp / Nhóm (*):</label>
+          <select class="inp" id="stu-class" onchange="onStudentClassSelectChange()"></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Ngày bắt đầu vào học:</label>
+          <input type="date" class="inp" id="stu-join-date">
+        </div>
+        <div class="field">
+          <label>SĐT / Zalo phụ huynh (tùy chọn):</label>
+          <input type="text" class="inp" id="stu-contact" placeholder="VD: Mẹ Khôi - 0909...">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Đơn giá học phí chuẩn 1 buổi (VNĐ):</label>
+          <input type="number" class="inp" id="stu-rate" step="5000" placeholder="VD: 100000">
+        </div>
+        <div class="field">
+          <label>Số buổi đã học trước khi nhập lên web (nếu có):</label>
+          <input type="number" class="inp" id="stu-prior" value="0" min="0" title="Nếu bạn đã học vài buổi trên sổ giấy trong kì hiện tại, nhập vào đây để nối tiếp">
+        </div>
+      </div>
+
+      <div style="background:#f5f3ff; border:1.5px solid #c4b5fd; border-radius:14px; padding:14px; margin-top:8px;">
+        <label style="display:flex; align-items:center; gap:8px; font-weight:800; color:#5b21b6; cursor:pointer; margin-bottom:10px;">
+          <input type="checkbox" id="stu-is-cycle1" checked onchange="toggleCycle1Fields()" style="width:18px; height:18px;">
+          <span>Đang ở Tháng đầu / Đợt 1 (vào trước - vào sau, cho phép tính riêng đợt này)</span>
+        </label>
+        <div id="stu-cycle1-fields" class="form-row" style="margin-bottom:0;">
+          <div class="field">
+            <label>Số buổi mục tiêu để báo thu Đợt 1:</label>
+            <input type="number" class="inp" id="stu-c1-target" value="8" min="1" max="20">
+            <small style="color:#6d28d9; font-size:12px;">VD: Vào muộn chỉ còn 5 buổi cuối tháng thì đặt là 5; vào từ đầu đặt là 8.</small>
+          </div>
+          <div class="field">
+            <label>Học phí trọn gói riêng Đợt 1 (để trống = tự nhân số buổi):</label>
+            <input type="number" class="inp" id="stu-c1-custom-fee" step="10000" placeholder="Để trống sẽ tự tính Số buổi × Đơn giá">
+            <small style="color:#6d28d9; font-size:12px;">Sau khi thu xong Đợt 1, web tự chuyển sang tính đều 8 buổi/kì!</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:12px;">
+        <label>Ghi chú lực học / lưu ý riêng:</label>
+        <input type="text" class="inp" id="stu-note" placeholder="VD: Hơi chậm phần đổi đơn vị, cần kèm sát...">
+      </div>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn btn-ghost" onclick="closeModal('modal-student')">Hủy</button>
+      <button class="btn btn-primary" onclick="saveStudent()">💾 Lưu thông tin học sinh</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: DÁN NHANH DANH SÁCH HỌC SINH -->
+<div class="modal-backdrop" id="modal-bulk-stu" onclick="if(event.target===this) closeModal('modal-bulk-stu')">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <h3>📋 Thêm nhanh nhiều học sinh cùng lúc</h3>
+      <button class="modal-close" onclick="closeModal('modal-bulk-stu')">✖ Đóng</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="field">
+          <label>Chọn Lớp / Nhóm:</label>
+          <select class="inp" id="bulk-stu-class"></select>
+        </div>
+        <div class="field">
+          <label>Ngày vào học mặc định:</label>
+          <input type="date" class="inp" id="bulk-stu-date">
+        </div>
+      </div>
+      <div class="field">
+        <label>Nhập danh sách tên học sinh (mỗi dòng 1 học sinh):</label>
+        <textarea class="inp" id="bulk-stu-lines" rows="7" placeholder="Nguyễn Văn An&#10;Trần Bảo Ngọc&#10;Lê Hoàng Nam"></textarea>
+      </div>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn btn-ghost" onclick="closeModal('modal-bulk-stu')">Hủy</button>
+      <button class="btn btn-emerald" onclick="saveBulkStudents()">➕ Thêm tất cả vào lớp</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3: XÁC NHẬN THU HỌC PHÍ 1 HỌC SINH -->
+<div class="modal-backdrop" id="modal-pay" onclick="if(event.target===this) closeModal('modal-pay')">
+  <div class="modal-box">
+    <div class="modal-hdr" style="background:linear-gradient(135deg,#065f46,#059669);">
+      <h3>💸 Xác nhận thu học phí</h3>
+      <button class="modal-close" onclick="closeModal('modal-pay')">✖ Đóng</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="pay-stu-id">
+      <div id="pay-stu-summary" style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:12px 15px; margin-bottom:14px; line-height:1.55;"></div>
+      <div class="form-row">
+        <div class="field">
+          <label>Số buổi chốt thanh toán trong lần thu này:</label>
+          <input type="number" class="inp" id="pay-sessions" min="1" oninput="recalcPayModalAmount()">
+          <small style="color:var(--muted); font-size:12px;">Nếu học sinh đã học 9 buổi và chốt kì 8 buổi, 1 buổi dư sẽ tự chuyển sang kì mới (1/8)!</small>
+        </div>
+        <div class="field">
+          <label>Số tiền thực thu (VNĐ) — Có thể sửa tùy ý:</label>
+          <input type="number" class="inp" id="pay-amount" step="10000">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Ngày thu tiền:</label>
+          <input type="date" class="inp" id="pay-date">
+        </div>
+        <div class="field">
+          <label>Ghi chú biên lai:</label>
+          <input type="text" class="inp" id="pay-note" placeholder="VD: Phụ huynh chuyển khoản Đợt 1...">
+        </div>
+      </div>
+      <label style="display:flex; align-items:center; gap:8px; font-weight:700; color:#065f46; cursor:pointer; margin-top:6px;">
+        <input type="checkbox" id="pay-switch-std" checked style="width:18px; height:18px;">
+        <span>Sau lần thu này, chuyển sang tính đều chu kì chuẩn 8 buổi/kì cho tháng tiếp theo</span>
+      </label>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn btn-ghost" onclick="closeModal('modal-pay')">Hủy</button>
+      <button class="btn btn-emerald" onclick="confirmSinglePayment()">✅ Xác nhận đã thu học phí</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 4: CHỐT THÁNG ĐẦU ĐỒNG BỘ CẢ LỚP SANG 0/8 BUỔI -->
+<div class="modal-backdrop" id="modal-batch-sync" onclick="if(event.target===this) closeModal('modal-batch-sync')">
+  <div class="modal-box wide">
+    <div class="modal-hdr" style="background:linear-gradient(135deg,#92400e,#d97706);">
+      <h3>🔄 Chốt Tháng Đầu (Vào trước / vào sau) & Đồng bộ sang Chu kì 8 buổi đều</h3>
+      <button class="modal-close" onclick="closeModal('modal-batch-sync')">✖ Đóng</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-bottom:12px; color:#334155; line-height:1.5;">
+        Chọn lớp cần chốt cuối tháng đầu: hệ thống tự thống kê số buổi thực tế từng bạn đã học tính đến nay. Cô có thể <strong>chỉnh số tiền thu riêng mỗi bạn mỗi kiểu</strong> ngay ở cột Số tiền, sau khi bấm chốt cả lớp sẽ cùng bắt đầu kì mới từ <strong>0 / 8 buổi đều nhau</strong>!
+      </p>
+      <div class="field" style="max-width:320px; margin-bottom:14px;">
+        <label>Chọn Lớp / Nhóm cần chốt đồng bộ:</label>
+        <select class="inp" id="batch-sync-class" onchange="renderBatchSyncRows()"></select>
+      </div>
+      <div id="batch-sync-table-wrap"></div>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn btn-ghost" onclick="closeModal('modal-batch-sync')">Đóng</button>
+      <button class="btn btn-emerald" onclick="confirmBatchSync()">✅ Chốt thu các bạn đã chọn & Đồng bộ về 0/8 buổi</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 5: CHI TIẾT BUỔI HỌC & TIN NHẮN ZALO HỌC PHÍ CỦA 1 HS -->
+<div class="modal-backdrop" id="modal-stu-detail" onclick="if(event.target===this) closeModal('modal-stu-detail')">
+  <div class="modal-box wide">
+    <div class="modal-hdr">
+      <h3 id="detail-stu-title">👁️ Hồ sơ chuyên cần & Học phí học sinh</h3>
+      <button class="modal-close" onclick="closeModal('modal-stu-detail')">✖ Đóng</button>
+    </div>
+    <div class="modal-body" id="detail-stu-body"></div>
+    <div class="modal-ftr">
+      <button class="btn btn-ghost" onclick="closeModal('modal-stu-detail')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 6: THÊM / SỬA LỚP HỌC -->
+<div class="modal-backdrop" id="modal-class" onclick="if(event.target===this) closeModal('modal-class')">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <h3 id="cls-modal-title">🏫 Thông tin Lớp / Nhóm dạy thêm</h3>
+      <button class="modal-close" onclick="closeModal('modal-class')">✖ Đóng</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="cls-id">
+      <div class="form-row">
+        <div class="field">
+          <label>Tên Lớp / Nhóm (*):</label>
+          <input type="text" class="inp" id="cls-name" placeholder="VD: Nhóm KHTN 8 - Ca Tối">
+        </div>
+        <div class="field">
+          <label>Khối lớp:</label>
+          <select class="inp" id="cls-grade">
+            <option value="8">Lớp 8</option>
+            <option value="7">Lớp 7</option>
+            <option value="6">Lớp 6</option>
+            <option value="9">Lớp 9</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Đơn giá mặc định 1 buổi (VNĐ):</label>
+          <input type="number" class="inp" id="cls-rate" value="100000" step="5000">
+        </div>
+        <div class="field">
+          <label>Số buổi chuẩn 1 kì thu học phí:</label>
+          <input type="number" class="inp" id="cls-cycle" value="8" min="1">
+        </div>
+      </div>
+      <div class="field">
+        <label>Ghi chú lớp học:</label>
+        <input type="text" class="inp" id="cls-note" placeholder="VD: Học sinh khá, trình chiếu TV...">
+      </div>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn btn-ghost" onclick="closeModal('modal-class')">Hủy</button>
+      <button class="btn btn-primary" onclick="saveClass()">💾 Lưu lớp học</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 7: THÊM / SỬA CA HỌC TRONG TUẦN -->
+<div class="modal-backdrop" id="modal-slot" onclick="if(event.target===this) closeModal('modal-slot')">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <h3 id="slot-modal-title">📅 Thêm ca dạy vào Thời khóa biểu</h3>
+      <button class="modal-close" onclick="closeModal('modal-slot')">✖ Đóng</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="slot-id">
+      <div class="form-row">
+        <div class="field">
+          <label>Thứ trong tuần:</label>
+          <select class="inp" id="slot-dow">
+            <option value="1">Thứ Hai</option>
+            <option value="2">Thứ Ba</option>
+            <option value="3">Thứ Tư</option>
+            <option value="4">Thứ Năm</option>
+            <option value="5">Thứ Sáu</option>
+            <option value="6">Thứ Bảy</option>
+            <option value="0">Chủ Nhật</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Khung giờ học (*):</label>
+          <input type="text" class="inp" id="slot-time" placeholder="VD: 18:00 - 19:30">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Lớp / Nhóm học (*):</label>
+          <select class="inp" id="slot-class"></select>
+        </div>
+        <div class="field">
+          <label>Ghi chú ca học:</label>
+          <input type="text" class="inp" id="slot-note" placeholder="VD: Học tại nhà / Trình chiếu TV">
+        </div>
+      </div>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn btn-ghost" onclick="closeModal('modal-slot')">Hủy</button>
+      <button class="btn btn-primary" onclick="saveSlot()">💾 Lưu lịch học</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 8: HIỂN THỊ MÃ QR HỌC LIỆU -->
+<div class="modal-backdrop" id="modal-qr" onclick="if(event.target===this) closeModal('modal-qr')">
+  <div class="modal-box" style="max-width:440px; text-align:center;">
+    <div class="modal-hdr">
+      <h3>📱 Mã QR Truy Cập Nhanh</h3>
+      <button class="modal-close" onclick="closeModal('modal-qr')">✖ Đóng</button>
+    </div>
+    <div class="modal-body">
+      <div id="qr-title" style="font-weight:800; font-size:16px; color:#1e3a8a; margin-bottom:12px;"></div>
+      <div id="qr-box" style="display:inline-block; padding:14px; background:white; border:2px solid #bfdbfe; border-radius:16px; margin-bottom:12px;"></div>
+      <div id="qr-url" style="font-size:12.5px; color:var(--muted); word-break:break-all;"></div>
+    </div>
+    <div class="modal-ftr" style="justify-content:center;">
+      <button class="btn btn-soft" onclick="copyText(document.getElementById('qr-url').innerText, 'Đã sao chép đường link!')">📋 Sao chép Link</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-qr')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 9: THÊM HỌC LIỆU MỚI -->
+<div class="modal-backdrop" id="modal-material" onclick="if(event.target===this) closeModal('modal-material')">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <h3>📚 Thêm học liệu mới vào Kho</h3>
+      <button class="modal-close" onclick="closeModal('modal-material')">✖ Đóng</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="field">
+          <label>Khối lớp:</label>
+          <select class="inp" id="m-grade">
+            <option value="8">Lớp 8 (KHTN 8)</option>
+            <option value="7">Lớp 7 (KHTN 7)</option>
+            <option value="6">Lớp 6 (KHTN 6)</option>
+            <option value="9">Lớp 9 (KHTN 9)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Loại học liệu:</label>
+          <select class="inp" id="m-type">
+            <option value="lesson">🖥️ Web Bài giảng trình chiếu</option>
+            <option value="game">🎮 Bài tập Online về nhà</option>
+            <option value="exam">📄 Đề kiểm tra / Phiếu in giấy</option>
+            <option value="key">🔑 Đáp án & Biểu điểm</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Chủ đề / Chương (*):</label>
+          <input type="text" class="inp" id="m-topic" placeholder="VD: KHTN 8 • Chương III: Lực đẩy Archimedes">
+        </div>
+        <div class="field">
+          <label>Buổi học:</label>
+          <input type="text" class="inp" id="m-session" placeholder="VD: Buổi 1">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label>Tên học liệu (*):</label>
+        <input type="text" class="inp" id="m-title" placeholder="VD: Bài giảng tương tác Bài 17 - Lực đẩy Archimedes">
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label>Đường dẫn URL (Link Web / Google Drive / Canva...):</label>
+        <input type="text" class="inp" id="m-url" placeholder="https://...">
+      </div>
+      <div class="field">
+        <label>Mô tả ngắn:</label>
+        <input type="text" class="inp" id="m-desc" placeholder="VD: Thí nghiệm mô phỏng + 8 bài tập vận dụng...">
+      </div>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn btn-ghost" onclick="closeModal('modal-material')">Hủy</button>
+      <button class="btn btn-primary" onclick="saveCustomMaterial()">💾 Lưu vào Kho học liệu</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 10: SAO LƯU & ĐỒNG BỘ DỮ LIỆU GIỮA MÁY TÍNH VÀ TABLET -->
+<div class="modal-backdrop" id="modal-sync" onclick="if(event.target===this) closeModal('modal-sync')">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <h3>☁️ Sao lưu & Chuyển dữ liệu giữa Máy tính ↔ Máy tính bảng</h3>
+      <button class="modal-close" onclick="closeModal('modal-sync')">✖ Đóng</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:12px 15px; margin-bottom:16px; font-size:14px; line-height:1.55; color:#1e3a8a;">
+        💡 Dữ liệu điểm danh & học phí được tự động lưu ngay trên trình duyệt thiết bị này. Khi cô muốn chuyển toàn bộ danh sách từ <strong>Máy tính sang Máy tính bảng</strong> (hoặc lưu dự phòng), dùng 1 trong 2 cách cực nhanh dưới đây:
+      </div>
+
+      <h4 style="margin-bottom:8px; color:#0f172a;">Cách 1: Tải / Nhập tệp sao lưu (.json)</h4>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+        <button class="btn btn-primary" onclick="downloadBackupJSON()">📥 Tải tệp sao lưu về máy (.json)</button>
+        <label class="btn btn-emerald" style="margin:0;">
+          📤 Chọn tệp sao lưu để khôi phục
+          <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(this)">
+        </label>
+      </div>
+
+      <hr style="border:none; border-top:1.5px dashed #cbd5e1; margin:16px 0;">
+
+      <h4 style="margin-bottom:8px; color:#0f172a;">Cách 2: Copy / Dán Mã Đồng Bộ Nhanh qua Zalo &ldquo;Cloud của tôi&rdquo; (Không cần tải file)</h4>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+        <button class="btn btn-soft" onclick="copySyncCode()">📋 1. Sao chép Mã dữ liệu hiện tại</button>
+        <button class="btn btn-amber" onclick="applySyncCode()">🔄 2. Khôi phục từ Mã đã dán bên dưới</button>
+      </div>
+      <textarea class="inp" id="sync-code-box" rows="4" placeholder="Dán mã đồng bộ từ máy kia vào ô này rồi bấm nút số 2..."></textarea>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn btn-danger btn-sm" style="margin-right:auto;" onclick="resetAllDataConfirm()">🗑️ Xóa trắng dữ liệu làm lại từ đầu</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-sync')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =============================================================================
+// KHO HỌC LIỆU CHUẨN MẶC ĐỊNH (TÍCH HỢP ĐẦY ĐỦ CÁC BÀI GIẢNG, GAME & FILE WORD)
+// =============================================================================
+const BASE_WEB = 'https://manduong1502.github.io/khtn8-game/';
+
+const BUILTIN_MATERIALS = [
+  // --- KHTN 8: CHỦ ĐỀ ÁP SUẤT (BÀI 15 & 16) ---
+  {
+    id: 'm-ap-b1', grade: '8', type: 'lesson', session: 'Buổi 1 (90 phút)',
+    topic: 'Lớp 8 • Chương III: Chuyên đề Áp suất (Bài 15 & Bài 16)',
+    title: 'Web Bài giảng Buổi 1: Bài 15 Áp suất trên một bề mặt & Bài 16 Chất lỏng, Khí quyển',
+    url: BASE_WEB + 'apsuat-buoi1.html',
+    desc: 'Ôn đổi đơn vị diện tích cm² → m², thí nghiệm lún cát, công thức p = F/S (1 atm = 1,013.10⁵ Pa; 1 mmHg = 133,3 Pa; 1 Bar = 10⁵ Pa), 6 dạng toán định lượng & mô phỏng Bài 16.'
+  },
+  {
+    id: 'm-ap-hw1', grade: '8', type: 'game', session: 'BTVN Buổi 1',
+    topic: 'Lớp 8 • Chương III: Chuyên đề Áp suất (Bài 15 & Bài 16)',
+    title: 'Trò chơi BTVN Áp suất — Chặng 1 (Củng cố nền tảng Bài 15, 16)',
+    url: BASE_WEB + 'apsuat-game.html?buoi=1',
+    zaloMsg: 'Cô gửi các bạn bài tập trực tuyến Buổi 1 chuyên đề Áp suất (Bài 15 & 16 - KHTN 8):\n🔗 Link làm bài: ' + BASE_WEB + 'apsuat-game.html?buoi=1\nCác bạn nhập đầy đủ họ tên, chọn Chặng 1 - Buổi 1 để hệ thống gửi kết quả về email cho cô nhé!',
+    desc: 'Rút ngẫu nhiên 12 câu tự đảo đáp án, tự động gửi điểm & câu sai về email thaomy1005@gmail.com.'
+  },
+  {
+    id: 'm-ap-b2', grade: '8', type: 'lesson', session: 'Buổi 2 (90 phút)',
+    topic: 'Lớp 8 • Chương III: Chuyên đề Áp suất (Bài 15 & Bài 16)',
+    title: 'Web Bài tập tổng hợp Áp suất & Chữa Đề kiểm tra 25 phút (Buổi 2)',
+    url: BASE_WEB + 'apsuat-buoi2.html',
+    desc: '12 câu khởi động vận dụng, 5 bài toán người/xe/bàn nhiều chân, 5 bài kết hợp KLR - Áp suất, câu hỏi định tính và đồng hồ làm đề kiểm tra 25 phút.'
+  },
+  {
+    id: 'm-ap-hw2', grade: '8', type: 'game', session: 'BTVN Buổi 2',
+    topic: 'Lớp 8 • Chương III: Chuyên đề Áp suất (Bài 15 & Bài 16)',
+    title: 'Trò chơi BTVN Áp suất — Chặng 2 (Tổng hợp & Liên hệ KLR)',
+    url: BASE_WEB + 'apsuat-game.html?buoi=2',
+    zaloMsg: 'Cô gửi các bạn bài tập tổng hợp trực tuyến Buổi 2 chuyên đề Áp suất (KHTN 8):\n🔗 Link làm bài: ' + BASE_WEB + 'apsuat-game.html?buoi=2\nCác bạn chọn Chặng 2 - Buổi 2 và chuẩn bị nháp + máy tính cầm tay để tính chính xác nhé!',
+    desc: 'Luyện tập tổng hợp tính áp suất lớn nhất, nhỏ nhất, giới hạn tải trọng nền đất & định tính Chương III.'
+  },
+  {
+    id: 'm-ap-doc1', grade: '8', type: 'exam', session: 'Kiểm tra giấy (25p)',
+    topic: 'Lớp 8 • Chương III: Chuyên đề Áp suất (Bài 15 & Bài 16)',
+    title: 'File Word Đề kiểm tra tổng kết chuyên đề Áp suất (Bản in cho HS làm trên giấy)',
+    url: BASE_WEB + 'docs/DE_KIEM_TRA_TONG_KET_AP_SUAT_KHTN8_IN_CHO_HS.docx',
+    desc: ' Khổ A4 có khung điểm, lời phê của cô và dòng chấm sẵn (3đ Trắc nghiệm + 2đ Đúng/Sai + 5đ Tự luận).'
+  },
+  {
+    id: 'm-ap-doc2', grade: '8', type: 'key', session: 'Đáp án chấm',
+    topic: 'Lớp 8 • Chương III: Chuyên đề Áp suất (Bài 15 & Bài 16)',
+    title: 'File Word Đáp án & Biểu điểm chi tiết Đề kiểm tra Áp suất',
+    url: BASE_WEB + 'docs/DAP_AN_DE_KIEM_TRA_TONG_KET_AP_SUAT_KHTN8.docx',
+    desc: 'Đáp án chi tiết từng bước và thang điểm chấm dành riêng cho cô.'
+  },
+
+  // --- KHTN 8: CHỦ ĐỀ KHỐI LƯỢNG RIÊNG (BÀI 13 & 14) ---
+  {
+    id: 'm-klr-b1', grade: '8', type: 'lesson', session: 'Buổi 1 (90 phút)',
+    topic: 'Lớp 8 • Chương III: Chuyên đề Khối lượng riêng (Bài 13 & Bài 14)',
+    title: 'Web Bài giảng tương tác Buổi 1: Khối lượng riêng & 3 Thí nghiệm xác định KLR',
+    url: BASE_WEB + 'bai-giang-klr.html',
+    desc: 'Ôn dãy đơn vị độ dài - thể tích - khối lượng, công thức D = m/V, đổi kg/m³ ↔ g/cm³, 8 bài toán cơ bản và mô phỏng hoạt hình 3 phương pháp đo Bài 14.'
+  },
+  {
+    id: 'm-klr-hw1', grade: '8', type: 'game', session: 'BTVN Buổi 1',
+    topic: 'Lớp 8 • Chương III: Chuyên đề Khối lượng riêng (Bài 13 & Bài 14)',
+    title: 'Trò chơi BTVN Khối lượng riêng — Buổi 1 (Trắc nghiệm & Thám tử phòng thí nghiệm)',
+    url: BASE_WEB + 'klr.html',
+    zaloMsg: 'Cô gửi các bạn link Bài tập về nhà Buổi 1 phần Khối lượng riêng (Bài 13 & 14 - KHTN 8):\n🔗 Link làm bài: ' + BASE_WEB + 'klr.html\nCác bạn nhập họ tên đầy đủ và hoàn thành để gửi kết quả về email cho cô nhé!',
+    desc: 'Gồm chế độ Đấu trường 12 câu trắc nghiệm tự đảo đề và chế độ Thám tử đo kiểm tra vàng thật/giả.'
+  },
+  {
+    id: 'm-klr-b2', grade: '8', type: 'lesson', session: 'Buổi 2 (90 phút)',
+    topic: 'Lớp 8 • Chương III: Chuyên đề Khối lượng riêng (Bài 13 & Bài 14)',
+    title: 'Web Bài tập tổng hợp Khối lượng riêng & Đề kiểm tra (Buổi 2)',
+    url: BASE_WEB + 'buoi2-klr.html',
+    desc: '15 câu phản xạ, dạng toán bình chia độ V₂ - V₁, kiểm tra vật đặc/rỗng, bài toán bình chứa chất lỏng và đề kiểm tra tổng kết.'
+  },
+  {
+    id: 'm-klr-hw2', grade: '8', type: 'game', session: 'BTVN Buổi 2',
+    topic: 'Lớp 8 • Chương III: Chuyên đề Khối lượng riêng (Bài 13 & Bài 14)',
+    title: 'Trò chơi BTVN Tổng hợp Khối lượng riêng — Buổi 2',
+    url: BASE_WEB + 'klr-buoi2.html',
+    zaloMsg: 'Cô gửi các bạn bài tập tổng hợp trực tuyến Buổi 2 chuyên đề Khối lượng riêng (KHTN 8):\n🔗 Link làm bài: ' + BASE_WEB + 'klr-buoi2.html\nChúc các bạn làm bài đạt kết quả cao nhé!',
+    desc: 'Ngân hàng bài tập nâng cao vừa sức: vật rỗng, hai vật cùng thể tích/khối lượng, ca đong chất lỏng.'
+  },
+  {
+    id: 'm-klr-doc1', grade: '8', type: 'exam', session: 'Kiểm tra giấy (30p)',
+    topic: 'Lớp 8 • Chương III: Chuyên đề Khối lượng riêng (Bài 13 & Bài 14)',
+    title: 'File Word Đề kiểm tra tổng kết chuyên đề Khối lượng riêng (In cho HS)',
+    url: BASE_WEB + 'docs/DE_KIEM_TRA_TONG_KET_KHOI_LUONG_RIENG_IN_CHO_HS.docx',
+    desc: 'Đề kiểm tra trên giấy chuẩn cấu trúc mới (Trắc nghiệm 4 lựa chọn, Đúng/Sai, Trả lời ngắn & Tự luận có dòng chấm).'
+  },
+  {
+    id: 'm-klr-doc2', grade: '8', type: 'key', session: 'Đáp án chấm',
+    topic: 'Lớp 8 • Chương III: Chuyên đề Khối lượng riêng (Bài 13 & Bài 14)',
+    title: 'File Word Đáp án & Biểu điểm Đề kiểm tra Khối lượng riêng',
+    url: BASE_WEB + 'docs/DAP_AN_DE_KIEM_TRA_TONG_KET_KHOI_LUONG_RIENG.docx',
+    desc: 'Hướng dẫn chấm chi tiết cho từng câu trắc nghiệm và tự luận.'
+  },
+
+  // --- KHTN 8: CHỦ ĐỀ ĐÒN BẨY & ÔN THI GIỮA KÌ ---
+  {
+    id: 'm-db-game', grade: '8', type: 'game', session: 'Ôn luyện trực tuyến',
+    topic: 'Lớp 8 • Đòn bẩy, Moment lực & Bộ 10 Đề ôn thi Giữa kì',
+    title: 'Trò chơi Đấu trường Đòn bẩy & Phòng thí nghiệm bập bênh cân bằng',
+    url: BASE_WEB,
+    zaloMsg: 'Cô gửi các bạn link trò chơi ôn tập Đòn bẩy & Moment lực (KHTN 8):\n🔗 Link làm bài: ' + BASE_WEB + '\nCác bạn nhập họ tên để hệ thống gửi kết quả về cho cô nhé!',
+    desc: 'Trắc nghiệm tương tác kết hợp mô phỏng kéo thả vị trí cân bằng trên bập bênh.'
+  },
+  {
+    id: 'm-db-de15', grade: '8', type: 'exam', session: 'Bộ Đề 1 → 5',
+    topic: 'Lớp 8 • Đòn bẩy, Moment lực & Bộ 10 Đề ôn thi Giữa kì',
+    title: 'File Word Bộ 5 Đề ôn thi KHTN 8 — Đề số 1 đến Đề số 5 (Bản in cho HS)',
+    url: BASE_WEB + 'docs/DE_THI_IN_CHO_HOC_SINH_KHTN8_VAT_LI.docx',
+    desc: 'Bản đề in giấy phát cho học sinh luyện tập tổng hợp.'
+  },
+  {
+    id: 'm-db-key15', grade: '8', type: 'key', session: 'Đáp án Đề 1 → 5',
+    topic: 'Lớp 8 • Đòn bẩy, Moment lực & Bộ 10 Đề ôn thi Giữa kì',
+    title: 'File Word Đáp án & Lời giải chi tiết Bộ Đề số 1 đến Đề số 5',
+    url: BASE_WEB + 'docs/BO_5_DE_ON_THI_KHTN8_VAT_LI_HOC_SINH_KHA.docx',
+    desc: 'Lời giải chi tiết dành cho cô chữa bài.'
+  },
+  {
+    id: 'm-db-de610', grade: '8', type: 'exam', session: 'Bộ Đề 6 → 10',
+    topic: 'Lớp 8 • Đòn bẩy, Moment lực & Bộ 10 Đề ôn thi Giữa kì',
+    title: 'File Word Bộ 5 Đề bổ sung — Đề số 6 đến Đề số 10 (Đòn bẩy cơ thể người, xe đạp, SBT 19.2-19.3)',
+    url: BASE_WEB + 'docs/DE_THI_IN_CHO_HOC_SINH_DE_6_DEN_10.docx',
+    desc: 'Bản đề in cho học sinh tập trung tự luận đòn bẩy trong cơ thể người, xe đạp và bài 19.2, 19.3 SBT.'
+  },
+  {
+    id: 'm-db-key610', grade: '8', type: 'key', session: 'Đáp án Đề 6 → 10',
+    topic: 'Lớp 8 • Đòn bẩy, Moment lực & Bộ 10 Đề ôn thi Giữa kì',
+    title: 'File Word Đáp án & Biểu điểm Bộ Đề số 6 đến Đề số 10',
+    url: BASE_WEB + 'docs/BO_5_DE_ON_THI_KHTN8_BO_SUNG_DE_6_DEN_10.docx',
+    desc: 'Hướng dẫn giải chi tiết các câu tự luận thực tế và bài tập SBT.'
+  },
+
+  // --- KHTN 7: CHƯƠNG III - TỐC ĐỘ (3 BUỔI CHO HS CHẬM, YẾU) ---
+  {
+    id: 'm-g7-b1', grade: '7', type: 'lesson', session: 'Buổi 1 (90 phút)',
+    topic: 'Lớp 7 • Chương III: Tốc độ chuyển động (Bài 8, 9, 10, 11)',
+    title: 'Web Bài giảng KHTN 7 — Buổi 1: Đổi đơn vị & Bài 8 Tốc độ chuyển động',
+    url: BASE_WEB + 'khtn7-buoi1.html',
+    desc: 'Thiết kế từng bước chậm rãi: đổi phút → giờ (:60), Tam giác công thức s-v-t chạm tương tác, đổi m/s ↔ km/h (×3,6 / :3,6) và 8 bài toán có gợi ý.'
+  },
+  {
+    id: 'm-g7-b2', grade: '7', type: 'lesson', session: 'Buổi 2 (90 phút)',
+    topic: 'Lớp 7 • Chương III: Tốc độ chuyển động (Bài 8, 9, 10, 11)',
+    title: 'Web Bài giảng KHTN 7 — Buổi 2: Bài 9 Đo tốc độ & Bài 11 An toàn giao thông',
+    url: BASE_WEB + 'khtn7-buoi2.html',
+    desc: 'Mô phỏng bấm giây & cổng quang điện tự động, biển báo tốc độ tối đa/tối thiểu, quy tắc 3 giây và mô phỏng khoảng cách phanh trời mưa.'
+  },
+  {
+    id: 'm-g7-b3', grade: '7', type: 'lesson', session: 'Buổi 3 (90 phút)',
+    topic: 'Lớp 7 • Chương III: Tốc độ chuyển động (Bài 8, 9, 10, 11)',
+    title: 'Web Bài giảng KHTN 7 — Buổi 3: Bài 10 Đồ thị quãng đường - thời gian & Ôn tập Chương III',
+    url: BASE_WEB + 'khtn7-buoi3.html',
+    desc: 'Hoạt hình 4 bước vẽ đồ thị s - t, mô phỏng xe dừng nghỉ ứng với đoạn nằm ngang, bảng lưới chèn sẵn trục tọa độ và đề kiểm tra tổng kết.'
+  },
+  {
+    id: 'm-g7-game', grade: '7', type: 'game', session: 'BTVN cả 3 Buổi',
+    topic: 'Lớp 7 • Chương III: Tốc độ chuyển động (Bài 8, 9, 10, 11)',
+    title: 'Trò chơi BTVN Tốc độ Lớp 7 (Tích hợp đủ 3 Chặng: Buổi 1, Buổi 2, Buổi 3)',
+    url: BASE_WEB + 'khtn7-tocdo-game.html',
+    zaloMsg: 'Cô gửi các em bài tập ôn luyện trực tuyến Chương III - Tốc độ (KHTN 7):\n🔗 Link làm bài: ' + BASE_WEB + 'khtn7-tocdo-game.html\nEm nhập họ tên, chọn đúng Chặng buổi học hôm nay (có nút 💡 Xem gợi ý nếu quên công thức) để nộp kết quả cho cô nhé!',
+    desc: 'Câu hỏi vừa sức học sinh lớp 7, mỗi câu đều có nút 💡 Gợi ý cách tính và tự gửi điểm về email cô.'
+  },
+  {
+    id: 'm-g7-phieu', grade: '7', type: 'exam', session: 'Phiếu học tập 3 Buổi',
+    topic: 'Lớp 7 • Chương III: Tốc độ chuyển động (Bài 8, 9, 10, 11)',
+    title: 'File Word Phiếu bài tập cầm tay chỉ việc KHTN 7 — Trọn bộ 3 Buổi (In phát trên lớp)',
+    url: BASE_WEB + 'docs/PHIEU_BAI_TAP_CAM_TAY_CHI_VIEC_KHTN7_TOC_DO_3_BUOI.docx',
+    desc: 'Phiếu điền khuyết từng bước Tóm tắt - Công thức - Thay số giúp học sinh yếu trình bày vở sạch đẹp, không sợ bài toán lời văn.'
+  },
+  {
+    id: 'm-g7-exam', grade: '7', type: 'exam', session: 'Kiểm tra giấy (30p)',
+    topic: 'Lớp 7 • Chương III: Tốc độ chuyển động (Bài 8, 9, 10, 11)',
+    title: 'File Word Đề kiểm tra tổng kết Chương III Tốc độ — KHTN 7 (In cho HS)',
+    url: BASE_WEB + 'docs/DE_KIEM_TRA_TONG_KET_CHUONG_III_TOC_DO_KHTN7_IN_CHO_HS.docx',
+    desc: 'Đề kiểm tra tổng kết Chương III bám sát mức độ cơ bản - trọng tâm trên lớp.'
+  },
+  {
+    id: 'm-g7-key', grade: '7', type: 'key', session: 'Đáp án chấm',
+    topic: 'Lớp 7 • Chương III: Tốc độ chuyển động (Bài 8, 9, 10, 11)',
+    title: 'File Word Đáp án & Biểu điểm Đề kiểm tra Tốc độ KHTN 7',
+    url: BASE_WEB + 'docs/DAP_AN_DE_KIEM_TRA_TOC_DO_KHTN7.docx',
+    desc: 'Đáp án và thang điểm chi tiết cho đề kiểm tra Chương III Lớp 7.'
+  }
+];
+
+// =============================================================================
+// STATE & LOCAL STORAGE PERSISTENCE
+// =============================================================================
+const STORAGE_KEY = 'khtn_tutor_manager_v1';
+const DOW_NAMES = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+const DOW_ORDER = [1, 2, 3, 4, 5, 6, 0]; // Thứ 2 -> Chủ Nhật
+
+function todayISO() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function defaultState() {
+  return {
+    classes: [
+      { id: 'cls-8', name: 'Nhóm KHTN 8', grade: '8', defaultRate: 100000, stdCycle: 8, note: 'Đang học Chương III: Khối lượng riêng & Áp suất' },
+      { id: 'cls-7', name: 'Nhóm KHTN 7', grade: '7', defaultRate: 100000, stdCycle: 8, note: 'Đang học Chương III: Tốc độ (Bài 8, 9, 10, 11)' }
+    ],
+    schedules: [],
+    students: [],
+    attendance: [], // { id, classId, date, topic, records: { [stuId]: { status: 'present'|'makeup'|'excused'|'unexcused', billable: 1|0, note: '' } } }
+    payments: [],   // { id, studentId, date, cycleNum, sessionsPaid, amount, note }
+    customMaterials: []
+  };
+}
+
+let DB = loadDB();
+let draftAttendance = {}; // temporary state for current selected class+date
+
+function loadDB() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return { ...defaultState(), ...parsed };
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveDB() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
+  refreshAllViews();
+}
+
+function uid(prefix) {
+  return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+}
+
+function fmtMoney(n) {
+  return Number(n || 0).toLocaleString('vi-VN') + ' đ';
+}
+
+function fmtDateVN(iso) {
+  if (!iso) return '';
+  const parts = iso.split('-');
+  return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : iso;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.innerText = '✅ ' + msg;
+  el.style.display = 'block';
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(() => { el.style.display = 'none'; }, 2800);
+}
+
+function copyText(txt, okMsg = 'Đã sao chép vào bộ nhớ tạm!') {
+  navigator.clipboard.writeText(txt).then(() => showToast(okMsg));
+}
+
+// =============================================================================
+// TÍNH TOÁN SỐ BUỔI & TRẠNG THÁI HỌC PHÍ CỦA TỪNG HỌC SINH
+// =============================================================================
+function getClassById(cid) {
+  return DB.classes.find(c => c.id === cid) || { id: cid, name: 'Lớp đã xóa', grade: '8', defaultRate: 100000, stdCycle: 8 };
+}
+
+function computeStudentStats(stu) {
+  const cls = getClassById(stu.classId);
+  const stdCycle = Number(cls.stdCycle) || 8;
+  const rate = Number(stu.ratePerSession ?? cls.defaultRate) || 100000;
+
+  // All attendance logs for this student sorted chronologically
+  const logs = [];
+  DB.attendance.forEach(sess => {
+    const rec = sess.records && sess.records[stu.id];
+    if (rec) {
+      logs.push({
+        sessId: sess.id,
+        date: sess.date,
+        topic: sess.topic || '',
+        status: rec.status,
+        billable: Number(rec.billable ?? (rec.status === 'present' || rec.status === 'makeup' ? 1 : 0)),
+        note: rec.note || ''
+      });
+    }
+  });
+  logs.sort((a, b) => a.date.localeCompare(b.date));
+
+  const attendedFromLogs = logs.reduce((s, r) => s + r.billable, 0);
+  const totalBillableEver = (Number(stu.priorSessions) || 0) + attendedFromLogs;
+  const totalSettled = DB.payments
+    .filter(p => p.studentId === stu.id)
+    .reduce((s, p) => s + (Number(p.sessionsPaid) || 0), 0);
+
+  const currentSessions = Math.max(0, totalBillableEver - totalSettled);
+  const targetSessions = stu.isCycle1
+    ? (Number(stu.cycle1Target) || stdCycle)
+    : stdCycle;
+
+  // Expected fee for current cycle
+  let expectedFee = 0;
+  if (stu.isCycle1 && stu.cycle1CustomFee && Number(stu.cycle1CustomFee) > 0) {
+    expectedFee = Number(stu.cycle1CustomFee);
+  } else {
+    const billCount = Math.max(currentSessions, targetSessions);
+    expectedFee = (currentSessions >= targetSessions ? targetSessions : targetSessions) * rate;
+    // Note: if in Cycle 1 with no custom fee, show pro-rata for currentSessions if settling early, or targetSessions * rate when target reached
+    if (stu.isCycle1) {
+      expectedFee = (currentSessions > 0 ? currentSessions : targetSessions) * rate;
+      if (currentSessions >= targetSessions) expectedFee = currentSessions * rate;
+    } else {
+      expectedFee = targetSessions * rate;
+    }
+  }
+
+  // Recent unpaid billable dates (last `currentSessions` billable dates)
+  const billableLogs = logs.filter(l => l.billable > 0);
+  const unpaidDates = currentSessions > 0 ? billableLogs.slice(-currentSessions).map(l => fmtDateVN(l.date)) : [];
+
+  const isDue = currentSessions >= targetSessions;
+  const isSoon = !isDue && currentSessions === targetSessions - 1 && targetSessions > 1;
+
+  return {
+    cls,
+    rate,
+    stdCycle,
+    logs,
+    totalBillableEver,
+    totalSettled,
+    currentSessions,
+    targetSessions,
+    expectedFee,
+    unpaidDates,
+    isDue,
+    isSoon,
+    cycleNum: (DB.payments.filter(p => p.studentId === stu.id).length) + 1
+  };
+}
+
+// =============================================================================
+// CHUYỂN TAB & PHÓNG TO CỠ CHỮ TABLET
+// =============================================================================
+const ZOOM_STEPS = [88, 100, 112, 125, 140, 155];
+let zoomIdx = 1;
+function stepZoom(d) {
+  zoomIdx = Math.max(0, Math.min(ZOOM_STEPS.length - 1, zoomIdx + d));
+  applyZoom();
+}
+function resetZoom() { zoomIdx = 1; applyZoom(); }
+function applyZoom() {
+  const pct = ZOOM_STEPS[zoomIdx];
+  document.documentElement.style.setProperty('--z', (pct / 100).toFixed(2));
+  document.getElementById('z-lbl').innerText = pct + '%';
+}
+
+function switchView(viewId, btnEl) {
+  document.querySelectorAll('.view-pane').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(viewId).classList.add('active');
+  if (btnEl) btnEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goTabByIndex(idx) {
+  const tabs = document.querySelectorAll('.nav-tab');
+  if (tabs[idx]) tabs[idx].click();
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// =============================================================================
+// RENDER TAB 1: TỔNG QUAN
+// =============================================================================
+function renderOverview() {
+  const now = new Date();
+  const dow = now.getDay();
+  document.getElementById('kpi-today-name').innerText = DOW_NAMES[dow];
+  document.getElementById('today-full-date').innerText = `${DOW_NAMES[dow]}, ngày ${fmtDateVN(todayISO())}`;
+
+  document.getElementById('kpi-students').innerText = `${DB.students.length} học sinh`;
+  document.getElementById('kpi-classes').innerText = `Đang mở ${DB.classes.length} lớp / nhóm`;
+
+  // Demo seed button visibility
+  document.getElementById('btn-demo-seed').style.display = DB.students.length === 0 ? 'inline-flex' : 'none';
+
+  // Today's slots
+  const todaySlots = DB.schedules.filter(s => Number(s.dow) === dow).sort((a, b) => a.time.localeCompare(b.time));
+  document.getElementById('kpi-today-slots').innerText = `${todaySlots.length} ca dạy`;
+
+  const schedBox = document.getElementById('today-schedule-box');
+  if (todaySlots.length === 0) {
+    schedBox.innerHTML = `<div class="empty-box">Hôm nay (${DOW_NAMES[dow]}) chưa có ca dạy cố định nào trong thời khóa biểu. Cô có thể thêm ca dạy ở mục <strong>2. Lịch học & Lớp</strong> hoặc bấm <strong>Điểm danh</strong> bất kì lớp nào!</div>`;
+  } else {
+    schedBox.innerHTML = `<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:12px;">` +
+      todaySlots.map(sl => {
+        const c = getClassById(sl.classId);
+        const checkedToday = DB.attendance.some(a => a.classId === c.id && a.date === todayISO());
+        return `<div class="slot-card" style="padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="slot-time">⏰ ${sl.time}</span>
+            ${checkedToday ? '<span class="pill pill-ok">✅ Đã điểm danh hôm nay</span>' : '<span class="pill pill-soon">⏳ Chưa điểm danh</span>'}
+          </div>
+          <div class="slot-cls" style="font-size:16px; margin-top:4px;">${c.name}</div>
+          <div class="slot-note" style="margin-bottom:10px;">${sl.note || c.note || ''}</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="jumpToAttendance('${c.id}', '${todayISO()}')">✅ Điểm danh ngay</button>
+            <button class="btn btn-soft btn-sm" onclick="jumpToMaterialsGrade('${c.grade}')">📚 Học liệu Lớp ${c.grade}</button>
+          </div>
+        </div>`;
+      }).join('') + `</div>`;
+  }
+
+  // Tuition alerts
+  const allStats = DB.students.map(s => ({ stu: s, st: computeStudentStats(s) }));
+  const dueList = allStats.filter(x => x.st.isDue);
+  const soonList = allStats.filter(x => x.st.isSoon);
+  const dueMoney = dueList.reduce((sum, x) => sum + x.st.expectedFee, 0);
+
+  // Collected this month
+  const curYM = todayISO().slice(0, 7);
+  const monthCollected = DB.payments
+    .filter(p => (p.date || '').startsWith(curYM))
+    .reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+
+  document.getElementById('kpi-due-count').innerText = `${dueList.length} bạn`;
+  document.getElementById('kpi-due-money').innerText = `Dự thu: ${fmtMoney(dueMoney)}`;
+  document.getElementById('kpi-soon-count').innerText = `${soonList.length} bạn`;
+  document.getElementById('kpi-month-collected').innerText = `Đã thu tháng này: ${fmtMoney(monthCollected)}`;
+
+  // Badges on tabs
+  ['badge-due-top', 'badge-due-tuition'].forEach(bid => {
+    const b = document.getElementById(bid);
+    b.innerText = dueList.length;
+    b.classList.toggle('show', dueList.length > 0);
+  });
+
+  const alertBox = document.getElementById('overview-due-box');
+  const combined = [...dueList, ...soonList];
+  if (combined.length === 0) {
+    alertBox.innerHTML = DB.students.length === 0
+      ? `<div class="empty-box">Chưa có danh sách học sinh. Hãy bấm <strong>➕ Thêm học sinh mới</strong> (hoặc <strong>🧪 Nạp thử dữ liệu mẫu</strong> để xem thử cách hoạt động) nhé!</div>`
+      : `<div class="empty-box" style="color:#059669; border-color:#86efac; background:#f0fdf4;">🎉 Hiện tại chưa có học sinh nào chạm mốc nộp học phí!</div>`;
+  } else {
+    alertBox.innerHTML = `<div class="table-wrap"><table class="data-tbl">
+      <thead><tr><th>Học sinh</th><th>Lớp</th><th>Đợt học</th><th>Số buổi trong kì</th><th>Học phí dự kiến</th><th>Thao tác nhanh</th></tr></thead>
+      <tbody>` + combined.map(({ stu, st }) => `
+        <tr>
+          <td><strong>${stu.name}</strong>${stu.contact ? `<div style="font-size:12px;color:var(--muted);">${stu.contact}</div>` : ''}</td>
+          <td>${st.cls.name}</td>
+          <td>${stu.isCycle1 ? '<span class="pill pill-c1">Đợt 1 (Tháng đầu)</span>' : `<span class="pill pill-std">Đợt ${st.cycleNum} (Đều 8b)</span>`}</td>
+          <td>
+            ${st.isDue
+              ? `<span class="pill pill-due">🔴 ${st.currentSessions} / ${st.targetSessions} buổi (Đến kì nộp!)</span>`
+              : `<span class="pill pill-soon">🟡 ${st.currentSessions} / ${st.targetSessions} buổi (Còn 1 buổi)</span>`}
+          </td>
+          <td><strong style="color:#b91c1c;">${fmtMoney(st.expectedFee)}</strong></td>
+          <td>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-emerald btn-sm" onclick="openPayModal('${stu.id}')">💸 Thu học phí</button>
+              <button class="btn btn-soft btn-sm" onclick="copyZaloTuitionReminder('${stu.id}')">💬 Copy nhắc Zalo</button>
+            </div>
+          </td>
+        </tr>`).join('') + `</tbody></table></div>`;
+  }
+}
+
+// =============================================================================
+// RENDER TAB 2: LỚP HỌC & LỊCH HỌC TRONG TUẦN
+// =============================================================================
+function renderScheduleAndClasses() {
+  const nowDow = new Date().getDay();
+  const wg = document.getElementById('week-grid');
+  wg.innerHTML = DOW_ORDER.map(dow => {
+    const slots = DB.schedules.filter(s => Number(s.dow) === dow).sort((a, b) => a.time.localeCompare(b.time));
+    const isToday = dow === nowDow;
+    return `<div class="day-col ${isToday ? 'today' : ''}">
+      <div class="day-hdr">${DOW_NAMES[dow]}${isToday ? ' (Hôm nay)' : ''}</div>
+      ${slots.length === 0 ? `<div style="font-size:12px; color:#94a3b8; text-align:center; margin-top:18px;">Trống</div>` : ''}
+      ${slots.map(sl => {
+        const c = getClassById(sl.classId);
+        return `<div class="slot-card">
+          <div class="slot-time">⏰ ${sl.time}</div>
+          <div class="slot-cls">${c.name}</div>
+          ${sl.note ? `<div class="slot-note">${sl.note}</div>` : ''}
+          <div style="display:flex; gap:5px; margin-top:7px; flex-wrap:wrap;">
+            <button class="btn btn-soft btn-sm" style="padding:3px 8px; font-size:11.5px;" onclick="jumpToAttendance('${c.id}', '${todayISO()}')">✅ Điểm danh</button>
+            <button class="btn btn-ghost btn-sm" style="padding:3px 7px; font-size:11.5px;" onclick="openSlotModal('${sl.id}')">✏️</button>
+            <button class="btn btn-danger btn-sm" style="padding:3px 7px; font-size:11.5px;" onclick="deleteSlot('${sl.id}')">🗑️</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }).join('');
+
+  const tbody = document.getElementById('class-tbody');
+  tbody.innerHTML = DB.classes.map(c => {
+    const count = DB.students.filter(s => s.classId === c.id).length;
+    const cycle = Number(c.stdCycle) || 8;
+    return `<tr>
+      <td><strong>${c.name}</strong></td>
+      <td><span class="pill pill-std">Lớp ${c.grade}</span></td>
+      <td><strong>${count}</strong> học sinh</td>
+      <td>${fmtMoney(c.defaultRate)} / buổi</td>
+      <td><strong>${fmtMoney((Number(c.defaultRate) || 0) * cycle)}</strong> (${cycle} buổi)</td>
+      <td style="color:var(--muted); font-size:13.5px;">${c.note || ''}</td>
+      <td>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-soft btn-sm" onclick="openClassModal('${c.id}')">✏️ Sửa</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteClass('${c.id}')">🗑️</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function openClassModal(editId) {
+  const c = editId ? DB.classes.find(x => x.id === editId) : null;
+  document.getElementById('cls-id').value = c ? c.id : '';
+  document.getElementById('cls-modal-title').innerText = c ? '✏️ Chỉnh sửa Lớp / Nhóm' : '➕ Tạo Lớp / Nhóm mới';
+  document.getElementById('cls-name').value = c ? c.name : '';
+  document.getElementById('cls-grade').value = c ? c.grade : '8';
+  document.getElementById('cls-rate').value = c ? c.defaultRate : 100000;
+  document.getElementById('cls-cycle').value = c ? c.stdCycle : 8;
+  document.getElementById('cls-note').value = c ? (c.note || '') : '';
+  openModal('modal-class');
+}
+
+function saveClass() {
+  const name = document.getElementById('cls-name').value.trim();
+  if (!name) return alert('Vui lòng nhập tên Lớp / Nhóm!');
+  const id = document.getElementById('cls-id').value;
+  const obj = {
+    id: id || uid('cls'),
+    name,
+    grade: document.getElementById('cls-grade').value,
+    defaultRate: Number(document.getElementById('cls-rate').value) || 100000,
+    stdCycle: Number(document.getElementById('cls-cycle').value) || 8,
+    note: document.getElementById('cls-note').value.trim()
+  };
+  if (id) {
+    const idx = DB.classes.findIndex(x => x.id === id);
+    if (idx !== -1) DB.classes[idx] = obj;
+  } else {
+    DB.classes.push(obj);
+  }
+  closeModal('modal-class');
+  populateClassSelects();
+  saveDB();
+  showToast('Đã lưu thông tin lớp học!');
+}
+
+function deleteClass(cid) {
+  const hasStu = DB.students.some(s => s.classId === cid);
+  if (hasStu && !confirm('Lớp này đang có học sinh. Cô có chắc chắn muốn xóa lớp này không?')) return;
+  if (!hasStu && !confirm('Xóa lớp học này?')) return;
+  DB.classes = DB.classes.filter(c => c.id !== cid);
+  DB.schedules = DB.schedules.filter(s => s.classId !== cid);
+  populateClassSelects();
+  saveDB();
+}
+
+function openSlotModal(editId) {
+  populateClassSelects();
+  const sl = editId ? DB.schedules.find(x => x.id === editId) : null;
+  document.getElementById('slot-id').value = sl ? sl.id : '';
+  document.getElementById('slot-dow').value = sl ? sl.dow : '1';
+  document.getElementById('slot-time').value = sl ? sl.time : '18:00 - 19:30';
+  if (sl) document.getElementById('slot-class').value = sl.classId;
+  document.getElementById('slot-note').value = sl ? (sl.note || '') : '';
+  openModal('modal-slot');
+}
+
+function saveSlot() {
+  const time = document.getElementById('slot-time').value.trim();
+  const classId = document.getElementById('slot-class').value;
+  if (!time || !classId) return alert('Vui lòng chọn lớp và nhập khung giờ học!');
+  const id = document.getElementById('slot-id').value;
+  const obj = {
+    id: id || uid('slot'),
+    dow: Number(document.getElementById('slot-dow').value),
+    time,
+    classId,
+    note: document.getElementById('slot-note').value.trim()
+  };
+  if (id) {
+    const idx = DB.schedules.findIndex(x => x.id === id);
+    if (idx !== -1) DB.schedules[idx] = obj;
+  } else {
+    DB.schedules.push(obj);
+  }
+  closeModal('modal-slot');
+  saveDB();
+  showToast('Đã cập nhật thời khóa biểu!');
+}
+
+function deleteSlot(id) {
+  if (!confirm('Xóa ca học này khỏi lịch tuần?')) return;
+  DB.schedules = DB.schedules.filter(s => s.id !== id);
+  saveDB();
+}
+
+// =============================================================================
+// TAB 3: ĐIỂM DANH HỌC SINH & NHẬT KÝ BUỔI DẠY
+// =============================================================================
+function jumpToAttendance(classId, dateStr) {
+  goTabByIndex(2);
+  document.getElementById('att-class-sel').value = classId;
+  document.getElementById('att-date-inp').value = dateStr || todayISO();
+  onChangeAttClassOrDate();
+}
+
+function onChangeAttClassOrDate() {
+  const classId = document.getElementById('att-class-sel').value;
+  const dateStr = document.getElementById('att-date-inp').value || todayISO();
+  const cls = getClassById(classId);
+
+  // Populate lesson suggestions for this grade
+  const dl = document.getElementById('lesson-suggestions');
+  const allMats = [...BUILTIN_MATERIALS, ...(DB.customMaterials || [])].filter(m => m.grade === cls.grade && m.type === 'lesson');
+  dl.innerHTML = allMats.map(m => `<option value="${m.title}">`).join('');
+
+  const existing = DB.attendance.find(a => a.classId === classId && a.date === dateStr);
+  const banner = document.getElementById('att-saved-banner');
+  draftAttendance = {};
+
+  const classStudents = DB.students.filter(s => s.classId === classId);
+  if (existing) {
+    banner.style.display = 'block';
+    banner.innerHTML = `📌 Ngày <strong>${fmtDateVN(dateStr)}</strong> của <strong>${cls.name}</strong> đã được lưu điểm danh trước đó. Cô có thể chỉnh sửa và bấm Lưu lại để cập nhật!`;
+    document.getElementById('att-topic-inp').value = existing.topic || '';
+    classStudents.forEach(s => {
+      const r = existing.records[s.id];
+      draftAttendance[s.id] = r ? { ...r } : { status: 'present', billable: 1, note: '' };
+    });
+  } else {
+    banner.style.display = 'none';
+    document.getElementById('att-topic-inp').value = '';
+    classStudents.forEach(s => {
+      draftAttendance[s.id] = { status: 'present', billable: 1, note: '' };
+    });
+  }
+  renderAttendanceRoster();
+}
+
+function setDraftStatus(stuId, status, billable) {
+  if (!draftAttendance[stuId]) draftAttendance[stuId] = { status: 'present', billable: 1, note: '' };
+  draftAttendance[stuId].status = status;
+  draftAttendance[stuId].billable = billable;
+  renderAttendanceRoster();
+}
+
+function markAllAttendance(status) {
+  Object.keys(draftAttendance).forEach(stuId => {
+    draftAttendance[stuId].status = status;
+    draftAttendance[stuId].billable = (status === 'present' || status === 'makeup') ? 1 : 0;
+  });
+  renderAttendanceRoster();
+}
+
+function renderAttendanceRoster() {
+  const classId = document.getElementById('att-class-sel').value;
+  const box = document.getElementById('att-roster-box');
+  const students = DB.students.filter(s => s.classId === classId);
+
+  if (students.length === 0) {
+    box.innerHTML = `<div class="empty-box">Lớp này chưa có học sinh nào. Hãy bấm <button class="btn btn-soft btn-sm" onclick="openAddStudentModal('${classId}')">➕ Thêm học sinh vào lớp</button> để bắt đầu điểm danh!</div>`;
+    return;
+  }
+
+  box.innerHTML = `<div class="table-wrap"><table class="data-tbl">
+    <thead>
+      <tr>
+        <th style="width:22%;">Họ tên học sinh</th>
+        <th style="width:14%;">Chu kì hiện tại</th>
+        <th style="width:42%;">Trạng thái điểm danh</th>
+        <th style="width:22%;">Nhận xét / Ghi chú buổi học</th>
+      </tr>
+    </thead>
+    <tbody>` + students.map(s => {
+      const st = computeStudentStats(s);
+      const rec = draftAttendance[s.id] || { status: 'present', billable: 1, note: '' };
+      return `<tr>
+        <td><strong>${s.name}</strong></td>
+        <td><span class="pill ${st.isDue ? 'pill-due' : (st.isSoon ? 'pill-soon' : 'pill-std')}">${st.currentSessions} / ${st.targetSessions} buổi</span></td>
+        <td>
+          <div class="att-btn-group">
+            <button type="button" class="att-opt st-present ${rec.status === 'present' ? 'active' : ''}" onclick="setDraftStatus('${s.id}','present',1)">✅ Có mặt (+1)</button>
+            <button type="button" class="att-opt st-makeup ${rec.status === 'makeup' ? 'active' : ''}" onclick="setDraftStatus('${s.id}','makeup',1)">🔁 Học bù (+1)</button>
+            <button type="button" class="att-opt st-excused ${rec.status === 'excused' ? 'active' : ''}" onclick="setDraftStatus('${s.id}','excused',0)">📩 Nghỉ phép (0)</button>
+            <button type="button" class="att-opt st-unexcused ${rec.status === 'unexcused' && rec.billable === 0 ? 'active' : ''}" onclick="setDraftStatus('${s.id}','unexcused',0)">⚠️ Vắng KP (0)</button>
+            <button type="button" class="att-opt st-unexcused ${rec.status === 'unexcused' && rec.billable === 1 ? 'active' : ''}" onclick="setDraftStatus('${s.id}','unexcused',1)" title="Nghỉ không báo trước vẫn tính buổi">⚠️ Vắng KP (+1)</button>
+          </div>
+        </td>
+        <td>
+          <input type="text" class="inp" style="padding:6px 10px; font-size:13.5px;" placeholder="Ghi chú..." value="${(rec.note || '').replace(/"/g, '&quot;')}" oninput="draftAttendance['${s.id}'].note = this.value">
+        </td>
+      </tr>`;
+    }).join('') + `</tbody></table></div>`;
+}
+
+function saveCurrentAttendance() {
+  const classId = document.getElementById('att-class-sel').value;
+  const dateStr = document.getElementById('att-date-inp').value;
+  const topic = document.getElementById('att-topic-inp').value.trim();
+  const students = DB.students.filter(s => s.classId === classId);
+  if (!classId || !dateStr) return alert('Vui lòng chọn lớp và ngày dạy!');
+  if (students.length === 0) return alert('Lớp chưa có học sinh nào để lưu điểm danh!');
+
+  const recordsCopy = {};
+  students.forEach(s => {
+    recordsCopy[s.id] = { ...(draftAttendance[s.id] || { status: 'present', billable: 1, note: '' }) };
+  });
+
+  const existingIdx = DB.attendance.findIndex(a => a.classId === classId && a.date === dateStr);
+  if (existingIdx !== -1) {
+    DB.attendance[existingIdx].topic = topic;
+    DB.attendance[existingIdx].records = recordsCopy;
+  } else {
+    DB.attendance.push({
+      id: uid('att'),
+      classId,
+      date: dateStr,
+      topic,
+      records: recordsCopy
+    });
+  }
+  saveDB();
+  onChangeAttClassOrDate();
+
+  // Check if anyone just hit tuition due milestone in this class!
+  const newlyDue = students.filter(s => computeStudentStats(s).isDue).map(s => s.name);
+  if (newlyDue.length > 0) {
+    showToast(`Đã lưu điểm danh! 🔔 Báo hiệu: ${newlyDue.join(', ')} đã đủ buổi nộp học phí!`);
+  } else {
+    showToast(`Đã lưu điểm danh ngày ${fmtDateVN(dateStr)} thành công!`);
+  }
+}
+
+function renderAttendanceHistory() {
+  const filterCid = document.getElementById('history-class-filter').value;
+  const box = document.getElementById('att-history-box');
+  let list = [...DB.attendance];
+  if (filterCid && filterCid !== 'all') list = list.filter(a => a.classId === filterCid);
+  list.sort((a, b) => b.date.localeCompare(a.date));
+
+  if (list.length === 0) {
+    box.innerHTML = `<div class="empty-box">Chưa có buổi điểm danh nào được lưu.</div>`;
+    return;
+  }
+
+  box.innerHTML = `<div class="table-wrap"><table class="data-tbl">
+    <thead><tr><th>Ngày dạy</th><th>Lớp / Nhóm</th><th>Bài dạy / Nội dung</th><th>Chuyên cần</th><th>Thao tác</th></tr></thead>
+    <tbody>` + list.map(sess => {
+      const c = getClassById(sess.classId);
+      const vals = Object.values(sess.records || {});
+      const presentCnt = vals.filter(v => v.status === 'present' || v.status === 'makeup').length;
+      const absentCnt = vals.length - presentCnt;
+      return `<tr>
+        <td><strong>${fmtDateVN(sess.date)}</strong></td>
+        <td>${c.name}</td>
+        <td>${sess.topic || '<span style="color:#94a3b8;">(Chưa ghi tên bài)</span>'}</td>
+        <td>
+          <span class="pill pill-ok">Có mặt: ${presentCnt}</span>
+          ${absentCnt > 0 ? `<span class="pill pill-due" style="margin-left:4px;">Vắng: ${absentCnt}</span>` : ''}
+        </td>
+        <td>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-soft btn-sm" onclick="jumpToAttendance('${sess.classId}', '${sess.date}')">✏️ Xem / Sửa</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteAttendanceSession('${sess.id}')">🗑️</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join('') + `</tbody></table></div>`;
+}
+
+function deleteAttendanceSession(attId) {
+  if (!confirm('Xóa buổi điểm danh này? Số buổi của học sinh sẽ tự động được cập nhật lại tương ứng.')) return;
+  DB.attendance = DB.attendance.filter(a => a.id !== attId);
+  saveDB();
+  onChangeAttClassOrDate();
+}
+
+// =============================================================================
+// TAB 4: QUẢN LÍ HỌC SINH, ĐẾM BUỔI & THU HỌC PHÍ (8 BUỔI + THÁNG ĐẦU LINH HOẠT)
+// =============================================================================
+function toggleCycle1Fields() {
+  const checked = document.getElementById('stu-is-cycle1').checked;
+  document.getElementById('stu-cycle1-fields').style.display = checked ? 'grid' : 'none';
+}
+
+function onStudentClassSelectChange() {
+  const cid = document.getElementById('stu-class').value;
+  const c = getClassById(cid);
+  if (!document.getElementById('stu-id').value) {
+    document.getElementById('stu-rate').value = c.defaultRate || 100000;
+    document.getElementById('stu-c1-target').value = c.stdCycle || 8;
+  }
+}
+
+function openAddStudentModal(preselectCid) {
+  populateClassSelects();
+  document.getElementById('stu-id').value = '';
+  document.getElementById('stu-modal-title').innerText = '➕ Thêm học sinh mới';
+  document.getElementById('stu-name').value = '';
+  if (preselectCid) document.getElementById('stu-class').value = preselectCid;
+  const c = getClassById(document.getElementById('stu-class').value);
+  document.getElementById('stu-join-date').value = todayISO();
+  document.getElementById('stu-contact').value = '';
+  document.getElementById('stu-rate').value = c.defaultRate || 100000;
+  document.getElementById('stu-prior').value = 0;
+  document.getElementById('stu-is-cycle1').checked = true;
+  document.getElementById('stu-c1-target').value = c.stdCycle || 8;
+  document.getElementById('stu-c1-custom-fee').value = '';
+  document.getElementById('stu-note').value = '';
+  toggleCycle1Fields();
+  openModal('modal-student');
+}
+
+function openEditStudentModal(stuId) {
+  populateClassSelects();
+  const s = DB.students.find(x => x.id === stuId);
+  if (!s) return;
+  document.getElementById('stu-id').value = s.id;
+  document.getElementById('stu-modal-title').innerText = '✏️ Chỉnh sửa thông tin: ' + s.name;
+  document.getElementById('stu-name').value = s.name;
+  document.getElementById('stu-class').value = s.classId;
+  document.getElementById('stu-join-date').value = s.joinDate || todayISO();
+  document.getElementById('stu-contact').value = s.contact || '';
+  document.getElementById('stu-rate').value = s.ratePerSession;
+  document.getElementById('stu-prior').value = s.priorSessions || 0;
+  document.getElementById('stu-is-cycle1').checked = !!s.isCycle1;
+  document.getElementById('stu-c1-target').value = s.cycle1Target || 8;
+  document.getElementById('stu-c1-custom-fee').value = s.cycle1CustomFee || '';
+  document.getElementById('stu-note').value = s.note || '';
+  toggleCycle1Fields();
+  openModal('modal-student');
+}
+
+function saveStudent() {
+  const name = document.getElementById('stu-name').value.trim();
+  const classId = document.getElementById('stu-class').value;
+  if (!name || !classId) return alert('Vui lòng nhập họ tên học sinh và chọn lớp!');
+  const id = document.getElementById('stu-id').value;
+  const customFeeVal = document.getElementById('stu-c1-custom-fee').value.trim();
+
+  const obj = {
+    id: id || uid('stu'),
+    name,
+    classId,
+    joinDate: document.getElementById('stu-join-date').value || todayISO(),
+    contact: document.getElementById('stu-contact').value.trim(),
+    ratePerSession: Number(document.getElementById('stu-rate').value) || 100000,
+    priorSessions: Number(document.getElementById('stu-prior').value) || 0,
+    isCycle1: document.getElementById('stu-is-cycle1').checked,
+    cycle1Target: Number(document.getElementById('stu-c1-target').value) || 8,
+    cycle1CustomFee: customFeeVal ? Number(customFeeVal) : null,
+    note: document.getElementById('stu-note').value.trim()
+  };
+
+  if (id) {
+    const idx = DB.students.findIndex(x => x.id === id);
+    if (idx !== -1) DB.students[idx] = obj;
+  } else {
+    DB.students.push(obj);
+  }
+  closeModal('modal-student');
+  saveDB();
+  onChangeAttClassOrDate();
+  showToast('Đã lưu thông tin học sinh!');
+}
+
+function openBulkStudentModal() {
+  populateClassSelects();
+  document.getElementById('bulk-stu-date').value = todayISO();
+  document.getElementById('bulk-stu-lines').value = '';
+  openModal('modal-bulk-stu');
+}
+
+function saveBulkStudents() {
+  const cid = document.getElementById('bulk-stu-class').value;
+  const joinDate = document.getElementById('bulk-stu-date').value || todayISO();
+  const lines = document.getElementById('bulk-stu-lines').value.split('\n').map(x => x.trim()).filter(Boolean);
+  if (!cid || lines.length === 0) return alert('Vui lòng nhập ít nhất 1 tên học sinh!');
+  const cls = getClassById(cid);
+  lines.forEach(name => {
+    DB.students.push({
+      id: uid('stu'),
+      name,
+      classId: cid,
+      joinDate,
+      contact: '',
+      ratePerSession: cls.defaultRate || 100000,
+      priorSessions: 0,
+      isCycle1: true,
+      cycle1Target: cls.stdCycle || 8,
+      cycle1CustomFee: null,
+      note: ''
+    });
+  });
+  closeModal('modal-bulk-stu');
+  saveDB();
+  onChangeAttClassOrDate();
+  showToast(`Đã thêm nhanh ${lines.length} học sinh vào ${cls.name}!`);
+}
+
+function deleteStudent(stuId) {
+  const s = DB.students.find(x => x.id === stuId);
+  if (!s || !confirm(`Xóa học sinh "${s.name}" cùng lịch sử điểm danh của bạn này?`)) return;
+  DB.students = DB.students.filter(x => x.id !== stuId);
+  DB.payments = DB.payments.filter(p => p.studentId !== stuId);
+  DB.attendance.forEach(a => { if (a.records) delete a.records[stuId]; });
+  saveDB();
+  onChangeAttClassOrDate();
+}
+
+function renderTuitionTable() {
+  const cid = document.getElementById('tui-class-filter').value;
+  const stFilter = document.getElementById('tui-status-filter').value;
+  const box = document.getElementById('tuition-table-box');
+
+  let rows = DB.students.map(stu => ({ stu, st: computeStudentStats(stu) }));
+  if (cid && cid !== 'all') rows = rows.filter(r => r.stu.classId === cid);
+  if (stFilter === 'due') rows = rows.filter(r => r.st.isDue);
+  if (stFilter === 'soon') rows = rows.filter(r => r.st.isSoon);
+  if (stFilter === 'cycle1') rows = rows.filter(r => r.stu.isCycle1);
+
+  if (rows.length === 0) {
+    box.innerHTML = `<div class="empty-box">Không có học sinh nào khớp với bộ lọc hiện tại.</div>`;
+  } else {
+    box.innerHTML = `<div class="table-wrap"><table class="data-tbl">
+      <thead>
+        <tr>
+          <th>Họ và tên HS</th>
+          <th>Lớp</th>
+          <th>Giai đoạn tính phí</th>
+          <th>Tiến độ buổi kì này</th>
+          <th>Mức thu dự kiến</th>
+          <th>Thao tác quản lí</th>
+        </tr>
+      </thead>
+      <tbody>` + rows.map(({ stu, st }) => {
+        const pct = Math.min(100, Math.round((st.currentSessions / st.targetSessions) * 100));
+        const barColor = st.isDue ? '#ef4444' : (st.isSoon ? '#f59e0b' : '#10b981');
+        return `<tr>
+          <td>
+            <strong style="cursor:pointer; color:#1e40af;" onclick="openStudentDetail('${stu.id}')">${stu.name}</strong>
+            <div style="font-size:12px; color:var(--muted);">Vào học: ${fmtDateVN(stu.joinDate)}${stu.contact ? ` • ${stu.contact}` : ''}</div>
+          </td>
+          <td>${st.cls.name}</td>
+          <td>
+            ${stu.isCycle1
+              ? `<span class="pill pill-c1">🟣 Đợt 1 (Mốc ${st.targetSessions}b${stu.cycle1CustomFee ? ' • Giá riêng' : ''})</span>`
+              : `<span class="pill pill-std">🔵 Đợt ${st.cycleNum} (Đều ${st.stdCycle}b)</span>`}
+          </td>
+          <td>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <strong>${st.currentSessions} / ${st.targetSessions} buổi</strong>
+              ${st.isDue ? '<span class="pill pill-due">Báo nộp!</span>' : (st.isSoon ? '<span class="pill pill-soon">Sắp đủ</span>' : '')}
+            </div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${pct}%; background:${barColor};"></div></div>
+            <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">Tổng tích lũy: ${st.totalBillableEver} buổi (Đã đóng: ${st.totalSettled}b)</div>
+          </td>
+          <td>
+            <strong style="color:${st.isDue ? '#b91c1c' : '#0f172a'};">${fmtMoney(st.expectedFee)}</strong>
+            <div style="font-size:11.5px; color:var(--muted);">${stu.isCycle1 && stu.cycle1CustomFee ? 'Mức riêng tháng đầu' : `${fmtMoney(st.rate)}/buổi`}</div>
+          </td>
+          <td>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button class="btn btn-emerald btn-sm" onclick="openPayModal('${stu.id}')">💸 Thu tiền</button>
+              <button class="btn btn-soft btn-sm" onclick="copyZaloTuitionReminder('${stu.id}')">💬 Nhắc Zalo</button>
+              <button class="btn btn-ghost btn-sm" onclick="openStudentDetail('${stu.id}')">👁️ Chi tiết</button>
+              <button class="btn btn-ghost btn-sm" onclick="openEditStudentModal('${stu.id}')">✏️</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteStudent('${stu.id}')">🗑️</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('') + `</tbody></table></div>`;
+  }
+
+  // Render payment history
+  const payBox = document.getElementById('payment-history-box');
+  const sortedPays = [...DB.payments].sort((a, b) => b.date.localeCompare(a.date));
+  if (sortedPays.length === 0) {
+    payBox.innerHTML = `<div class="empty-box">Chưa có biên lai thu học phí nào.</div>`;
+  } else {
+    payBox.innerHTML = `<div class="table-wrap"><table class="data-tbl">
+      <thead><tr><th>Ngày thu</th><th>Học sinh</th><th>Lớp</th><th>Đợt</th><th>Số buổi chốt</th><th>Số tiền thực thu</th><th>Ghi chú</th><th>Hoàn tác</th></tr></thead>
+      <tbody>` + sortedPays.map(p => {
+        const s = DB.students.find(x => x.id === p.studentId);
+        const clsName = s ? getClassById(s.classId).name : '';
+        return `<tr>
+          <td>${fmtDateVN(p.date)}</td>
+          <td><strong>${s ? s.name : '(Đã xóa)'}</strong></td>
+          <td>${clsName}</td>
+          <td>Đợt ${p.cycleNum || 1}</td>
+          <td>${p.sessionsPaid} buổi</td>
+          <td><strong style="color:#059669;">${fmtMoney(p.amount)}</strong></td>
+          <td style="font-size:13px; color:var(--muted);">${p.note || ''}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="undoPayment('${p.id}')" title="Hủy biên lai này nếu ghi nhầm">↩️ Hủy</button></td>
+        </tr>`;
+      }).join('') + `</tbody></table></div>`;
+  }
+}
+
+// THU HỌC PHÍ 1 BẠN
+let activePayStu = null;
+function openPayModal(stuId) {
+  const stu = DB.students.find(x => x.id === stuId);
+  if (!stu) return;
+  activePayStu = stu;
+  const st = computeStudentStats(stu);
+  document.getElementById('pay-stu-id').value = stu.id;
+
+  const defaultSessionsToSettle = stu.isCycle1
+    ? (st.currentSessions > 0 ? st.currentSessions : st.targetSessions)
+    : st.targetSessions;
+
+  document.getElementById('pay-sessions').value = defaultSessionsToSettle;
+  const suggestedMoney = (stu.isCycle1 && stu.cycle1CustomFee)
+    ? stu.cycle1CustomFee
+    : defaultSessionsToSettle * st.rate;
+
+  document.getElementById('pay-amount').value = suggestedMoney;
+  document.getElementById('pay-date').value = todayISO();
+  document.getElementById('pay-note').value = stu.isCycle1
+    ? `Thu học phí Đợt 1 (${defaultSessionsToSettle} buổi đầu)`
+    : `Thu học phí Đợt ${st.cycleNum} (Chu kì ${defaultSessionsToSettle} buổi)`;
+  document.getElementById('pay-switch-std').checked = true;
+
+  document.getElementById('pay-stu-summary').innerHTML = `
+    <strong>Học sinh:</strong> ${stu.name} (${st.cls.name}) &nbsp;|&nbsp; <strong>Đang ở:</strong> ${stu.isCycle1 ? 'Đợt 1 (Tháng đầu linh hoạt)' : 'Đợt ' + st.cycleNum + ' (Chu kì đều 8 buổi)'}<br>
+    <strong>Số buổi chưa thanh toán hiện tại:</strong> ${st.currentSessions} buổi ${st.unpaidDates.length ? `<em>(Các ngày: ${st.unpaidDates.join(', ')})</em>` : ''}
+  `;
+  openModal('modal-pay');
+}
+
+function recalcPayModalAmount() {
+  if (!activePayStu) return;
+  if (activePayStu.isCycle1 && activePayStu.cycle1CustomFee) return;
+  const st = computeStudentStats(activePayStu);
+  const n = Number(document.getElementById('pay-sessions').value) || 0;
+  document.getElementById('pay-amount').value = n * st.rate;
+}
+
+function confirmSinglePayment() {
+  const stuId = document.getElementById('pay-stu-id').value;
+  const stu = DB.students.find(x => x.id === stuId);
+  if (!stu) return;
+  const st = computeStudentStats(stu);
+  const sessionsPaid = Number(document.getElementById('pay-sessions').value) || 0;
+  const amount = Number(document.getElementById('pay-amount').value) || 0;
+  if (sessionsPaid <= 0) return alert('Số buổi thanh toán phải lớn hơn 0!');
+
+  DB.payments.push({
+    id: uid('pay'),
+    studentId: stu.id,
+    date: document.getElementById('pay-date').value || todayISO(),
+    cycleNum: st.cycleNum,
+    sessionsPaid,
+    amount,
+    note: document.getElementById('pay-note').value.trim()
+  });
+
+  if (document.getElementById('pay-switch-std').checked) {
+    stu.isCycle1 = false;
+    stu.cycle1CustomFee = null;
+  }
+
+  closeModal('modal-pay');
+  saveDB();
+  showToast(`Đã ghi nhận thu ${fmtMoney(amount)} của ${stu.name}!`);
+}
+
+function undoPayment(payId) {
+  if (!confirm('Hủy biên lai thu tiền này? Số buổi của học sinh sẽ được cộng trả lại vào kì hiện tại.')) return;
+  DB.payments = DB.payments.filter(p => p.id !== payId);
+  saveDB();
+}
+
+// CHỐT THÁNG ĐẦU ĐỒNG BỘ CẢ LỚP SANG 0/8 BUỔI
+function openBatchSyncModal() {
+  populateClassSelects();
+  renderBatchSyncRows();
+  openModal('modal-batch-sync');
+}
+
+function renderBatchSyncRows() {
+  const cid = document.getElementById('batch-sync-class').value;
+  const wrap = document.getElementById('batch-sync-table-wrap');
+  const students = DB.students.filter(s => s.classId === cid);
+  if (students.length === 0) {
+    wrap.innerHTML = `<div class="empty-box">Lớp này chưa có học sinh nào.</div>`;
+    return;
+  }
+  wrap.innerHTML = `<div class="table-wrap"><table class="data-tbl">
+    <thead>
+      <tr>
+        <th><input type="checkbox" checked onchange="document.querySelectorAll('.bs-chk').forEach(c=>c.checked=this.checked)"> Chọn</th>
+        <th>Học sinh</th>
+        <th>Số buổi thực học chưa thu</th>
+        <th>Số tiền thu Tháng đầu (Sửa tùy ý từng bạn)</th>
+        <th>Ghi chú</th>
+      </tr>
+    </thead>
+    <tbody>` + students.map(s => {
+      const st = computeStudentStats(s);
+      const fee = (s.isCycle1 && s.cycle1CustomFee) ? s.cycle1CustomFee : (st.currentSessions * st.rate);
+      return `<tr>
+        <td><input type="checkbox" class="bs-chk" data-stuid="${s.id}" ${st.currentSessions > 0 ? 'checked' : ''}></td>
+        <td><strong>${s.name}</strong><div style="font-size:12px;color:var(--muted);">Vào: ${fmtDateVN(s.joinDate)}</div></td>
+        <td><input type="number" class="inp bs-sess" id="bs-sess-${s.id}" value="${st.currentSessions}" min="0" style="width:90px;"> buổi</td>
+        <td><input type="number" class="inp bs-amt" id="bs-amt-${s.id}" value="${fee}" step="10000" style="width:155px;"></td>
+        <td><input type="text" class="inp" id="bs-note-${s.id}" value="Chốt đợt đầu đồng bộ lớp (${st.currentSessions} buổi)" style="font-size:13px;"></td>
+      </tr>`;
+    }).join('') + `</tbody></table></div>`;
+}
+
+function confirmBatchSync() {
+  const checks = [...document.querySelectorAll('.bs-chk:checked')];
+  if (checks.length === 0) return alert('Vui lòng tick chọn ít nhất 1 học sinh để chốt!');
+  let count = 0;
+  checks.forEach(chk => {
+    const stuId = chk.dataset.stuid;
+    const stu = DB.students.find(x => x.id === stuId);
+    if (!stu) return;
+    const st = computeStudentStats(stu);
+    const sess = Number(document.getElementById(`bs-sess-${stuId}`).value) || 0;
+    const amt = Number(document.getElementById(`bs-amt-${stuId}`).value) || 0;
+    const note = document.getElementById(`bs-note-${stuId}`).value.trim();
+    if (sess > 0 || amt > 0) {
+      DB.payments.push({
+        id: uid('pay'),
+        studentId: stu.id,
+        date: todayISO(),
+        cycleNum: st.cycleNum,
+        sessionsPaid: sess,
+        amount: amt,
+        note
+      });
+    }
+    // Switch everyone selected to uniform 8-session cycle!
+    stu.isCycle1 = false;
+    stu.cycle1CustomFee = null;
+    count++;
+  });
+  closeModal('modal-batch-sync');
+  saveDB();
+  showToast(`Đã chốt tháng đầu cho ${count} bạn & đồng bộ sang chu kì đều 8 buổi!`);
+}
+
+// TIN NHẮN ZALO BÁO HỌC PHÍ LỊCH SỰ XƯNG "CÔ"
+function buildZaloTuitionMessage(stuId) {
+  const stu = DB.students.find(x => x.id === stuId);
+  if (!stu) return '';
+  const st = computeStudentStats(stu);
+  const datesStr = st.unpaidDates.length > 0 ? `\n- Các ngày ${stu.name} đã học: ${st.unpaidDates.join(', ')}.` : '';
+  const cycleDesc = stu.isCycle1
+    ? `đợt đầu tiên (${st.currentSessions} buổi)`
+    : `chu kì ${st.targetSessions} buổi (Đợt ${st.cycleNum})`;
+  return `Dạ cô chào phụ huynh em ${stu.name} ạ! 🌸\nCô xin gửi thông báo tổng kết số buổi học môn KHTN (${st.cls.name}) của ${stu.name} trong ${cycleDesc}:${datesStr}\n- Tổng số buổi trong kì: ${st.currentSessions} buổi.\n- Học phí kì này của em là: ${fmtMoney(st.expectedFee)}.\nPhụ huynh xem giúp cô, khi nào tiện phụ huynh gửi học phí cho em nhé ạ. Cô cảm ơn gia đình nhiều ạ!`;
+}
+
+function copyZaloTuitionReminder(stuId) {
+  const msg = buildZaloTuitionMessage(stuId);
+  if (msg) copyText(msg, 'Đã sao chép tin nhắn báo học phí gửi Zalo phụ huynh!');
+}
+
+function openStudentDetail(stuId) {
+  const stu = DB.students.find(x => x.id === stuId);
+  if (!stu) return;
+  const st = computeStudentStats(stu);
+  document.getElementById('detail-stu-title').innerText = `👁️ Hồ sơ học sinh: ${stu.name} (${st.cls.name})`;
+  const msg = buildZaloTuitionMessage(stuId);
+  const statusMap = {
+    present: '✅ Có mặt (+1 buổi)',
+    makeup: '🔁 Học bù (+1 buổi)',
+    excused: '📩 Nghỉ có phép (0 buổi)',
+    unexcused: '⚠️ Nghỉ không phép'
+  };
+
+  document.getElementById('detail-stu-body').innerHTML = `
+    <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:14px; margin-bottom:16px; line-height:1.6;">
+      <strong>Họ tên:</strong> ${stu.name} &nbsp;|&nbsp; <strong>Lớp:</strong> ${st.cls.name} &nbsp;|&nbsp; <strong>Ngày vào:</strong> ${fmtDateVN(stu.joinDate)}<br>
+      <strong>Số buổi kì hiện tại:</strong> <strong style="color:#1d4ed8;">${st.currentSessions} / ${st.targetSessions} buổi</strong> &nbsp;|&nbsp; <strong>Học phí dự kiến:</strong> <strong style="color:#b91c1c;">${fmtMoney(st.expectedFee)}</strong>
+      ${stu.note ? `<br><strong>Ghi chú:</strong> ${stu.note}` : ''}
+    </div>
+
+    <h4 style="margin-bottom:8px; color:#1e3a8a;">💬 Mẫu tin nhắn báo học phí gửi Zalo phụ huynh:</h4>
+    <textarea class="inp" rows="5" id="detail-zalo-txt" style="margin-bottom:8px; font-size:13.5px;">${msg}</textarea>
+    <button class="btn btn-soft btn-sm" style="margin-bottom:18px;" onclick="copyText(document.getElementById('detail-zalo-txt').value, 'Đã sao chép tin nhắn Zalo!')">📋 Sao chép tin nhắn này</button>
+
+    <h4 style="margin-bottom:8px; color:#1e3a8a;">📅 Lịch sử từng buổi điểm danh (${st.logs.length} buổi):</h4>
+    ${st.logs.length === 0 ? `<div class="empty-box">Chưa có dữ liệu điểm danh theo ngày.</div>` : `
+      <div class="table-wrap"><table class="data-tbl">
+        <thead><tr><th>Ngày</th><th>Bài học</th><th>Trạng thái</th><th>Tính buổi</th><th>Nhận xét</th></tr></thead>
+        <tbody>${[...st.logs].reverse().map(l => `
+          <tr>
+            <td><strong>${fmtDateVN(l.date)}</strong></td>
+            <td>${l.topic || ''}</td>
+            <td>${statusMap[l.status] || l.status}</td>
+            <td>${l.billable ? '<strong>+1</strong>' : '0'}</td>
+            <td>${l.note || ''}</td>
+          </tr>`).join('')}</tbody>
+      </table></div>
+    `}
+  `;
+  openModal('modal-stu-detail');
+}
+
+// =============================================================================
+// TAB 5: KHO HỌC LIỆU TẬP TRUNG (LỚP / CHỦ ĐỀ / BUỔI HỌC + MÃ QR)
+// =============================================================================
+function jumpToMaterialsGrade(grade) {
+  goTabByIndex(4);
+  document.getElementById('mat-grade-filter').value = grade || 'all';
+  renderMaterials();
+}
+
+function renderMaterials() {
+  const gFilter = document.getElementById('mat-grade-filter').value;
+  const tFilter = document.getElementById('mat-type-filter').value;
+  const kw = document.getElementById('mat-search-inp').value.trim().toLowerCase();
+
+  let all = [...BUILTIN_MATERIALS, ...(DB.customMaterials || [])];
+  if (gFilter !== 'all') all = all.filter(m => m.grade === gFilter);
+  if (tFilter !== 'all') all = all.filter(m => m.type === tFilter);
+  if (kw) {
+    all = all.filter(m =>
+      (m.title + ' ' + m.topic + ' ' + m.desc + ' ' + m.session).toLowerCase().includes(kw)
+    );
+  }
+
+  const container = document.getElementById('materials-container');
+  if (all.length === 0) {
+    container.innerHTML = `<div class="empty-box">Không tìm thấy học liệu phù hợp với bộ lọc.</div>`;
+    return;
+  }
+
+  // Group by topic
+  const groups = {};
+  all.forEach(m => {
+    if (!groups[m.topic]) groups[m.topic] = [];
+    groups[m.topic].push(m);
+  });
+
+  const typeMeta = {
+    lesson: { cls: 'type-lesson', lbl: '🖥️ Web Bài giảng', btn: '🚀 Mở Bài giảng' },
+    game:   { cls: 'type-game',   lbl: '🎮 Bài tập Online', btn: '🎮 Mở Trò chơi' },
+    exam:   { cls: 'type-exam',   lbl: '📄 Đề / Phiếu in giấy (.docx)', btn: '📥 Tải file Word' },
+    key:    { cls: 'type-key',    lbl: '🔑 Đáp án chấm (.docx)', btn: '📥 Tải Đáp án' }
+  };
+
+  container.innerHTML = Object.entries(groups).map(([topicName, items]) => `
+    <div class="res-topic-group">
+      <div class="res-topic-hdr">
+        <span>📂 ${topicName}</span>
+        <span style="font-size:12.5px; color:#475569; font-weight:700;">${items.length} học liệu</span>
+      </div>
+      <div class="res-grid">
+        ${items.map(item => {
+          const tm = typeMeta[item.type] || typeMeta.lesson;
+          const isCustom = String(item.id).startsWith('cmat-');
+          return `<div class="res-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="res-type-tag ${tm.cls}">${tm.lbl}</span>
+                <span style="font-size:12px; font-weight:800; color:#475569;">${item.session || ''}</span>
+              </div>
+              <div class="res-title">${item.title}</div>
+              <div class="res-desc">${item.desc || ''}</div>
+            </div>
+            <div style="display:flex; gap:7px; flex-wrap:wrap; padding-top:8px; border-top:1px dashed #e2e8f0;">
+              <a href="${item.url}" target="_blank" class="btn btn-primary btn-sm">${tm.btn}</a>
+              <button type="button" class="btn btn-soft btn-sm" onclick="showQRModal('${item.title.replace(/'/g, "\\'")}', '${item.url}')">📱 Mã QR</button>
+              ${item.zaloMsg
+                ? `<button type="button" class="btn btn-purple btn-sm" onclick="copyZaloMat('${item.id}')">💬 Copy giao BTVN</button>`
+                : `<button type="button" class="btn btn-ghost btn-sm" onclick="copyText('${item.url}', 'Đã sao chép đường dẫn học liệu!')">📋 Copy Link</button>`}
+              ${isCustom ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteCustomMaterial('${item.id}')">🗑️</button>` : ''}
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function copyZaloMat(matId) {
+  const m = [...BUILTIN_MATERIALS, ...(DB.customMaterials || [])].find(x => x.id === matId);
+  if (m && m.zaloMsg) copyText(m.zaloMsg, 'Đã sao chép tin nhắn giao BTVN gửi nhóm Zalo!');
+}
+
+function showQRModal(title, url) {
+  document.getElementById('qr-title').innerText = title;
+  document.getElementById('qr-url').innerText = url;
+  const box = document.getElementById('qr-box');
+  box.innerHTML = '';
+  if (window.QRCode) {
+    new window.QRCode(box, { text: url, width: 230, height: 230, correctLevel: window.QRCode.CorrectLevel.M });
+  } else {
+    box.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=230x230&data=${encodeURIComponent(url)}" width="230" height="230" alt="QR">`;
+  }
+  openModal('modal-qr');
+}
+
+function openMaterialModal() {
+  document.getElementById('m-topic').value = '';
+  document.getElementById('m-session').value = '';
+  document.getElementById('m-title').value = '';
+  document.getElementById('m-url').value = '';
+  document.getElementById('m-desc').value = '';
+  openModal('modal-material');
+}
+
+function saveCustomMaterial() {
+  const topic = document.getElementById('m-topic').value.trim();
+  const title = document.getElementById('m-title').value.trim();
+  const url = document.getElementById('m-url').value.trim();
+  if (!topic || !title || !url) return alert('Vui lòng nhập Chủ đề, Tên học liệu và Đường dẫn URL!');
+  if (!DB.customMaterials) DB.customMaterials = [];
+  DB.customMaterials.push({
+    id: uid('cmat'),
+    grade: document.getElementById('m-grade').value,
+    type: document.getElementById('m-type').value,
+    topic,
+    session: document.getElementById('m-session').value.trim(),
+    title,
+    url,
+    desc: document.getElementById('m-desc').value.trim()
+  });
+  closeModal('modal-material');
+  saveDB();
+  showToast('Đã thêm học liệu mới vào Kho!');
+}
+
+function deleteCustomMaterial(id) {
+  if (!confirm('Xóa học liệu tự thêm này?')) return;
+  DB.customMaterials = (DB.customMaterials || []).filter(m => m.id !== id);
+  saveDB();
+}
+
+// =============================================================================
+// SAO LƯU, ĐỒNG BỘ MÁY TÍNH <-> TABLET & XUẤT EXCEL (.CSV UTF-8 BOM)
+// =============================================================================
+function downloadBackupJSON() {
+  const blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Sao_Luu_Quan_Li_Day_Them_${todayISO()}.json`;
+  a.click();
+  showToast('Đã tải tệp sao lưu .json!');
+}
+
+function importBackupJSON(inp) {
+  const f = inp.files && inp.files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (!parsed.classes || !parsed.students) throw new Error('Invalid');
+      DB = { ...defaultState(), ...parsed };
+      populateClassSelects();
+      saveDB();
+      onChangeAttClassOrDate();
+      closeModal('modal-sync');
+      showToast('Đã khôi phục toàn bộ dữ liệu thành công!');
+    } catch (e) {
+      alert('Tệp sao lưu không hợp lệ!');
+    }
+  };
+  rd.readAsText(f);
+  inp.value = '';
+}
+
+function copySyncCode() {
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(DB))));
+  document.getElementById('sync-code-box').value = encoded;
+  copyText(encoded, 'Đã sao chép Mã đồng bộ! Cô có thể gửi qua Zalo để dán sang máy tính bảng.');
+}
+
+function applySyncCode() {
+  const raw = document.getElementById('sync-code-box').value.trim();
+  if (!raw) return alert('Vui lòng dán mã đồng bộ vào ô trống trước!');
+  try {
+    const json = decodeURIComponent(escape(atob(raw)));
+    const parsed = JSON.parse(json);
+    if (!parsed.classes || !parsed.students) throw new Error('Invalid');
+    DB = { ...defaultState(), ...parsed };
+    populateClassSelects();
+    saveDB();
+    onChangeAttClassOrDate();
+    closeModal('modal-sync');
+    showToast('Đã đồng bộ dữ liệu từ mã thành công!');
+  } catch (e) {
+    alert('Mã đồng bộ không đúng hoặc bị cắt thiếu kí tự!');
+  }
+}
+
+function exportExcelCSV() {
+  const headers = ['Họ và tên HS', 'Lớp', 'Ngày vào học', 'Liên hệ PH', 'Giai đoạn', 'Số buổi kì hiện tại', 'Mốc báo thu', 'Trạng thái học phí', 'Học phí dự kiến (VNĐ)', 'Tổng buổi đã học', 'Tổng buổi đã đóng', 'Ghi chú'];
+  const rows = DB.students.map(s => {
+    const st = computeStudentStats(s);
+    const statusTxt = st.isDue ? 'ĐẾN KÌ NỘP' : (st.isSoon ? 'Sắp đến kì (còn 1b)' : 'Đang học');
+    return [
+      s.name,
+      st.cls.name,
+      fmtDateVN(s.joinDate),
+      s.contact || '',
+      s.isCycle1 ? 'Đợt 1 (Tháng đầu)' : `Đợt ${st.cycleNum} (Đều 8b)`,
+      st.currentSessions,
+      st.targetSessions,
+      statusTxt,
+      st.expectedFee,
+      st.totalBillableEver,
+      st.totalSettled,
+      s.note || ''
+    ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+  });
+  const csv = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Bang_Theo_Doi_Day_Them_${todayISO()}.csv`;
+  a.click();
+  showToast('Đã xuất bảng tổng hợp mở bằng Excel!');
+}
+
+function resetAllDataConfirm() {
+  if (!confirm('Cô có chắc muốn xóa trắng toàn bộ danh sách học sinh, điểm danh và học phí để nhập mới từ đầu không? (Kho học liệu vẫn giữ nguyên)')) return;
+  DB = defaultState();
+  populateClassSelects();
+  saveDB();
+  onChangeAttClassOrDate();
+  closeModal('modal-sync');
+  showToast('Đã làm mới dữ liệu về ban đầu!');
+}
+
+// NẠP DỮ LIỆU MẪU MINH HỌA THÁNG ĐẦU VÀO TRƯỚC / VÀO SAU
+function loadDemoData() {
+  const nowDow = new Date().getDay();
+  DB.schedules = [
+    { id: uid('sl'), dow: nowDow, time: '18:00 - 19:30', classId: 'cls-8', note: 'Trình chiếu TV' },
+    { id: uid('sl'), dow: (nowDow + 2) % 7, time: '17:30 - 19:00', classId: 'cls-7', note: 'Kèm sát từng bước' },
+    { id: uid('sl'), dow: (nowDow + 4) % 7, time: '18:00 - 19:30', classId: 'cls-8', note: 'Luyện bài tập tổng hợp' }
+  ];
+  DB.students = [
+    { id: 'stu-demo-1', name: 'Nguyễn Hoàng Nam (Vào đầu tháng)', classId: 'cls-8', joinDate: '2026-11-01', contact: 'Mẹ Nam', ratePerSession: 100000, priorSessions: 8, isCycle1: true, cycle1Target: 8, cycle1CustomFee: null, note: 'Học từ buổi 1, đã đủ 8 buổi' },
+    { id: 'stu-demo-2', name: 'Trần Bảo Ngọc (Vào sau 3 buổi)', classId: 'cls-8', joinDate: '2026-11-12', contact: 'Mẹ Ngọc', ratePerSession: 100000, priorSessions: 5, isCycle1: true, cycle1Target: 5, cycle1CustomFee: 450000, note: 'Tháng đầu học 5 buổi chốt thu riêng 450k, tháng sau tính đều 8 buổi' },
+    { id: 'stu-demo-3', name: 'Lê Minh Khôi', classId: 'cls-8', joinDate: '2026-11-05', contact: 'Bố Khôi', ratePerSession: 100000, priorSessions: 7, isCycle1: false, cycle1Target: 8, cycle1CustomFee: null, note: 'Còn 1 buổi nữa đủ kì 8 buổi' },
+    { id: 'stu-demo-4', name: 'Phạm Gia Hân', classId: 'cls-7', joinDate: '2026-11-20', contact: 'Mẹ Hân', ratePerSession: 100000, priorSessions: 3, isCycle1: true, cycle1Target: 6, cycle1CustomFee: null, note: 'Nhóm Lớp 7 mới nhận' }
+  ];
+  saveDB();
+  onChangeAttClassOrDate();
+  showToast('Đã nạp dữ liệu mẫu! Cô có thể bấm thử Thu tiền / Chốt tháng đầu, sau đó xóa trắng trong mục Sao lưu.');
+}
+
+// =============================================================================
+// KHỞI TẠO SELECTS & GIAO DIỆN
+// =============================================================================
+function populateClassSelects() {
+  const opts = DB.classes.map(c => `<option value="${c.id}">${c.name} (Lớp ${c.grade})</option>`).join('');
+  ['att-class-sel', 'stu-class', 'bulk-stu-class', 'slot-class', 'batch-sync-class'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const prev = el.value;
+    el.innerHTML = opts;
+    if (prev && DB.classes.some(c => c.id === prev)) el.value = prev;
+  });
+
+  const filterOpts = `<option value="all">Tất cả các lớp (${DB.classes.length})</option>` + opts;
+  ['history-class-filter', 'tui-class-filter'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const prev = el.value;
+    el.innerHTML = filterOpts;
+    if (prev) el.value = prev;
+  });
+}
+
+function refreshAllViews() {
+  renderOverview();
+  renderScheduleAndClasses();
+  renderAttendanceHistory();
+  renderTuitionTable();
+  renderMaterials();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('att-date-inp').value = todayISO();
+  populateClassSelects();
+  onChangeAttClassOrDate();
+  refreshAllViews();
+});
+</script>
+</body>
+</html>
