@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHTN 7 - Chương V (Buổi 1): Bài 15 Ánh Sáng & Bài 16 Phản Xạ Ánh Sáng (Trọng Tâm Vẽ Hình)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<style>
+  :root {
+    --primary: #d97706;
+    --primary-dark: #b45309;
+    --indigo: #4f46e5;
+    --success: #10b981;
+    --danger: #ef4444;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --z: 1;
+    --spot-z: 1.35;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
+  body { background-color: #fffbeb; color: var(--text); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+  sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+  sup { top: -0.45em; }
+  sub { bottom: -0.25em; }
+
+  .sticky-top-shell { position: sticky; top: 0; z-index: 900; background: #ffffff; box-shadow: 0 4px 16px rgba(15,23,42,0.1); }
+  header { background: linear-gradient(135deg, #78350f 0%, #d97706 58%, #f59e0b 100%); color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .logo-title h1 { font-size: 19.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .logo-title p { font-size: 12.5px; opacity: 0.95; margin-top: 2px; }
+
+  .zoom-bar { display: inline-flex; align-items: center; gap: 6px; background: rgba(15,23,42,0.28); border: 1.5px solid rgba(255,255,255,0.42); padding: 5px 10px; border-radius: 999px; }
+  .zoom-label { font-size: 12.5px; font-weight: 700; color: #fef3c7; white-space: nowrap; }
+  .zoom-btn { background: #ffffff; color: #78350f; border: none; border-radius: 8px; padding: 4px 11px; font-size: 13.5px; font-weight: 900; cursor: pointer; touch-action: manipulation; }
+  .zoom-val { background: transparent; color: #fef08a; border: 1px dashed rgba(254,240,138,0.7); border-radius: 8px; padding: 3px 9px; font-size: 13px; font-weight: 800; cursor: pointer; min-width: 50px; text-align: center; }
+
+  nav.tab-bar { background: #ffffff; border-bottom: 2px solid var(--border); display: flex; overflow-x: auto; padding: 0 14px; }
+  .nav-tab { padding: 12px 15px; font-size: 14px; font-weight: 700; color: var(--muted); border: none; background: transparent; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; }
+  .nav-tab:hover { color: var(--primary-dark); background: #fffbeb; }
+  .nav-tab.active { color: var(--primary-dark); border-bottom-color: var(--primary); background: #fef3c7; }
+
+  main { flex: 1; max-width: min(100%, calc(1220px * var(--z, 1))); width: 100%; margin: 0 auto; padding: 22px 18px 80px; font-size: calc(16px * var(--z, 1)); }
+  .section-view { display: none; animation: fadeIn 0.25s ease; }
+  .section-view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card { background: white; border-radius: 20px; padding: 26px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); border: 1px solid var(--border); margin-bottom: 24px; overflow-wrap: break-word; }
+  .section-header { margin-bottom: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+  .section-header h2 { font-size: calc(22.5px * var(--z, 1)); font-weight: 800; color: #92400e; display: flex; align-items: center; gap: 10px; line-height: 1.35; }
+  .section-header p { font-size: calc(14.5px * var(--z, 1)); color: var(--muted); margin-top: 4px; }
+
+  .btn-reset { background: #fff1f2; color: #be123c; border: 1.5px solid #fda4af; padding: 8px 15px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .btn-spotlight { background: #eef2ff; color: #3730a3; border: 1.5px solid #c7d2fe; padding: 6px 12px; border-radius: 9px; font-size: 13px !important; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .block-top-actions { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+
+  #spotlight-modal { display: none; position: fixed; inset: 0; z-index: 9600; background: rgba(15,23,42,0.85); backdrop-filter: blur(4px); padding: 14px; align-items: center; justify-content: center; }
+  #spotlight-modal.open { display: flex; }
+  .spotlight-sheet { background: #ffffff; width: 96vw; max-width: 1360px; max-height: 93vh; border-radius: 22px; box-shadow: 0 25px 60px rgba(0,0,0,0.45); display: flex; flex-direction: column; overflow: hidden; border: 2px solid #fcd34d; }
+  .spotlight-bar { background: linear-gradient(135deg, #78350f, #d97706); color: white; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .spotlight-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .spot-btn { background: rgba(255,255,255,0.18); color: white; border: 1.5px solid rgba(255,255,255,0.4); padding: 7px 14px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .spot-btn.hint-ctl { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+  .spot-btn.primary { background: #fde047; color: #0f172a; border-color: #facc15; }
+  .spot-btn.close { background: #ef4444; color: white; border-color: #f87171; }
+  .spotlight-body { padding: 28px 30px; overflow-y: auto; flex: 1; --z: var(--spot-z, 1.35); font-size: calc(16px * var(--z, 1.35)); overflow-wrap: break-word; }
+  .spotlight-body .ex-card, .spotlight-body .theory-box, .spotlight-body .law-hero, .spotlight-body .sim-panel { margin: 0; box-shadow: none; }
+
+  .theory-box { background: #f8fafc; border-left: 5px solid var(--primary); border-radius: 0 16px 16px 0; padding: 16px 20px; margin-bottom: 18px; font-size: calc(16px * var(--z, 1)); line-height: 1.68; }
+  .theory-box h3 { color: #92400e; font-size: calc(18.5px * var(--z, 1)); margin-bottom: 8px; }
+
+  .law-hero { background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%); border: 2.5px solid #f59e0b; border-radius: 20px; padding: 22px 24px; margin: 18px 0; font-size: calc(16.5px * var(--z, 1)); line-height: 1.7; }
+  .law-hero h3 { color: #92400e; font-size: calc(19.5px * var(--z, 1)); margin-bottom: 10px; }
+  .law-eq { display: inline-block; background: white; border: 2.5px solid #d97706; color: #b45309; font-size: calc(24px * var(--z, 1)); font-weight: 900; padding: 8px 24px; border-radius: 999px; margin: 10px 0; }
+
+  .sim-panel { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 18px; padding: 18px; margin-bottom: 22px; }
+  .sim-btn { background: white; border: 1.5px solid #cbd5e1; padding: 8px 13px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .sim-btn.play { background: linear-gradient(135deg, #d97706, #ea580c); color: white; border: none; }
+
+  .compare-2col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 16px; margin: 16px 0; }
+  .compare-box { border-radius: 16px; padding: 18px; border: 2px solid; font-size: calc(15.5px * var(--z, 1)); line-height: 1.65; }
+
+  .draw-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; align-items: center; margin: 12px 0; }
+  .svg-frame { background: white; border: 2px solid #cbd5e1; border-radius: 14px; padding: 10px; text-align: center; }
+  .svg-frame svg { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto; }
+
+  .ex-card { background: #ffffff; border: 2px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+  .ex-badge { display: inline-block; background: #fef3c7; color: #b45309; font-size: calc(12.5px * var(--z, 1)); font-weight: 800; padding: 4px 12px; border-radius: 12px; margin-bottom: 8px; }
+  .ex-card .ex-title { font-size: calc(17.5px * var(--z, 1)) !important; font-weight: 700; color: #0f172a; line-height: 1.58 !important; margin-bottom: 12px; }
+  .hint-strip { display: none; background: #fffbeb; border-left: 4px solid #f59e0b; padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: calc(15px * var(--z, 1)); color: #92400e; margin-bottom: 12px; }
+  .ex-btn-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+  .hint-btn { background: #fef3c7; color: #b45309; border: 2px solid #fcd34d; border-radius: 10px; padding: 8px 14px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .ans-toggle-btn { background: #f1f5f9; color: #334155; border: 2px solid #cbd5e1; border-radius: 10px; padding: 8px 15px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .wb-toggle-btn { background: #f5f3ff; color: #6d28d9; border: 2px solid #ddd6fe; border-radius: 10px; padding: 8px 15px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .btn-send-wb { background: #eff6ff; color: #1d4ed8; border: 2px solid #93c5fd; border-radius: 10px; padding: 8px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .solution-box { display: none; background: #f0fdf4; border-left: 5px solid #10b981; border-radius: 0 12px 12px 0; padding: 16px 20px; margin-top: 14px; font-size: calc(16px * var(--z, 1)); line-height: 1.68; }
+
+  .quiz-opt-btn { padding: 11px 14px; text-align: left; border: 2px solid #cbd5e1; border-radius: 11px; background: white; font-size: calc(15.5px * var(--z, 1)); font-weight: 600; color: #1e293b; cursor: pointer; display: flex; align-items: center; gap: 10px; line-height: 1.45; }
+  .quiz-letter { width: 28px; height: 28px; border-radius: 7px; background: #e2e8f0; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0; }
+  .quiz-exp-box { display: none; margin-top: 10px; padding: 10px 14px; border-radius: 8px; font-size: calc(14.5px * var(--z, 1)); line-height: 1.55; }
+
+  /* SMART WHITEBOARD */
+  .smart-wb-wrapper { border: 2px solid #94a3b8; background: #f8fafc; border-radius: 16px; padding: 12px; margin: 18px 0; }
+  .smart-wb-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #cbd5e1; }
+  .wb-tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .wb-title-tag { font-size: 13.5px; font-weight: 800; color: #92400e; margin-right: 6px; }
+  .wb-btn { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 700; color: #334155; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .wb-btn.active { background: #fef3c7; border-color: #d97706; color: #92400e; }
+  .wb-btn.snip-btn { background: linear-gradient(135deg, #7c3aed, #6d28d9); color: white; border-color: #6d28d9; }
+  .color-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid white; box-shadow: 0 0 0 1.5px #94a3b8; cursor: pointer; }
+  .color-dot.active { transform: scale(1.22); box-shadow: 0 0 0 2.5px #1e293b; }
+  .wb-stage { position: relative; width: 100%; height: 450px; background-color: #ffffff; background-image: linear-gradient(to right, rgba(203,213,225,0.38) 1px, transparent 1px), linear-gradient(to bottom, rgba(203,213,225,0.38) 1px, transparent 1px); background-size: 26px 26px; border-radius: 12px; border: 1.5px solid #cbd5e1; overflow: hidden; touch-action: none; }
+  .wb-stage canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; touch-action: none; }
+  .wb-bg-canvas { z-index: 1; }
+  .wb-ink-canvas { z-index: 2; cursor: crosshair; }
+
+  #snip-floating-bar { display: none; position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 9998; background: #0f172a; color: white; padding: 10px 18px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); align-items: center; gap: 12px; font-size: 14px; font-weight: 700; border: 2px solid #8b5cf6; }
+  #snip-overlay { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(15,23,42,0.25); cursor: crosshair; touch-action: none; }
+  #snip-rect { display: none; position: fixed; border: 2.5px dashed #d97706; background: rgba(245,158,11,0.14); box-shadow: 0 0 0 9999px rgba(15,23,42,0.38); pointer-events: none; z-index: 10000; }
+  .btn-submit { background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 13px 22px; border-radius: 13px; font-size: 15.5px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+</style>
+</head>
+<body>
+
+<div id="snip-floating-bar">
+  <span>✂️ Cuộn đến hình cần cắt, rồi bấm:</span>
+  <button onclick="beginSnipDragMode()" style="background:#8b5cf6; color:white; border:none; padding:6px 14px; border-radius:999px; font-weight:800; cursor:pointer;">🎯 Kéo chọn vùng cắt</button>
+  <button onclick="cancelSnipMode()" style="background:#334155; color:white; border:none; padding:6px 12px; border-radius:999px; font-weight:700; cursor:pointer;">✖ Hủy</button>
+</div>
+<div id="snip-overlay"></div>
+<div id="snip-rect"></div>
+
+<div id="spotlight-modal" onclick="if(event.target===this) closeSpotlight()">
+  <div class="spotlight-sheet">
+    <div class="spotlight-bar">
+      <div style="font-size:15.5px; font-weight:800;">🔍 CHẾ ĐỘ PHÓNG TO CHÉP BÀI &amp; QUAN SÁT HÌNH VẼ</div>
+      <div class="spotlight-controls">
+        <button type="button" class="spot-btn" onclick="changeSpotScale(-0.15)">A&minus;</button>
+        <span id="spot-scale-label" style="font-weight:900; color:#fef08a; min-width:50px; text-align:center;">135%</span>
+        <button type="button" class="spot-btn" onclick="changeSpotScale(0.15)">A+</button>
+        <button type="button" class="spot-btn hint-ctl" id="spot-hint-btn" style="display:none;" onclick="toggleSpotHint()">💡 Gợi ý</button>
+        <button type="button" class="spot-btn primary" id="spot-sol-btn" style="display:none;" onclick="toggleSpotSolution()">👁️ Lời giải &amp; Hình vẽ</button>
+        <button type="button" class="spot-btn close" onclick="closeSpotlight()">✖ Thu nhỏ</button>
+      </div>
+    </div>
+    <div class="spotlight-body" id="spotlight-body"></div>
+  </div>
+</div>
+
+<div class="sticky-top-shell">
+  <header>
+    <div class="logo-title">
+      <h1><span>☀️</span> KHTN 7 &mdash; CHƯƠNG V: ÁNH SÁNG (BUỔI 1: BÀI 15 &amp; BÀI 16)</h1>
+      <p>Bài 15: Năng lượng ánh sáng, Tia sáng, Vùng tối &bull; Bài 16: Sự phản xạ ánh sáng (TRỌNG TÂM VẼ HÌNH)</p>
+    </div>
+    <div class="zoom-bar">
+      <span class="zoom-label">🔍 Cỡ chữ:</span>
+      <button type="button" class="zoom-btn" onclick="changePageScale(-1)">A&minus;</button>
+      <button type="button" class="zoom-val" id="page-scale-label" onclick="resetPageScale()">100%</button>
+      <button type="button" class="zoom-btn" onclick="changePageScale(1)">A+</button>
+    </div>
+  </header>
+
+  <nav class="tab-bar">
+    <button class="nav-tab active" onclick="switchTab('tab-b15', this)">1. Bài 15: Tia sáng, Chùm sáng &amp; Vùng tối</button>
+    <button class="nav-tab" onclick="switchTab('tab-b16-law', this)">2. Bài 16: Định luật Phản xạ &amp; Thước đo độ ảo</button>
+    <button class="nav-tab" onclick="switchTab('tab-b16-draw', this)">3. TRỌNG TÂM: 5 Bài tập Vẽ Phản xạ (Cầm tay chỉ việc)</button>
+    <button class="nav-tab" onclick="switchTab('tab-b16-quiz', this)">4. Trắc nghiệm củng cố Bài 15 &amp; 16</button>
+    <button class="nav-tab" onclick="switchTab('tab-hw', this)" style="color:#b45309;">5. Bài tập về nhà 📤</button>
+  </nav>
+</div>
+
+<main>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 1: BÀI 15 - NĂNG LƯỢNG ÁNH SÁNG. TIA SÁNG, VÙNG TỐI                   -->
+  <!-- ========================================================================= -->
+  <section id="tab-b15" class="section-view active">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2><span>🔦</span> 1. BÀI 15: NĂNG LƯỢNG ÁNH SÁNG &bull; TIA SÁNG, CHÙM SÁNG &amp; VÙNG TỐI</h2>
+          <p>Hiểu rõ cách vẽ tia sáng có mũi tên, phân biệt 3 loại chùm sáng và cách tạo vùng tối sau vật cản</p>
+        </div>
+      </div>
+
+      <div class="theory-box zoom-block">
+        <h3>1.1. Ánh sáng là một dạng năng lượng</h3>
+        &bull; Ánh sáng là một dạng năng lượng (gọi là quang năng), có thể chuyển hóa thành các dạng năng lượng khác:<br>
+        &nbsp;&ndash; <strong>Pin mặt trời</strong> thu năng lượng ánh sáng chuyển hóa thành <strong>điện năng</strong>.<br>
+        &nbsp;&ndash; Ánh sáng Mặt Trời chiếu vào làm nóng nước trong <strong>máy nước nóng năng lượng mặt trời</strong> (chuyển thành nhiệt năng) và giúp cây xanh quang hợp.
+      </div>
+
+      <div class="theory-box zoom-block" style="background:#eff6ff; border-left-color:#2563eb;">
+        <h3 style="color:#1e40af;">1.2. Tia sáng &amp; 3 Loại chùm sáng (Chuẩn SGK)</h3>
+        &bull; <strong>Tia sáng:</strong> Quy ước biểu diễn đường truyền của ánh sáng bằng một <strong>đoạn thẳng có mũi tên</strong> chỉ hướng truyền của ánh sáng (luôn nhớ vẽ mũi tên!).<br>
+        &bull; <strong>3 loại chùm sáng thường gặp:</strong>
+        <div class="draw-grid-2" style="grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); margin-top:12px;">
+          <div class="svg-frame">
+            <strong style="color:#1d4ed8;">1. Chùm sáng song song</strong>
+            <svg viewBox="0 0 220 90">
+              <defs><marker id="arrB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d97706"/></marker></defs>
+              <line x1="20" y1="22" x2="195" y2="22" stroke="#d97706" stroke-width="3" marker-end="url(#arrB)"/>
+              <line x1="20" y1="45" x2="195" y2="45" stroke="#d97706" stroke-width="3" marker-end="url(#arrB)"/>
+              <line x1="20" y1="68" x2="195" y2="68" stroke="#d97706" stroke-width="3" marker-end="url(#arrB)"/>
+            </svg>
+            <div style="font-size:0.85em; color:var(--muted);">Các tia không giao nhau</div>
+          </div>
+          <div class="svg-frame">
+            <strong style="color:#15803d;">2. Chùm sáng hội tụ</strong>
+            <svg viewBox="0 0 220 90">
+              <line x1="20" y1="15" x2="190" y2="45" stroke="#16a34a" stroke-width="3" marker-end="url(#arrB)"/>
+              <line x1="20" y1="45" x2="190" y2="45" stroke="#16a34a" stroke-width="3" marker-end="url(#arrB)"/>
+              <line x1="20" y1="75" x2="190" y2="45" stroke="#16a34a" stroke-width="3" marker-end="url(#arrB)"/>
+              <circle cx="194" cy="45" r="5" fill="#dc2626"/>
+            </svg>
+            <div style="font-size:0.85em; color:var(--muted);">Giao nhau tại một điểm</div>
+          </div>
+          <div class="svg-frame">
+            <strong style="color:#7c3aed;">3. Chùm sáng phân kì</strong>
+            <svg viewBox="0 0 220 90">
+              <circle cx="24" cy="45" r="5" fill="#dc2626"/>
+              <line x1="24" y1="45" x2="195" y2="15" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrB)"/>
+              <line x1="24" y1="45" x2="195" y2="45" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrB)"/>
+              <line x1="24" y1="45" x2="195" y2="75" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrB)"/>
+            </svg>
+            <div style="font-size:0.85em; color:var(--muted);">Loe rộng ra trên đường truyền</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theory-box zoom-block" style="background:#f0fdf4; border-left-color:#10b981;">
+        <h3 style="color:#065f46;">1.3. Vùng tối &amp; Vùng nửa tối sau vật cản</h3>
+        &bull; <strong>Vùng tối</strong> là vùng nằm phía sau vật cản <strong>không nhận được ánh sáng</strong> từ nguồn sáng truyền tới.<br>
+        &bull; <strong>Với nguồn sáng hẹp</strong> (như bóng đèn pin nhỏ): Phía sau vật cản chỉ có <strong>vùng tối rõ nét</strong>.<br>
+        &bull; <strong>Với nguồn sáng rộng</strong> (như bóng đèn ống dài, Mặt Trời): Phía sau vật cản có <strong>vùng tối</strong> (không nhận được ánh sáng) và bao quanh là <strong>vùng nửa tối</strong> (chỉ nhận được một phần ánh sáng).<br>
+        &bull; <em>Ứng dụng giải thích hiện tượng thiên nhiên:</em> <strong>Nhật thực</strong> (Mặt Trăng chắn sáng Mặt Trời chiếu xuống Trái Đất) và <strong>Nguyệt thực</strong> (Trái Đất chắn sáng Mặt Trời làm Mặt Trăng đi vào vùng tối của Trái Đất).
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 2: BÀI 16 - ĐỊNH LUẬT PHẢN XẠ ÁNH SÁNG & THƯỚC ĐO ĐỘ TRỰC QUAN        -->
+  <!-- ========================================================================= -->
+  <section id="tab-b16-law" class="section-view">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2><span>🪞</span> 2. BÀI 16: SỰ PHẢN XẠ ÁNH SÁNG &amp; ĐỊNH LUẬT PHẢN XẠ</h2>
+          <p>Kéo thanh trượt thay đổi góc tới i để thấy ngay tia phản xạ IR luôn tuân theo i' = i!</p>
+        </div>
+      </div>
+
+      <!-- MÔ PHỎNG TƯƠNG TÁC PHẢN XẠ GƯƠNG PHẲNG CÓ THƯỚC ĐO ĐỘ -->
+      <div class="sim-panel zoom-block">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <strong style="font-size:calc(17px * var(--z, 1)); color:#92400e;">🔦 Thí nghiệm mô phỏng: Kéo chọn Góc tới i = <span id="sim-i-val" style="color:#dc2626; font-size:1.15em;">40°</span> &rArr; Góc phản xạ i' = <span id="sim-r-val" style="color:#059669; font-size:1.15em;">40°</span></strong>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="sim-btn" onclick="setReflAngle(0)">i = 0° (Vuông góc gương)</button>
+            <button class="sim-btn" onclick="setReflAngle(30)">i = 30°</button>
+            <button class="sim-btn" onclick="setReflAngle(45)">i = 45°</button>
+            <button class="sim-btn" onclick="setReflAngle(60)">i = 60°</button>
+          </div>
+        </div>
+        <canvas id="reflCanvas" width="840" height="310" style="width:100%; height:auto; background:white; border-radius:14px; border:2px solid #cbd5e1;"></canvas>
+        <div style="margin-top:12px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+          <strong style="color:#92400e;">Chỉnh góc tới i:</strong>
+          <input type="range" id="refl-slider" min="0" max="80" step="5" value="40" style="flex:1; min-width:220px; cursor:pointer;" oninput="drawReflSim()">
+          <span id="refl-mirror-angle" style="font-weight:800; color:#1d4ed8; background:#eff6ff; padding:6px 12px; border-radius:8px;">Góc hợp bởi tia tới &amp; mặt gương = 50°</span>
+        </div>
+      </div>
+
+      <!-- ĐỊNH LUẬT PHẢN XẠ ÁNH SÁNG CHUẨN SGK -->
+      <div class="law-hero zoom-block">
+        <h3>⭐ ĐỊNH LUẬT PHẢN XẠ ÁNH SÁNG (CẦN THUỘC LÒNG ĐỂ VẼ HÌNH!)</h3>
+        <strong>1. Các quy ước kí hiệu trên hình vẽ:</strong><br>
+        &bull; <strong>Gương phẳng:</strong> Đoạn thẳng có các gạch chéo ngắn phía sau (mặt không phản xạ).<br>
+        &bull; <strong>SI</strong> là tia tới (mũi tên đi VÀO gương); <strong>I</strong> là điểm tới.<br>
+        &bull; <strong>IN</strong> là <strong>Pháp tuyến</strong> — đường thẳng vẽ bằng <strong>NÉT ĐỨT VUÔNG GÓC</strong> với mặt gương tại điểm tới I (có kí hiệu góc vuông ∟).<br>
+        &bull; <strong>IR</strong> là tia phản xạ (mũi tên đi RA khỏi gương).<br>
+        &bull; <strong>Góc tới (i) = &ang;SIN</strong> (góc giữa tia tới và <u>pháp tuyến</u>) &nbsp;|&nbsp; <strong>Góc phản xạ (i') = &ang;NIR</strong> (góc giữa tia phản xạ và <u>pháp tuyến</u>).<br>
+        <div style="text-align:center;"><span class="law-eq">Định luật: (1) Tia phản xạ nằm trong mặt phẳng tới &nbsp;|&nbsp; (2) i' = i</span></div>
+        <div style="background:#fef2f2; border:1.5px solid #fca5a5; border-radius:10px; padding:10px 14px; color:#991b1b; font-weight:800; margin-top:6px;">
+          ⚠️ LỖI HAY SAI NHẤT: Góc tới i luôn đo từ tia tới đến PHÁP TUYẾN (đường nét đứt thẳng đứng), KHÔNG phải góc đo với mặt gương! Nếu đề cho góc hợp bởi tia tới và mặt gương bằng &alpha; thì phải tính: <strong>i = 90° &minus; &alpha;</strong>!
+        </div>
+      </div>
+
+      <!-- PHẢN XẠ GƯƠNG vs PHẢN XẠ KHUẾCH TÁN -->
+      <div class="compare-2col zoom-block">
+        <div class="compare-box" style="background:#eff6ff; border-color:#60a5fa;">
+          <h4 style="color:#1e40af;">🪞 PHẢN XẠ GƯƠNG (Mặt nhẵn bóng)</h4>
+          Khi chiếu chùm sáng song song tới mặt <strong>nhẵn bóng</strong> (gương phẳng, mặt nước phẳng lặng, tấm inox bóng) thì các tia phản xạ vẫn <strong>song song theo một hướng</strong> &rArr; Ta nhìn thấy <strong>ảnh rõ nét</strong> của vật (như soi gương).
+        </div>
+        <div class="compare-box" style="background:#f0fdf4; border-color:#4ade80;">
+          <h4 style="color:#15803d;">🧱 PHẢN XẠ KHUẾCH TÁN (Mặt gồ ghề)</h4>
+          Khi chiếu chùm sáng song song tới mặt <strong>gồ ghề, không nhẵn</strong> (tờ giấy trắng, mặt tường sơn, mặt hồ gợn sóng) thì các tia phản xạ <strong>đi theo mọi hướng</strong> &rArr; Ta nhìn thấy tờ giấy sáng nhưng <strong>KHÔNG thấy ảnh</strong> của mình trong đó!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 3: TRỌNG TÂM - 5 BÀI TẬP VẼ PHẢN XẠ ÁNH SÁNG (CẦM TAY CHỈ VIỆC)       -->
+  <!-- ========================================================================= -->
+  <section id="tab-b16-draw" class="section-view">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2><span>📐</span> 3. TRỌNG TÂM: 5 BÀI TẬP VẼ HÌNH PHẢN XẠ ÁNH SÁNG</h2>
+          <p>Quy trình 3 bước vàng cho HS yếu: (1) Vẽ Pháp tuyến IN vuông góc mặt gương tại I &rarr; (2) Tính góc tới i &rarr; (3) Đo vẽ tia phản xạ IR sao cho i' = i (nhớ vẽ mũi tên!)</p>
+        </div>
+        <button class="btn-reset" onclick="resetDrawExercises()">🔄 Ẩn tất cả đáp án &amp; Xóa bảng vẽ</button>
+      </div>
+
+      <!-- BÀI VẼ 1 -->
+      <div class="ex-card" id="dr-1">
+        <span class="ex-badge">Bài vẽ 1 (Cơ bản nhất) &bull; Cho sẵn góc tới i = 40°</span>
+        <div class="ex-title">
+          Chiếu một tia sáng SI tới một gương phẳng đặt nằm ngang sao cho góc tới bằng <strong>i = 40°</strong>. Hãy vẽ pháp tuyến IN, tia phản xạ IR và tính số đo góc phản xạ i'.
+        </div>
+        <div class="ex-btn-row">
+          <button class="hint-btn" onclick="toggleEl('dh-1')">💡 3 bước vẽ</button>
+          <button class="btn-send-wb" onclick="sendReflectTemplateToWB(1)">📌 Đưa hình đề Bài 1 xuống bảng vẽ bên dưới</button>
+          <button class="ans-toggle-btn" onclick="toggleAns('ds-1', this)">👁️ Xem hình vẽ đáp án chuẩn</button>
+        </div>
+        <div id="dh-1" class="hint-strip">Bước 1: Đặt ê-ke tại I vẽ pháp tuyến IN (nét đứt) vuông góc mặt gương. Bước 2: Góc tới i = 40° &rArr; góc phản xạ i' = 40°. Bước 3: Dùng thước đo độ đo 40° sang bên phải IN để vẽ tia IR có mũi tên hướng ra!</div>
+        <div id="ds-1" class="solution-box">
+          <div class="draw-grid-2">
+            <div class="svg-frame">
+              <svg viewBox="0 0 360 210">
+                <defs>
+                  <marker id="arRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/></marker>
+                  <marker id="arGrn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#059669"/></marker>
+                </defs>
+                <!-- Gương nằm ngang -->
+                <line x1="40" y1="170" x2="320" y2="170" stroke="#1e293b" stroke-width="4"/>
+                <g stroke="#64748b" stroke-width="1.5">
+                  <line x1="55" y1="170" x2="45" y2="184"/><line x1="80" y1="170" x2="70" y2="184"/><line x1="105" y1="170" x2="95" y2="184"/><line x1="130" y1="170" x2="120" y2="184"/><line x1="155" y1="170" x2="145" y2="184"/><line x1="180" y1="170" x2="170" y2="184"/><line x1="205" y1="170" x2="195" y2="184"/><line x1="230" y1="170" x2="220" y2="184"/><line x1="255" y1="170" x2="245" y2="184"/><line x1="280" y1="170" x2="270" y2="184"/><line x1="305" y1="170" x2="295" y2="184"/>
+                </g>
+                <!-- Pháp tuyến IN -->
+                <line x1="180" y1="170" x2="180" y2="28" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,5"/>
+                <rect x="180" y="156" width="14" height="14" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+                <!-- Tia tới SI (40 độ so với pháp tuyến) -->
+                <line x1="90" y1="62" x2="180" y2="170" stroke="#dc2626" stroke-width="3" marker-end="url(#arRed)"/>
+                <!-- Tia phản xạ IR (40 độ) -->
+                <line x1="180" y1="170" x2="270" y2="62" stroke="#059669" stroke-width="3" marker-end="url(#arGrn)"/>
+                <!-- Cung góc -->
+                <path d="M 152 136 A 44 44 0 0 1 180 126" fill="none" stroke="#dc2626" stroke-width="2"/>
+                <path d="M 180 126 A 44 44 0 0 1 208 136" fill="none" stroke="#059669" stroke-width="2"/>
+                <text x="80" y="54" font-weight="bold" fill="#dc2626">S</text>
+                <text x="176" y="22" font-weight="bold" fill="#2563eb">N</text>
+                <text x="276" y="54" font-weight="bold" fill="#059669">R</text>
+                <text x="176" y="196" font-weight="bold" fill="#0f172a">I</text>
+                <text x="135" y="114" font-size="14" font-weight="bold" fill="#dc2626">i = 40°</text>
+                <text x="190" y="114" font-size="14" font-weight="bold" fill="#059669">i' = 40°</text>
+              </svg>
+            </div>
+            <div>
+              <strong>Trình bày vở:</strong><br>
+              &bull; Vẽ pháp tuyến IN &perp; mặt gương tại điểm tới I.<br>
+              &bull; Theo định luật phản xạ ánh sáng: góc phản xạ bằng góc tới:<br>
+              &nbsp;&nbsp;<strong>i' = i = 40°</strong>.<br>
+              &bull; Vẽ tia phản xạ IR sao cho &ang;NIR = 40° (mũi tên đi ra khỏi gương).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BÀI VẼ 2 (HAY RA THI NHẤT!) -->
+      <div class="ex-card" id="dr-2">
+        <span class="ex-badge" style="background:#fee2e2; color:#b91c1c;">Bài vẽ 2 (HAY RA THI NHẤT!) &bull; Cho góc hợp bởi tia tới và MẶT GƯƠNG bằng 30°</span>
+        <div class="ex-title">
+          Chiếu một tia sáng SI tới gương phẳng nằm ngang sao cho tia tới hợp với <strong>mặt gương</strong> một góc <strong>30°</strong>.<br>
+          a) Tính góc tới i và góc phản xạ i'.<br>
+          b) Vẽ tiếp tia phản xạ IR trên hình.
+        </div>
+        <div class="ex-btn-row">
+          <button class="hint-btn" onclick="toggleEl('dh-2')">💡 Cẩn thận bẫy 30°!</button>
+          <button class="btn-send-wb" onclick="sendReflectTemplateToWB(2)">📌 Đưa hình đề Bài 2 xuống bảng vẽ</button>
+          <button class="ans-toggle-btn" onclick="toggleAns('ds-2', this)">👁️ Xem hình vẽ đáp án chuẩn</button>
+        </div>
+        <div id="dh-2" class="hint-strip">⚠️ 30° KHÔNG PHẢI góc tới! Pháp tuyến IN vuông góc mặt gương (90°) nên góc tới i = 90° &minus; 30° = 60°!</div>
+        <div id="ds-2" class="solution-box">
+          <div class="draw-grid-2">
+            <div class="svg-frame">
+              <svg viewBox="0 0 360 210">
+                <line x1="40" y1="170" x2="320" y2="170" stroke="#1e293b" stroke-width="4"/>
+                <g stroke="#64748b" stroke-width="1.5">
+                  <line x1="60" y1="170" x2="50" y2="184"/><line x1="90" y1="170" x2="80" y2="184"/><line x1="120" y1="170" x2="110" y2="184"/><line x1="150" y1="170" x2="140" y2="184"/><line x1="180" y1="170" x2="170" y2="184"/><line x1="210" y1="170" x2="200" y2="184"/><line x1="240" y1="170" x2="230" y2="184"/><line x1="270" y1="170" x2="260" y2="184"/><line x1="300" y1="170" x2="290" y2="184"/>
+                </g>
+                <line x1="180" y1="170" x2="180" y2="28" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,5"/>
+                <!-- 30 độ với mặt gương -> 60 độ với pháp tuyến -->
+                <line x1="58" y1="100" x2="180" y2="170" stroke="#dc2626" stroke-width="3" marker-end="url(#arRed)"/>
+                <line x1="180" y1="170" x2="302" y2="100" stroke="#059669" stroke-width="3" marker-end="url(#arGrn)"/>
+                <text x="48" y="96" font-weight="bold" fill="#dc2626">S</text>
+                <text x="176" y="22" font-weight="bold" fill="#2563eb">N</text>
+                <text x="308" y="96" font-weight="bold" fill="#059669">R</text>
+                <text x="176" y="196" font-weight="bold" fill="#0f172a">I</text>
+                <text x="78" y="160" font-size="13" font-weight="bold" fill="#64748b">30°</text>
+                <text x="132" y="114" font-size="14" font-weight="bold" fill="#dc2626">i = 60°</text>
+                <text x="190" y="114" font-size="14" font-weight="bold" fill="#059669">i' = 60°</text>
+              </svg>
+            </div>
+            <div>
+              <strong>Trình bày vở:</strong><br>
+              &bull; Vì pháp tuyến IN &perp; mặt gương tại I nên góc tới là:<br>
+              &nbsp;&nbsp;<strong>i = 90° &minus; 30° = 60°</strong>.<br>
+              &bull; Theo định luật phản xạ ánh sáng: <strong>i' = i = 60°</strong>.<br>
+              &bull; Vẽ tia phản xạ IR hợp với pháp tuyến IN góc 60° (hợp với mặt gương góc 30°).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BÀI VẼ 3 (TRƯỜNG HỢP ĐẶC BIỆT VUÔNG GÓC) -->
+      <div class="ex-card" id="dr-3">
+        <span class="ex-badge">Bài vẽ 3 (Trường hợp đặc biệt) &bull; Chiếu tia sáng VUÔNG GÓC với mặt gương</span>
+        <div class="ex-title">
+          Chiếu tia sáng SI <strong>vuông góc với mặt gương phẳng</strong>. Hỏi góc tới i bằng bao nhiêu độ? Tia phản xạ IR có phương và chiều như thế nào?
+        </div>
+        <div class="ex-btn-row">
+          <button class="hint-btn" onclick="toggleEl('dh-3')">💡 Gợi ý</button>
+          <button class="btn-send-wb" onclick="sendReflectTemplateToWB(3)">📌 Đưa hình đề Bài 3 xuống bảng vẽ</button>
+          <button class="ans-toggle-btn" onclick="toggleAns('ds-3', this)">👁️ Xem hình vẽ đáp án chuẩn</button>
+        </div>
+        <div id="dh-3" class="hint-strip">Tia tới SI trùng khít với đường pháp tuyến IN nên góc giữa SI và IN bằng 0° (chứ KHÔNG phải 90° nhé!).</div>
+        <div id="ds-3" class="solution-box">
+          &bull; Khi tia tới SI vuông góc với mặt gương thì SI <strong>trùng với pháp tuyến IN</strong> &rArr; Góc tới <strong>i = 0°</strong>.<br>
+          &bull; Theo định luật phản xạ ánh sáng: <strong>i' = i = 0°</strong> &rArr; Tia phản xạ IR <strong>trùng với tia tới nhưng truyền ngược chiều lại</strong> (vẽ mũi tên đi vào và mũi tên đi ngược ra trên cùng đường vuông góc đó!).
+        </div>
+      </div>
+
+      <!-- BÀI VẼ 4 (CHO TIA TỚI VÀ TIA PHẢN XẠ -> TÌM VỊ TRÍ ĐẶT GƯƠNG!) -->
+      <div class="ex-card" id="dr-4">
+        <span class="ex-badge" style="background:#ede9fe; color:#6d28d9;">Bài vẽ 4 (Dạng ngược chuẩn SGK) &bull; Cho góc giữa tia tới và tia phản xạ = 100°</span>
+        <div class="ex-title">
+          Cho trước tia tới SI và tia phản xạ IR hợp với nhau một góc <strong>&ang;SIR = 100°</strong> (chưa vẽ gương).<br>
+          a) Tính góc tới i và góc phản xạ i'.<br>
+          b) Nêu cách vẽ pháp tuyến IN và xác định vị trí đặt gương phẳng!
+        </div>
+        <div class="ex-btn-row">
+          <button class="hint-btn" onclick="toggleEl('dh-4')">💡 Gợi ý</button>
+          <button class="btn-send-wb" onclick="sendReflectTemplateToWB(4)">📌 Đưa hình đề Bài 4 xuống bảng vẽ</button>
+          <button class="ans-toggle-btn" onclick="toggleAns('ds-4', this)">👁️ Xem hình vẽ đáp án chuẩn</button>
+        </div>
+        <div id="dh-4" class="hint-strip">Vì i = i' nên pháp tuyến IN chính là TIA PHÂN GIÁC chia đôi góc &ang;SIR = 100° thành 2 góc bằng nhau (50° và 50°). Sau đó đặt gương VUÔNG GÓC với pháp tuyến IN tại I!</div>
+        <div id="ds-4" class="solution-box">
+          &bull; a) Vì i' = i và i + i' = &ang;SIR = 100° &rArr; <strong>i = i' = 100° : 2 = 50°</strong>.<br>
+          &bull; b) <strong>2 bước vẽ vị trí đặt gương:</strong><br>
+          &nbsp;&ndash; Bước 1: Vẽ tia phân giác IN của góc &ang;SIR (mỗi bên 50°) &rarr; đó chính là <strong>pháp tuyến</strong>.<br>
+          &nbsp;&ndash; Bước 2: Qua điểm tới I, đặt ê-ke vẽ mặt <strong>gương phẳng vuông góc với pháp tuyến IN</strong> (gạch chéo mặt sau ngược phía với tia sáng).
+        </div>
+      </div>
+
+      <!-- BÀI VẼ 5 (BÀI TOÁN CHIẾU SÁNG XUỐNG GIẾNG - SGK KHTN 7!) -->
+      <div class="ex-card" id="dr-5">
+        <span class="ex-badge" style="background:#dcfce7; color:#15803d;">Bài vẽ 5 (Bài tập thực tế SGK) &bull; Dùng gương chiếu tia sáng nằm ngang xuống thẳng đứng</span>
+        <div class="ex-title">
+          Một tia sáng SI chiếu theo phương <strong>nằm ngang</strong> từ trái sang phải. Muốn đặt một gương phẳng tại I để thu được tia phản xạ IR hướng <strong>thẳng đứng từ trên xuống dưới</strong> (rọi xuống đáy giếng), hỏi góc tới i bằng bao nhiêu và mặt gương phải đặt nghiêng góc bao nhiêu độ so với phương ngang?
+        </div>
+        <div class="ex-btn-row">
+          <button class="hint-btn" onclick="toggleEl('dh-5')">💡 Gợi ý</button>
+          <button class="btn-send-wb" onclick="sendReflectTemplateToWB(5)">📌 Đưa hình đề Bài 5 xuống bảng vẽ</button>
+          <button class="ans-toggle-btn" onclick="toggleAns('ds-5', this)">👁️ Xem hình vẽ đáp án chuẩn</button>
+        </div>
+        <div id="dh-5" class="hint-strip">Phương nằm ngang và phương thẳng đứng vuông góc nhau &rArr; &ang;SIR = 90°. Chia đôi góc 90° tìm pháp tuyến IN (i = i' = 45°), rồi đặt gương vuông góc với IN!</div>
+        <div id="ds-5" class="solution-box">
+          <div class="draw-grid-2">
+            <div class="svg-frame">
+              <svg viewBox="0 0 320 220">
+                <!-- Tia tới ngang từ trái sang I(180,95) -->
+                <line x1="40" y1="95" x2="180" y2="95" stroke="#dc2626" stroke-width="3" marker-end="url(#arRed)"/>
+                <!-- Tia phản xạ thẳng đứng xuống -->
+                <line x1="180" y1="95" x2="180" y2="205" stroke="#059669" stroke-width="3" marker-end="url(#arGrn)"/>
+                <!-- Pháp tuyến nghiêng 45 độ xuống trái -->
+                <line x1="180" y1="95" x2="95" y2="180" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,5"/>
+                <!-- Gương nghiêng 45 độ vuông góc pháp tuyến -->
+                <line x1="125" y1="40" x2="235" y2="150" stroke="#1e293b" stroke-width="4.5"/>
+                <text x="35" y="85" font-weight="bold" fill="#dc2626">S</text>
+                <text x="192" y="92" font-weight="bold" fill="#0f172a">I</text>
+                <text x="190" y="206" font-weight="bold" fill="#059669">R</text>
+                <text x="82" y="190" font-weight="bold" fill="#2563eb">N</text>
+                <text x="108" y="120" font-size="13" font-weight="bold" fill="#dc2626">45°</text>
+                <text x="148" y="160" font-size="13" font-weight="bold" fill="#059669">45°</text>
+              </svg>
+            </div>
+            <div>
+              &bull; Vì tia tới nằm ngang và tia phản xạ thẳng đứng hướng xuống nên <strong>&ang;SIR = 90°</strong>.<br>
+              &bull; Góc tới và góc phản xạ: <strong>i = i' = 90° : 2 = 45°</strong>.<br>
+              &bull; Vẽ pháp tuyến IN là tia phân giác của &ang;SIR, sau đó đặt mặt gương vuông góc với IN &rArr; <strong>Mặt gương đặt nghiêng góc 45°</strong> so với phương nằm ngang (quay mặt sáng xuống hướng trái dưới)!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="wb-refl-main"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 4: TRẮC NGHIỆM CỦNG CỐ BÀI 15 & BÀI 16                                -->
+  <!-- ========================================================================= -->
+  <section id="tab-b16-quiz" class="section-view">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2><span>⚡</span> 4. TRẮC NGHIỆM CỦNG CỐ BÀI 15 &amp; BÀI 16 (8 CÂU)</h2>
+          <p>Điểm hiện tại: <strong id="l1-score" style="color:#059669;">0/8</strong> câu đúng</p>
+        </div>
+        <button class="btn-reset" onclick="renderL1Quiz()">🔄 Làm lại 8 câu</button>
+      </div>
+      <div id="l1-quiz-box"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 5: BÀI TẬP VỀ NHÀ                                                     -->
+  <!-- ========================================================================= -->
+  <section id="tab-hw" class="section-view">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2><span>📤</span> 5. BÀI TẬP VỀ NHÀ TRỰC TUYẾN — BÀI 15 &amp; BÀI 16 (ÁNH SÁNG &amp; PHẢN XẠ)</h2>
+          <p>Chọn <strong>Chặng 2</strong> trên cổng trò chơi KHTN 7 (Âm thanh &amp; Ánh sáng) &mdash; Báo điểm về <strong>thaomy1005@gmail.com</strong></p>
+        </div>
+      </div>
+      <div style="background:#fef3c7; border:2px solid #fcd34d; border-radius:16px; padding:20px; margin-bottom:16px;">
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="https://manduong1502.github.io/khtn8-game/khtn7-am-anh-game.html?buoi=2" target="_blank" class="btn-submit" style="background:linear-gradient(135deg,#d97706,#ea580c);">🔗 Mở Bài tập về nhà Bài 15 &amp; 16</a>
+          <button class="btn-submit" onclick="copyZaloL1()">📋 Sao chép tin nhắn Zalo gửi lớp</button>
+        </div>
+      </div>
+      <textarea id="zalo-l1" style="width:100%; height:170px; padding:14px; border:2px solid #cbd5e1; border-radius:12px; font-size:14.5px; line-height:1.55;">Cô gửi các em bài tập ôn luyện trực tuyến Bài 15 (Tia sáng, vùng tối) & Bài 16 (Sự phản xạ ánh sáng - KHTN 7):
+🔗 Link làm bài: https://manduong1502.github.io/khtn8-game/khtn7-am-anh-game.html?buoi=2
+
+Dặn dò về nhà:
+1. Em nhập họ tên và chọn "Chặng 2 - Bài 15 & 16: Ánh sáng & Phản xạ ánh sáng".
+2. Chuẩn bị thước kẻ, ê-ke và thước đo độ để thực hành vẽ lại 5 bài phản xạ trong phiếu in giấy cô phát nhé!
+3. Kết quả sẽ tự gửi về email thaomy1005@gmail.com cho cô. Chúc các em làm bài tốt!</textarea>
+    </div>
+  </section>
+
+</main>
+
+<script>
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => { Object.keys(WB_REGISTRY).forEach(id => resizeWB(id)); if (tabId === 'tab-b16-law') drawReflSim(); }, 40);
+}
+function toggleEl(id) { const e = document.getElementById(id); if (e) e.style.display = (e.style.display === 'block') ? 'none' : 'block'; }
+function toggleAns(id, btn) {
+  const e = document.getElementById(id); if (!e) return;
+  if (e.style.display === 'block') { e.style.display = 'none'; if (btn) btn.innerHTML = '👁️ Xem hình vẽ đáp án chuẩn'; }
+  else { e.style.display = 'block'; if (btn) btn.innerHTML = '🙈 Ẩn hình vẽ đáp án'; }
+}
+
+// =============================================================================
+// MÔ PHỎNG TƯƠNG TÁC ĐỊNH LUẬT PHẢN XẠ ÁNH SÁNG CÓ THƯỚC ĐO ĐỘ (BÀI 16)
+// =============================================================================
+function setReflAngle(deg) { document.getElementById('refl-slider').value = deg; drawReflSim(); }
+function drawReflSim() {
+  const cv = document.getElementById('reflCanvas'); if (!cv) return;
+  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const deg = Number(document.getElementById('refl-slider').value);
+  document.getElementById('sim-i-val').innerText = deg + '°';
+  document.getElementById('sim-r-val').innerText = deg + '°';
+  document.getElementById('refl-mirror-angle').innerText = `Góc hợp bởi tia tới & mặt gương = ${90 - deg}°`;
+
+  ctx.clearRect(0, 0, W, H);
+  const ix = W / 2, iy = H - 55, rad = deg * Math.PI / 180, len = 215;
+
+  // Semi-transparent protractor arc
+  ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(ix, iy, 165, Math.PI, 0); ctx.stroke();
+  for (let a = 0; a <= 180; a += 10) {
+    const r = (180 - a) * Math.PI / 180;
+    const x1 = ix + Math.cos(r) * 155, y1 = iy - Math.sin(r) * 155;
+    const x2 = ix + Math.cos(r) * 165, y2 = iy - Math.sin(r) * 165;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  }
+
+  // Mirror line + back hatching
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(110, iy); ctx.lineTo(W - 110, iy); ctx.stroke();
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+  for (let hx = 125; hx <= W - 125; hx += 20) {
+    ctx.beginPath(); ctx.moveTo(hx, iy); ctx.lineTo(hx - 10, iy + 16); ctx.stroke();
+  }
+
+  // Normal IN (dashed blue)
+  ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.5; ctx.setLineDash([7, 6]);
+  ctx.beginPath(); ctx.moveTo(ix, iy); ctx.lineTo(ix, 28); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeRect(ix, iy - 16, 16, 16);
+  ctx.fillStyle = '#2563eb'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('N (Pháp tuyến)', ix, 20);
+  ctx.fillStyle = '#0f172a'; ctx.fillText('I (Điểm tới)', ix, iy + 38);
+
+  // Incident ray SI
+  const sx = ix - Math.sin(rad) * len, sy = iy - Math.cos(rad) * len;
+  ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ix, iy); ctx.stroke();
+  drawArrowHead(ctx, (sx + ix) / 2, (sy + iy) / 2, Math.atan2(iy - sy, ix - sx), '#dc2626');
+  ctx.fillStyle = '#dc2626'; ctx.font = 'bold 17px sans-serif';
+  ctx.fillText('S (Tia tới)', sx - 24, sy - 8);
+
+  // Reflected ray IR
+  const rx = ix + Math.sin(rad) * len, ry = iy - Math.cos(rad) * len;
+  ctx.strokeStyle = '#059669'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(ix, iy); ctx.lineTo(rx, ry); ctx.stroke();
+  drawArrowHead(ctx, (rx + ix) / 2, (ry + iy) / 2, Math.atan2(ry - iy, rx - ix), '#059669');
+  ctx.fillStyle = '#059669';
+  ctx.fillText('R (Tia phản xạ)', rx + 30, ry - 8);
+
+  // Angle arcs
+  if (deg > 0) {
+    ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(ix, iy, 68, -Math.PI / 2 - rad, -Math.PI / 2); ctx.stroke();
+    ctx.strokeStyle = '#059669';
+    ctx.beginPath(); ctx.arc(ix, iy, 68, -Math.PI / 2, -Math.PI / 2 + rad); ctx.stroke();
+    ctx.fillStyle = '#dc2626'; ctx.font = 'bold 15px sans-serif';
+    ctx.fillText(`i = ${deg}°`, ix - 48, iy - 85);
+    ctx.fillStyle = '#059669';
+    ctx.fillText(`i' = ${deg}°`, ix + 48, iy - 85);
+  }
+}
+function drawArrowHead(ctx, x, y, angle, color) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.fillStyle = color;
+  ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(-8, -7); ctx.lineTo(-8, 7); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+
+// CHÈN HÌNH ĐỀ BÀI VẼ PHẢN XẠ XUỐNG BẢNG VIẾT BÚT CẢM ỨNG ĐỂ CÔ VẼ MẪU TRÊN TABLET!
+function sendReflectTemplateToWB(num) {
+  const off = document.createElement('canvas'); off.width = 720; off.height = 310;
+  const c = off.getContext('2d');
+  c.fillStyle = '#ffffff'; c.fillRect(0, 0, off.width, off.height);
+  c.strokeStyle = '#cbd5e1'; c.lineWidth = 2; c.strokeRect(4, 4, 712, 302);
+  c.fillStyle = '#92400e'; c.font = 'bold 17px sans-serif';
+  const titles = {
+    1: 'Bài 1: Cho gương phẳng & tia tới SI (i = 40°). Vẽ pháp tuyến IN và tia phản xạ IR:',
+    2: 'Bài 2: Cho tia tới SI hợp với MẶT GƯƠNG góc 30°. Tính i rồi vẽ pháp tuyến & tia phản xạ:',
+    3: 'Bài 3: Chiếu tia tới SI VUÔNG GÓC với mặt gương. Xác định góc i và vẽ tia phản xạ:',
+    4: 'Bài 4: Cho tia tới SI và tia phản xạ IR hợp nhau 100°. Vẽ pháp tuyến IN và đặt mặt gương:',
+    5: 'Bài 5: Cho tia tới SI nằm ngang, cần tia phản xạ IR thẳng đứng xuống dưới. Tìm vị trí đặt gương:'
+  };
+  c.fillText(titles[num], 18, 30);
+  const ix = 360, iy = 245;
+
+  if (num === 1 || num === 2 || num === 3) {
+    // Draw horizontal mirror
+    c.strokeStyle = '#1e293b'; c.lineWidth = 4; c.beginPath(); c.moveTo(100, iy); c.lineTo(620, iy); c.stroke();
+    c.strokeStyle = '#64748b'; c.lineWidth = 1.5;
+    for (let x = 115; x <= 605; x += 20) { c.beginPath(); c.moveTo(x, iy); c.lineTo(x - 10, iy + 14); c.stroke(); }
+    c.fillStyle = '#0f172a'; c.font = 'bold 16px sans-serif'; c.fillText('I', ix - 4, iy + 32);
+    const deg = num === 1 ? 40 : (num === 2 ? 60 : 0);
+    const r = deg * Math.PI / 180, sx = ix - Math.sin(r) * 185, sy = iy - Math.cos(r) * 185;
+    c.strokeStyle = '#dc2626'; c.lineWidth = 3.5; c.beginPath(); c.moveTo(sx, sy); c.lineTo(ix, iy); c.stroke();
+    drawArrowHead(c, (sx + ix) / 2, (sy + iy) / 2, Math.atan2(iy - sy, ix - sx), '#dc2626');
+    c.fillStyle = '#dc2626'; c.fillText('S', sx - 18, sy);
+    if (num === 2) { c.fillStyle = '#475569'; c.fillText('30°', ix - 105, iy - 12); }
+  } else if (num === 4) {
+    const r = 50 * Math.PI / 180;
+    const sx = ix - Math.sin(r) * 180, sy = iy - Math.cos(r) * 180;
+    const rx = ix + Math.sin(r) * 180, ry = iy - Math.cos(r) * 180;
+    c.strokeStyle = '#dc2626'; c.lineWidth = 3.5; c.beginPath(); c.moveTo(sx, sy); c.lineTo(ix, iy); c.stroke();
+    drawArrowHead(c, (sx + ix) / 2, (sy + iy) / 2, Math.atan2(iy - sy, ix - sx), '#dc2626');
+    c.strokeStyle = '#059669'; c.beginPath(); c.moveTo(ix, iy); c.lineTo(rx, ry); c.stroke();
+    drawArrowHead(c, (rx + ix) / 2, (ry + iy) / 2, Math.atan2(ry - iy, rx - ix), '#059669');
+    c.fillStyle = '#dc2626'; c.fillText('S', sx - 16, sy);
+    c.fillStyle = '#059669'; c.fillText('R', rx + 10, ry);
+    c.fillStyle = '#0f172a'; c.fillText('I (Góc SIR = 100°)', ix - 55, iy + 26);
+  } else if (num === 5) {
+    const iy5 = 130;
+    c.strokeStyle = '#dc2626'; c.lineWidth = 3.5; c.beginPath(); c.moveTo(150, iy5); c.lineTo(ix, iy5); c.stroke();
+    drawArrowHead(c, 255, iy5, 0, '#dc2626');
+    c.strokeStyle = '#059669'; c.beginPath(); c.moveTo(ix, iy5); c.lineTo(ix, 285); c.stroke();
+    drawArrowHead(c, ix, 210, Math.PI / 2, '#059669');
+    c.fillStyle = '#dc2626'; c.fillText('S (nằm ngang)', 110, iy5 - 12);
+    c.fillStyle = '#059669'; c.fillText('R (thẳng đứng xuống)', ix + 14, 280);
+    c.fillStyle = '#0f172a'; c.fillText('I', ix + 12, iy5 - 6);
+  }
+  const im = new Image();
+  im.onload = () => {
+    clearWBAll('wb-refl-main');
+    addImageElementToWB('wb-refl-main', im);
+    document.getElementById('wb-refl-main').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  im.src = off.toDataURL('image/png');
+}
+
+function resetDrawExercises() {
+  for (let i = 1; i <= 5; i++) {
+    ['dh-', 'ds-'].forEach(p => { const el = document.getElementById(p + i); if (el) el.style.display = 'none'; });
+    const b = document.querySelector(`#dr-${i} .ans-toggle-btn`); if (b) b.innerHTML = '👁️ Xem hình vẽ đáp án chuẩn';
+  }
+  clearWBAll('wb-refl-main');
+}
+
+// TRẮC NGHIỆM TAB 4
+const L1_QUIZ = [
+  { q: "Câu 1. Trong môn KHTN 7, đường truyền của tia sáng được biểu diễn bằng:", opts: ["Một đường cong uốn lượn", "Một đoạn thẳng có mũi tên chỉ hướng truyền ánh sáng", "Một đoạn nét đứt không mũi tên", "Một hình tròn"], ans: 1, exp: "Quy ước SGK: Tia sáng biểu diễn bằng đoạn thẳng có mũi tên chỉ hướng truyền." },
+  { q: "Câu 2. Chùm sáng có các tia sáng loe rộng ra trên đường truyền gọi là:", opts: ["Chùm sáng song song", "Chùm sáng hội tụ", "Chùm sáng phân kì", "Chùm sáng phản xạ"], ans: 2, exp: "Loe rộng ra là chùm sáng phân kì (ví dụ ánh sáng từ bóng đèn pin tỏa ra)." },
+  { q: "Câu 3. Vùng tối phía sau vật cản là vùng:", opts: ["Nhận được toàn bộ ánh sáng", "Không nhận được ánh sáng từ nguồn sáng truyền tới", "Phát sáng mạnh nhất", "Luôn có màu xanh"], ans: 1, exp: "Vùng tối không nhận được ánh sáng từ nguồn sáng truyền tới." },
+  { q: "Câu 4. Theo định luật phản xạ ánh sáng, góc phản xạ i' luôn:", opts: ["Lớn hơn góc tới i", "Nhỏ hơn góc tới i", "Bằng góc tới i (i' = i)", "Bằng 90°"], ans: 2, exp: "Định luật phản xạ ánh sáng: Góc phản xạ bằng góc tới (i' = i)." },
+  { q: "Câu 5. Góc tới i là góc hợp bởi:", opts: ["Tia tới và mặt gương phẳng", "Tia tới và pháp tuyến của gương tại điểm tới", "Tia tới và tia phản xạ", "Tia phản xạ và mặt gương"], ans: 1, exp: "Góc tới là góc hợp bởi tia tới SI và pháp tuyến IN!" },
+  { q: "Câu 6. Chiếu tia sáng tới gương phẳng hợp với MẶT GƯƠNG một góc 35°. Số đo góc tới i và góc phản xạ i' là:", opts: ["35° và 35°", "55° và 55°", "70° và 70°", "90° và 35°"], ans: 1, exp: "i = 90° − 35° = 55° ⇒ i' = i = 55°!" },
+  { q: "Câu 7. Chiếu tia sáng tới VUÔNG GÓC với mặt gương phẳng thì góc phản xạ i' bằng:", opts: ["90°", "45°", "0°", "180°"], ans: 2, exp: "Tia tới trùng pháp tuyến nên i = 0° ⇒ i' = 0° (tia phản xạ dội ngược lại theo đường cũ)." },
+  { q: "Câu 8. Khi chiếu chùm sáng song song vào tờ giấy trắng nhám (mặt gồ ghề), hiện tượng xảy ra là:", opts: ["Phản xạ gương (tia phản xạ vẫn song song)", "Phản xạ khuếch tán (tia phản xạ đi theo mọi hướng)", "Không có phản xạ", "Ánh sáng dừng lại"], ans: 1, exp: "Bề mặt gồ ghề gây phản xạ khuếch tán theo mọi hướng." }
+];
+let l1Score = 0;
+function renderL1Quiz() {
+  l1Score = 0; document.getElementById('l1-score').innerText = '0/8';
+  const box = document.getElementById('l1-quiz-box'); box.innerHTML = '';
+  L1_QUIZ.forEach((it, idx) => {
+    const c = document.createElement('div'); c.className = 'ex-card'; c.style.background = '#f8fafc';
+    let h = `<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;"><div class="ex-title" style="flex:1;">${it.q}</div><button type="button" class="btn-spotlight" onclick="openSpotlight(this.closest('.ex-card'))">🔍 Phóng to</button></div><div style="display:flex; flex-direction:column; gap:8px;">`;
+    it.opts.forEach((o, oi) => { h += `<button class="quiz-opt-btn" id="lq-${idx}-${oi}" onclick="pickLQ(${idx},${oi})"><span class="quiz-letter">${['A','B','C','D'][oi]}</span><span>${o}</span></button>`; });
+    h += `</div><div id="lq-exp-${idx}" class="quiz-exp-box"></div>`;
+    c.innerHTML = h; box.appendChild(c);
+  });
+}
+function pickLQ(idx, oi) {
+  const it = L1_QUIZ[idx];
+  for (let i = 0; i < 4; i++) {
+    const b = document.getElementById(`lq-${idx}-${i}`); b.disabled = true;
+    if (i === it.ans) { b.style.borderColor = '#10b981'; b.style.background = '#ecfdf5'; b.style.color = '#065f46'; }
+    else if (i === oi) { b.style.borderColor = '#ef4444'; b.style.background = '#fef2f2'; b.style.color = '#991b1b'; }
+  }
+  const e = document.getElementById(`lq-exp-${idx}`); e.style.display = 'block';
+  if (oi === it.ans) { l1Score++; document.getElementById('l1-score').innerText = `${l1Score}/8`; e.style.background = '#ecfdf5'; e.style.color = '#065f46'; e.innerHTML = `✅ <strong>Chính xác!</strong> ${it.exp}`; }
+  else { e.style.background = '#fef2f2'; e.style.color = '#991b1b'; e.innerHTML = `❌ <strong>Chưa đúng:</strong> ${it.exp}`; }
+}
+function copyZaloL1() { navigator.clipboard.writeText(document.getElementById('zalo-l1').value).then(() => alert('✅ Đã sao chép tin nhắn giao BTVN Bài 15 & 16!')); }
+
+// SMART WHITEBOARD + SNIPPING + TABLET ZOOM/SPOTLIGHT
+const WB_REGISTRY = {}; let activeSnipTargetWB = null;
+function createSmartWhiteboard(mountId, titleText = "Bảng vẽ tia sáng & gương phẳng", initialHeight = 460) {
+  const mount = document.getElementById(mountId); if (!mount || WB_REGISTRY[mountId]) return;
+  mount.innerHTML = `<div class="smart-wb-wrapper"><div class="smart-wb-toolbar"><div class="wb-tool-group"><span class="wb-title-tag">✍️ ${titleText}</span><button type="button" class="wb-btn active" id="${mountId}-tool-pen" onclick="setWBTool('${mountId}','pen')">🖊️ Bút vẽ</button><button type="button" class="wb-btn" id="${mountId}-tool-line" onclick="setWBTool('${mountId}','line')">📏 Thước kẻ thẳng</button><button type="button" class="wb-btn" id="${mountId}-tool-dash" onclick="setWBTool('${mountId}','dash')">┄ Nét đứt (Pháp tuyến)</button><button type="button" class="wb-btn" id="${mountId}-tool-eraser" onclick="setWBTool('${mountId}','eraser')">🧽 Tẩy</button><button type="button" class="wb-btn" id="${mountId}-tool-move" onclick="setWBTool('${mountId}','move')">✋ Chỉnh hình</button></div><div class="wb-tool-group"><div class="color-dot active" style="background:#059669;" onclick="setWBColor('${mountId}','#059669',this)"></div><div class="color-dot" style="background:#2563eb;" onclick="setWBColor('${mountId}','#2563eb',this)"></div><div class="color-dot" style="background:#dc2626;" onclick="setWBColor('${mountId}','#dc2626',this)"></div><div class="color-dot" style="background:#0f172a;" onclick="setWBColor('${mountId}','#0f172a',this)"></div></div><div class="wb-tool-group"><button type="button" class="wb-btn snip-btn" onclick="startSnipForWB('${mountId}')">✂️ Cắt ảnh</button><button type="button" class="wb-btn" onclick="undoWB('${mountId}')">↩️ Hoàn tác</button><button type="button" class="wb-btn" onclick="changeWBHeight('${mountId}',180)">➕ Mở rộng</button><button type="button" class="wb-btn" onclick="clearWBInk('${mountId}')">🧹 Xóa nét</button><button type="button" class="wb-btn" style="color:#be123c;" onclick="clearWBAll('${mountId}')">🗑️ Xóa hết</button></div></div><div class="wb-stage" id="${mountId}-stage" style="height:${initialHeight}px;"><canvas class="wb-bg-canvas" id="${mountId}-bg"></canvas><canvas class="wb-ink-canvas" id="${mountId}-ink"></canvas></div></div>`;
+  const stage = document.getElementById(`${mountId}-stage`), bgCanvas = document.getElementById(`${mountId}-bg`), inkCanvas = document.getElementById(`${mountId}-ink`);
+  const st = { id: mountId, stage, bgCanvas, inkCanvas, bgCtx: bgCanvas.getContext('2d'), inkCtx: inkCanvas.getContext('2d'), tool: 'pen', color: '#059669', size: 3.5, drawing: false, startPt: null, lastPt: null, snapBeforeLine: null, history: [], images: [], dragImg: null, resizingImg: null, dragOffset: { x: 0, y: 0 } };
+  WB_REGISTRY[mountId] = st; resizeWB(mountId); bindWBEvents(st);
+}
+function resizeWB(id) {
+  const st = WB_REGISTRY[id]; if (!st) return; const rect = st.stage.getBoundingClientRect(); if (rect.width < 10 || rect.height < 10) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), tW = Math.round(rect.width * dpr), tH = Math.round(rect.height * dpr);
+  if (st.inkCanvas.width === tW && st.inkCanvas.height === tH) return;
+  const tmp = document.createElement('canvas'); tmp.width = st.inkCanvas.width; tmp.height = st.inkCanvas.height;
+  if (tmp.width > 0 && tmp.height > 0) tmp.getContext('2d').drawImage(st.inkCanvas, 0, 0);
+  st.bgCanvas.width = tW; st.bgCanvas.height = tH; st.inkCanvas.width = tW; st.inkCanvas.height = tH;
+  st.bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0); st.inkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (tmp.width > 0 && tmp.height > 0) { st.inkCtx.save(); st.inkCtx.setTransform(1,0,0,1,0,0); st.inkCtx.drawImage(tmp,0,0); st.inkCtx.restore(); }
+  redrawWBImages(st);
+}
+function redrawWBImages(st) { const r = st.stage.getBoundingClientRect(); st.bgCtx.clearRect(0, 0, r.width || 2000, r.height || 2000); st.images.forEach(it => { st.bgCtx.drawImage(it.img, it.x, it.y, it.w, it.h); if (st.tool === 'move') { st.bgCtx.save(); st.bgCtx.strokeStyle = '#2563eb'; st.bgCtx.lineWidth = 2; st.bgCtx.setLineDash([6,4]); st.bgCtx.strokeRect(it.x, it.y, it.w, it.h); st.bgCtx.setLineDash([]); st.bgCtx.fillStyle = '#2563eb'; st.bgCtx.fillRect(it.x + it.w - 14, it.y + it.h - 14, 14, 14); st.bgCtx.restore(); } }); }
+function saveWBHistory(st) { if (!st.inkCanvas.width) return; if (st.history.length >= 15) st.history.shift(); const s = document.createElement('canvas'); s.width = st.inkCanvas.width; s.height = st.inkCanvas.height; s.getContext('2d').drawImage(st.inkCanvas, 0, 0); st.history.push(s); }
+function bindWBEvents(st) {
+  const cv = st.inkCanvas, getPos = e => { const r = cv.getBoundingClientRect(), p = (e.touches && e.touches[0]) ? e.touches[0] : e; return { x: p.clientX - r.left, y: p.clientY - r.top }; };
+  cv.addEventListener('pointerdown', e => {
+    if (e.button !== undefined && e.button !== 0) return; e.preventDefault(); const pos = getPos(e);
+    if (st.tool === 'move') { for (let i = st.images.length - 1; i >= 0; i--) { const it = st.images[i]; if (pos.x >= it.x + it.w - 22 && pos.x <= it.x + it.w + 8 && pos.y >= it.y + it.h - 22 && pos.y <= it.y + it.h + 8) { st.resizingImg = it; return; } if (pos.x >= it.x && pos.x <= it.x + it.w && pos.y >= it.y && pos.y <= it.y + it.h) { st.dragImg = it; st.dragOffset = { x: pos.x - it.x, y: pos.y - it.y }; return; } } return; }
+    saveWBHistory(st); st.drawing = true; st.startPt = pos; st.lastPt = pos;
+    if (st.tool === 'line' || st.tool === 'dash') {
+      const snap = document.createElement('canvas'); snap.width = st.inkCanvas.width; snap.height = st.inkCanvas.height;
+      snap.getContext('2d').drawImage(st.inkCanvas, 0, 0); st.snapBeforeLine = snap; return;
+    }
+    const ctx = st.inkCtx; ctx.beginPath(); ctx.moveTo(pos.x, pos.y); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.setLineDash([]);
+    if (st.tool === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 26; ctx.strokeStyle = 'rgba(0,0,0,1)'; }
+    else { ctx.globalCompositeOperation = 'source-over'; ctx.lineWidth = st.size; ctx.strokeStyle = st.color; }
+    ctx.lineTo(pos.x + 0.1, pos.y + 0.1); ctx.stroke();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (st.tool === 'move') { if (!st.dragImg && !st.resizingImg) return; e.preventDefault(); const pos = getPos(e); if (st.resizingImg) { const ratio = st.resizingImg.aspect || (st.resizingImg.w / st.resizingImg.h); st.resizingImg.w = Math.max(80, pos.x - st.resizingImg.x); st.resizingImg.h = st.resizingImg.w / ratio; } else if (st.dragImg) { st.dragImg.x = pos.x - st.dragOffset.x; st.dragImg.y = pos.y - st.dragOffset.y; } redrawWBImages(st); return; }
+    if (!st.drawing) return; e.preventDefault(); const pos = getPos(e);
+    if (st.tool === 'line' || st.tool === 'dash') {
+      const ctx = st.inkCtx;
+      ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,st.inkCanvas.width,st.inkCanvas.height); ctx.drawImage(st.snapBeforeLine,0,0); ctx.restore();
+      ctx.save(); ctx.strokeStyle = st.color; ctx.lineWidth = st.size; ctx.lineCap = 'round';
+      ctx.setLineDash(st.tool === 'dash' ? [8, 6] : []);
+      ctx.beginPath(); ctx.moveTo(st.startPt.x, st.startPt.y); ctx.lineTo(pos.x, pos.y); ctx.stroke(); ctx.restore();
+      return;
+    }
+    st.inkCtx.quadraticCurveTo(st.lastPt.x, st.lastPt.y, (st.lastPt.x + pos.x) / 2, (st.lastPt.y + pos.y) / 2); st.inkCtx.stroke(); st.lastPt = pos;
+  });
+  window.addEventListener('pointerup', () => { st.drawing = false; st.dragImg = null; st.resizingImg = null; st.snapBeforeLine = null; st.inkCtx.globalCompositeOperation = 'source-over'; });
+}
+function setWBTool(id, t) { const st = WB_REGISTRY[id]; if (!st) return; st.tool = t; ['pen','line','dash','eraser','move'].forEach(k => { const b = document.getElementById(`${id}-tool-${k}`); if (b) b.classList.toggle('active', k === t); }); redrawWBImages(st); }
+function setWBColor(id, c, el) { const st = WB_REGISTRY[id]; if (!st) return; st.color = c; if (st.tool === 'eraser' || st.tool === 'move') setWBTool(id, 'pen'); el.parentElement.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active')); el.classList.add('active'); }
+function undoWB(id) { const st = WB_REGISTRY[id]; if (!st || !st.history.length) return; const p = st.history.pop(); st.inkCtx.save(); st.inkCtx.setTransform(1,0,0,1,0,0); st.inkCtx.clearRect(0,0,st.inkCanvas.width,st.inkCanvas.height); st.inkCtx.drawImage(p,0,0); st.inkCtx.restore(); }
+function clearWBInk(id) { const st = WB_REGISTRY[id]; if (!st) return; saveWBHistory(st); st.inkCtx.save(); st.inkCtx.setTransform(1,0,0,1,0,0); st.inkCtx.clearRect(0,0,st.inkCanvas.width,st.inkCanvas.height); st.inkCtx.restore(); }
+function clearWBAll(id) { const st = WB_REGISTRY[id]; if (!st) return; clearWBInk(id); st.images = []; redrawWBImages(st); }
+function changeWBHeight(id, d) { const st = WB_REGISTRY[id]; if (!st) return; st.stage.style.height = `${Math.max(300, st.stage.offsetHeight + d)}px`; resizeWB(id); }
+function addImageElementToWB(id, imgObj) { const st = WB_REGISTRY[id]; if (!st) return; resizeWB(id); const r = st.stage.getBoundingClientRect(), drawW = Math.min(imgObj.width, Math.max(260, r.width - 40)), ratio = imgObj.width / imgObj.height, drawH = drawW / ratio; if (drawH > r.height * 0.72 && drawH + 160 > r.height) { st.stage.style.height = `${Math.round(drawH + 160)}px`; resizeWB(id); } st.images.push({ img: imgObj, x: Math.max(16, (st.stage.getBoundingClientRect().width - drawW) / 2), y: 16, w: drawW, h: drawH, aspect: ratio }); setWBTool(id, 'line'); redrawWBImages(st); }
+function startSnipForWB(id) { activeSnipTargetWB = id; document.getElementById('snip-floating-bar').style.display = 'flex'; }
+function cancelSnipMode() { activeSnipTargetWB = null; document.getElementById('snip-floating-bar').style.display = 'none'; document.getElementById('snip-overlay').style.display = 'none'; document.getElementById('snip-rect').style.display = 'none'; }
+function beginSnipDragMode() {
+  document.getElementById('snip-floating-bar').style.display = 'none';
+  const ov = document.getElementById('snip-overlay'), rc = document.getElementById('snip-rect'); ov.style.display = 'block'; rc.style.display = 'none';
+  let sx = 0, sy = 0, drag = false;
+  function down(e) { e.preventDefault(); const p = (e.touches && e.touches[0]) ? e.touches[0] : e; sx = p.clientX; sy = p.clientY; drag = true; rc.style.left = `${sx}px`; rc.style.top = `${sy}px`; rc.style.width = '0px'; rc.style.height = '0px'; rc.style.display = 'block'; }
+  function move(e) { if (!drag) return; e.preventDefault(); const p = (e.touches && e.touches[0]) ? e.touches[0] : e; rc.style.left = `${Math.min(sx, p.clientX)}px`; rc.style.top = `${Math.min(sy, p.clientY)}px`; rc.style.width = `${Math.abs(p.clientX - sx)}px`; rc.style.height = `${Math.abs(p.clientY - sy)}px`; }
+  async function up() {
+    if (!drag) return; drag = false; ov.removeEventListener('pointerdown', down); ov.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up);
+    const box = rc.getBoundingClientRect(); ov.style.display = 'none'; rc.style.display = 'none';
+    if (box.width < 20 || box.height < 20 || !activeSnipTargetWB) { cancelSnipMode(); return; }
+    const target = activeSnipTargetWB; activeSnipTargetWB = null;
+    if (window.html2canvas) { const snap = await window.html2canvas(document.body, { x: box.left + window.scrollX, y: box.top + window.scrollY, width: box.width, height: box.height, scale: Math.min(window.devicePixelRatio || 2, 2), backgroundColor: '#ffffff', useCORS: true, logging: false }); const im = new Image(); im.onload = () => { addImageElementToWB(target, im); document.getElementById(target).scrollIntoView({ behavior: 'smooth', block: 'center' }); }; im.src = snap.toDataURL('image/png'); }
+  }
+  ov.addEventListener('pointerdown', down); ov.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+}
+
+const PAGE_SCALES = [85, 100, 115, 130, 145, 165, 185]; let pageScaleIdx = 1, spotScale = 1.35, activeSpotSrc = null;
+function applyPageScale() { document.documentElement.style.setProperty('--z', (PAGE_SCALES[pageScaleIdx] / 100).toFixed(2)); document.getElementById('page-scale-label').innerText = PAGE_SCALES[pageScaleIdx] + '%'; setTimeout(() => Object.keys(WB_REGISTRY).forEach(id => resizeWB(id)), 40); }
+function changePageScale(d) { pageScaleIdx = Math.max(0, Math.min(PAGE_SCALES.length - 1, pageScaleIdx + d)); applyPageScale(); }
+function resetPageScale() { pageScaleIdx = 1; applyPageScale(); }
+function attachSpotlightButtons() {
+  document.querySelectorAll('.zoom-block').forEach(b => { if (b.querySelector('.block-top-actions')) return; const bar = document.createElement('div'); bar.className = 'block-top-actions'; const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-spotlight'; btn.innerHTML = '🔍 Phóng to khung này'; btn.onclick = () => openSpotlight(b); bar.appendChild(btn); b.insertBefore(bar, b.firstChild); });
+  document.querySelectorAll('.ex-card').forEach(c => { if (c.querySelector('.btn-spotlight')) return; const row = c.querySelector('.ex-btn-row'); const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-spotlight'; btn.innerHTML = '🔍 Phóng to chép bài'; btn.onclick = () => openSpotlight(c); if (row) row.appendChild(btn); });
+}
+function openSpotlight(src) { activeSpotSrc = src; renderSpotClone(); document.documentElement.style.setProperty('--spot-z', spotScale.toFixed(2)); document.getElementById('spot-scale-label').innerText = Math.round(spotScale * 100) + '%'; document.getElementById('spotlight-modal').classList.add('open'); }
+function renderSpotClone() {
+  const src = activeSpotSrc; if (!src) return; const body = document.getElementById('spotlight-body'); body.innerHTML = '';
+  const cl = src.cloneNode(true); cl.querySelectorAll('.smart-wb-wrapper,[id$="-wrap"],.wb-toggle-btn,.ans-toggle-btn,.hint-btn,.btn-send-wb,.btn-spotlight,.block-top-actions').forEach(x => x.remove());
+  cl.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+  const sb = src.querySelectorAll('.quiz-opt-btn'), db = cl.querySelectorAll('.quiz-opt-btn');
+  db.forEach((b, i) => { b.removeAttribute('onclick'); b.onclick = ev => { ev.preventDefault(); if (sb[i] && !sb[i].disabled) { sb[i].click(); renderSpotClone(); } }; });
+  src.querySelectorAll('canvas').forEach((sc, i) => { const dc = cl.querySelectorAll('canvas')[i]; if (dc && sc.width > 0) { dc.width = sc.width; dc.height = sc.height; dc.getContext('2d').drawImage(sc, 0, 0); } });
+  const h = cl.querySelector('.hint-strip'), hb = document.getElementById('spot-hint-btn');
+  hb.style.display = h ? 'inline-block' : 'none';
+  const s = cl.querySelector('.solution-box'), sbtn = document.getElementById('spot-sol-btn');
+  if (s) { sbtn.style.display = 'inline-block'; s.style.display = 'block'; sbtn.innerHTML = '🙈 Ẩn lời giải'; } else sbtn.style.display = 'none';
+  body.appendChild(cl);
+}
+function toggleSpotHint() { const h = document.querySelector('#spotlight-body .hint-strip'); if (h) h.style.display = (h.style.display === 'block') ? 'none' : 'block'; }
+function toggleSpotSolution() { const s = document.querySelector('#spotlight-body .solution-box'), b = document.getElementById('spot-sol-btn'); if (!s) return; s.style.display = (s.style.display === 'none') ? 'block' : 'none'; b.innerHTML = s.style.display === 'none' ? '👁️ Hiện lời giải' : '🙈 Ẩn lời giải'; }
+function changeSpotScale(d) { spotScale = Math.max(0.95, Math.min(2.25, spotScale + d)); document.documentElement.style.setProperty('--spot-z', spotScale.toFixed(2)); document.getElementById('spot-scale-label').innerText = Math.round(spotScale * 100) + '%'; }
+function closeSpotlight() { document.getElementById('spotlight-modal').classList.remove('open'); }
+
+window.addEventListener('resize', () => Object.keys(WB_REGISTRY).forEach(id => resizeWB(id)));
+window.addEventListener('DOMContentLoaded', () => {
+  createSmartWhiteboard('wb-refl-main', 'Bảng vẽ tia sáng & gương phẳng (Có Thước kẻ thẳng & Nét đứt pháp tuyến!)', 470);
+  renderL1Quiz();
+  attachSpotlightButtons();
+  drawReflSim();
+});
+</script>
+</body>
+</html>
