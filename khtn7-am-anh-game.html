@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trò Chơi KHTN 7: Chương IV Âm Thanh &amp; Chương V Ánh Sáng (3 Chặng)</title>
+<style>
+  :root {
+    --primary: #0284c7;
+    --secondary: #4f46e5;
+    --success: #10b981;
+    --danger: #ef4444;
+    --bg-grad: linear-gradient(135deg, #0c4a6e 0%, #312e81 55%, #78350f 100%);
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --z: 1;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
+  body { background: var(--bg-grad); min-height: 100vh; color: var(--text); display: flex; flex-direction: column; align-items: center; padding: 16px; overflow-x: hidden; }
+  sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+  sup { top: -0.45em; }
+  sub { bottom: -0.25em; }
+
+  .game-wrapper { width: 100%; max-width: min(100%, calc(780px * var(--z, 1))); margin: auto; }
+  .hud-bar { background: rgba(255,255,255,0.15); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.25); border-radius: 18px; padding: 12px 18px; color: white; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+  .hud-pill { background: rgba(15,23,42,0.45); padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+  .hud-zoom-btn { background: white; color: #1e3a8a; border: none; border-radius: 6px; padding: 2px 8px; font-weight: 900; font-size: 12.5px; cursor: pointer; }
+
+  .screen { display: none; background: var(--card); border-radius: 24px; padding: 26px 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); animation: popIn 0.25s ease; overflow-wrap: break-word; }
+  .screen.active { display: block; }
+  @keyframes popIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-badge { display: inline-block; background: #fef3c7; color: #b45309; font-weight: 800; font-size: calc(13px * var(--z, 1)); padding: 6px 14px; border-radius: 999px; margin-bottom: 10px; }
+  h1.game-title { font-size: calc(25px * var(--z, 1)); font-weight: 900; color: #0f172a; margin-bottom: 8px; }
+  .subtitle { color: var(--muted); font-size: calc(15px * var(--z, 1)); margin-bottom: 18px; line-height: 1.5; }
+
+  .input-group { margin-bottom: 16px; }
+  .input-group label { display: block; font-size: calc(14px * var(--z, 1)); font-weight: 700; margin-bottom: 6px; color: #334155; }
+  .text-input { width: 100%; padding: 13px 16px; border: 2px solid #cbd5e1; border-radius: 14px; font-size: calc(16px * var(--z, 1)); font-weight: 600; outline: none; }
+  .text-input:focus { border-color: var(--primary); }
+
+  .avatar-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 20px; }
+  @media (max-width: 600px) { .avatar-grid { grid-template-columns: repeat(3, 1fr); } }
+  .avatar-card { border: 2px solid #e2e8f0; border-radius: 14px; padding: 10px 4px; font-size: 26px; text-align: center; cursor: pointer; background: #f8fafc; }
+  .avatar-card.selected { border-color: var(--primary); background: #e0f2fe; }
+
+  .stage-btn-list { display: flex; flex-direction: column; gap: 12px; }
+  .stage-btn { border: none; border-radius: 16px; padding: 16px 18px; color: white; font-size: calc(16px * var(--z, 1)); font-weight: 800; cursor: pointer; text-align: left; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
+  .stage-btn.s1 { background: linear-gradient(135deg, #0284c7, #2563eb); }
+  .stage-btn.s2 { background: linear-gradient(135deg, #d97706, #ea580c); }
+  .stage-btn.s3 { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+
+  .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #0ea5e9, #f59e0b); width: 0%; transition: width 0.3s; }
+
+  .q-box { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 18px; padding: 18px; font-size: calc(18px * var(--z, 1)); font-weight: 700; line-height: 1.55; color: #0f172a; margin-bottom: 12px; }
+  .hint-box { display: none; background: #fffbeb; border-left: 4px solid #f59e0b; padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: calc(14.5px * var(--z, 1)); color: #92400e; margin-bottom: 12px; }
+
+  .opts-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn { background: white; border: 2px solid #cbd5e1; border-radius: 14px; padding: 13px 16px; font-size: calc(16px * var(--z, 1)); font-weight: 600; color: #1e293b; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; line-height: 1.45; }
+  .opt-letter { width: 32px; height: 32px; border-radius: 9px; background: #e2e8f0; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .opt-btn.correct { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+  .opt-btn.correct .opt-letter { background: #10b981; color: white; }
+  .opt-btn.wrong { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+  .opt-btn.wrong .opt-letter { background: #ef4444; color: white; }
+
+  .explain-panel { display: none; margin-top: 14px; padding: 13px 16px; border-radius: 14px; background: #eff6ff; border-left: 5px solid #0284c7; font-size: calc(15px * var(--z, 1)); line-height: 1.55; color: #0c4a6e; }
+  .score-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+  .stat-card { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px 10px; text-align: center; }
+  .stat-card .num { font-size: 24px; font-weight: 900; color: var(--primary); }
+  .stat-card .txt { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .email-notice { background: #f0fdf4; border: 1.5px solid #86efac; color: #166534; padding: 12px 16px; border-radius: 14px; font-size: 14.5px; margin-bottom: 16px; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="game-wrapper">
+  <div class="hud-bar">
+    <div class="hud-pill" id="hud-player">🐰 Học sinh</div>
+    <div class="hud-pill" id="hud-score">⭐ Điểm: 0 XP</div>
+    <div class="hud-pill" id="hud-streak">🔥 Chuỗi đúng: 0</div>
+    <div class="hud-pill">🔍 <button type="button" class="hud-zoom-btn" onclick="stepGameZoom(-0.12)">A&minus;</button><span id="game-z-lbl">100%</span><button type="button" class="hud-zoom-btn" onclick="stepGameZoom(0.12)">A+</button></div>
+  </div>
+
+  <div id="screen-home" class="screen active">
+    <span class="hero-badge">🔊☀️ KHTN 7 &mdash; CHƯƠNG IV (ÂM THANH) &amp; CHƯƠNG V (ÁNH SÁNG)</span>
+    <h1 class="game-title">Hành Trình Âm Thanh &amp; Ánh Sáng (3 Chặng)</h1>
+    <p class="subtitle">Câu hỏi bám sát SGK, dễ hiểu, mỗi câu đều có nút <strong>💡 Xem gợi ý</strong> hỗ trợ các em khi cần. Hoàn thành bài hệ thống tự gửi kết quả về email cho cô!</p>
+
+    <div class="input-group">
+      <label for="student-name">1. Nhập họ và tên của em để nộp bài cho cô:</label>
+      <input type="text" id="student-name" class="text-input" placeholder="Ví dụ: Lê Bảo Ngọc...">
+    </div>
+
+    <div class="input-group">
+      <label>2. Chọn nhân vật đồng hành:</label>
+      <div class="avatar-grid">
+        <div class="avatar-card selected" onclick="pickAvatar('🐰', this)">🐰</div>
+        <div class="avatar-card" onclick="pickAvatar('🐼', this)">🐼</div>
+        <div class="avatar-card" onclick="pickAvatar('🦊', this)">🦊</div>
+        <div class="avatar-card" onclick="pickAvatar('🐬', this)">🐬</div>
+        <div class="avatar-card" onclick="pickAvatar('🦉', this)">🦉</div>
+        <div class="avatar-card" onclick="pickAvatar('🚀', this)">🚀</div>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label>3. Chọn chặng bài tập cô giao:</label>
+      <div class="stage-btn-list">
+        <button class="stage-btn s1" id="btn-buoi-1" onclick="startStage(1)">
+          <span>🔊 Chặng 1 &mdash; Chương IV: Âm thanh (Bài 12, 13, 14)</span>
+          <span>10 câu &rarr;</span>
+        </button>
+        <button class="stage-btn s2" id="btn-buoi-2" onclick="startStage(2)">
+          <span>☀️ Chặng 2 &mdash; Bài 15 &amp; 16: Tia sáng, Vùng tối &amp; Phản xạ</span>
+          <span>10 câu &rarr;</span>
+        </button>
+        <button class="stage-btn s3" id="btn-buoi-3" onclick="startStage(3)">
+          <span>🪞 Chặng 3 &mdash; Bài 17: Ảnh qua Gương phẳng &amp; Tổng hợp</span>
+          <span>10 câu &rarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-quiz" class="screen">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span id="q-counter" style="font-weight:800; color:#0369a1; font-size:calc(15px * var(--z, 1));">Câu 1 / 10</span>
+      <button onclick="toggleCurrentHint()" style="background:#fef3c7; color:#b45309; border:1.5px solid #fcd34d; padding:6px 12px; border-radius:999px; font-weight:800; font-size:13px; cursor:pointer;">💡 Xem gợi ý</button>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="q-progress"></div></div>
+    <div class="q-box" id="q-text"></div>
+    <div class="hint-box" id="q-hint"></div>
+    <div class="opts-list" id="q-options"></div>
+    <div class="explain-panel" id="q-explain"></div>
+    <button class="stage-btn s1" id="btn-next-q" style="display:none; margin-top:16px; width:100%; justify-content:center;" onclick="nextQ()">Câu tiếp theo &rarr;</button>
+  </div>
+
+  <div id="screen-result" class="screen" style="text-align:center;">
+    <div style="font-size:62px; margin-bottom:6px;" id="res-trophy">🏆</div>
+    <span class="hero-badge" id="res-badge">HOÀN THÀNH XUẤT SẮC</span>
+    <h2 id="res-title" style="font-size:calc(22px * var(--z, 1)); margin-bottom:6px;">Chúc mừng em!</h2>
+    <div class="score-stats">
+      <div class="stat-card"><div class="num" id="res-xp">0</div><div class="txt">Điểm XP</div></div>
+      <div class="stat-card"><div class="num" id="res-correct">0/10</div><div class="txt">Số câu đúng</div></div>
+      <div class="stat-card"><div class="num" id="res-acc">0%</div><div class="txt">Độ chính xác</div></div>
+    </div>
+    <div class="email-notice" id="email-status">⏳ Đang gửi kết quả bài làm về email của cô...</div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="stage-btn s1" style="flex:1; justify-content:center;" onclick="startStage(curStage)">🔄 Làm lại chặng này</button>
+      <button class="stage-btn s3" style="flex:1; justify-content:center;" onclick="showScreen('screen-home')">🏠 Chọn chặng khác</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TEACHER_EMAIL = "thaomy1005@gmail.com";
+
+const BANKS = {
+  1: [
+    { q: "Mọi nguồn âm khi đang phát ra âm thanh đều có chung đặc điểm nào?", correct: "Đều dao động (rung động)", wrongs: ["Đều phát sáng", "Đều chuyển động thẳng đều", "Đều làm bằng kim loại"], hint: "Chạm tay vào cổ họng khi nói hoặc mặt trống khi đánh xem thấy gì nhé!", explain: "Các vật phát ra âm (nguồn âm) đều dao động." },
+    { q: "Sóng âm KHÔNG thể truyền được trong môi trường nào dưới đây?", correct: "Chân không", wrongs: ["Không khí", "Nước", "Thanh gỗ"], hint: "Môi trường nào không có hạt vật chất nào cả?", explain: "Sóng âm truyền qua rắn, lỏng, khí; KHÔNG truyền trong chân không." },
+    { q: "Trong các môi trường rắn, lỏng, khí, sóng âm truyền NHANH NHẤT trong môi trường nào?", correct: "Chất rắn (v<sub>rắn</sub> &gt; v<sub>lỏng</sub> &gt; v<sub>khí</sub>)", wrongs: ["Chất khí", "Chất lỏng", "Tốc độ bằng nhau ở cả 3 thể"], hint: "Áp tai xuống mặt đất nghe tiếng bước chân rất sớm!", explain: "Tốc độ truyền âm lớn nhất trong chất rắn, rồi chất lỏng, chậm nhất ở chất khí." },
+    { q: "Độ TO của âm phụ thuộc vào yếu tố nào sau đây?", correct: "Biên độ dao động của nguồn âm", wrongs: ["Tần số dao động", "Màu sắc vật", "Thể tích vật"], hint: "Gõ trống mạnh làm mặt trống lệch nhiều hơn → âm to hơn!", explain: "Biên độ dao động càng lớn thì âm phát ra càng to." },
+    { q: "Độ CAO (bổng hay trầm) của âm phụ thuộc vào yếu tố nào?", correct: "Tần số dao động (Hz)", wrongs: ["Biên độ dao động", "Độ cứng mặt sàn", "Khối lượng vật"], hint: "Tần số là số dao động trong 1 giây, đơn vị Hz!", explain: "Tần số càng lớn thì âm càng cao (bổng); tần số càng nhỏ thì âm càng thấp (trầm)." },
+    { q: "Đơn vị đo tần số dao động là gì?", correct: "Héc (Hz)", wrongs: ["Mét trên giây (m/s)", "Paxcan (Pa)", "Niutơn (N)"], hint: "Kí hiệu gồm 2 chữ cái H và z!", explain: "Đơn vị đo tần số là Héc (Hz)." },
+    { q: "Một vật thực hiện được 600 dao động trong 2 giây. Tần số dao động của vật là:", correct: "300 Hz", wrongs: ["1 200 Hz", "600 Hz", "200 Hz"], hint: "Lấy số dao động (600) chia cho thời gian (2 giây)!", explain: "f = 600 : 2 = 300 Hz." },
+    { q: "Những vật nào sau đây PHẢN XẠ ÂM TỐT?", correct: "Vật cứng có bề mặt nhẵn (tường gạch phẳng, mặt đá hoa, tấm kính)", wrongs: ["Miếng xốp mềm", "Rèm vải nhung dày", "Áo len và bông gòn"], hint: "Trong phòng trống có tường gạch nhẵn dễ có tiếng vang!", explain: "Vật cứng, bề mặt nhẵn phản xạ âm tốt." },
+    { q: "Để hạn chế tiếng vang trong phòng thu âm hoặc rạp chiếu phim, người ta thường ốp tường bằng vật liệu nào?", correct: "Tấm mút xốp sần sùi và rèm vải dày (vật phản xạ âm kém)", wrongs: ["Tấm kính trơn bóng", "Tấm thép nhẵn", "Đá hoa cương bóng loáng"], hint: "Cần chọn vật liệu mềm, xốp, gồ ghề để hấp thụ bớt âm!", explain: "Mút xốp sần sùi và rèm nhung phản xạ âm kém (hấp thụ âm tốt)." },
+    { q: "Trồng nhiều cây xanh quanh trường học giúp giảm ô nhiễm tiếng ồn bằng cách nào?", correct: "Phân tán và hấp thụ bớt sóng âm trên đường truyền", wrongs: ["Làm âm thanh truyền nhanh hơn", "Tạo ra nhiều tiếng vang hơn", "Tăng biên độ nguồn âm"], hint: "Tán lá cây gồ ghề làm sóng âm bị phản xạ đi mọi hướng!", explain: "Cây xanh giúp phân tán âm thanh trên đường truyền." }
+  ],
+  2: [
+    { q: "Trong thí nghiệm về pin mặt trời, năng lượng ánh sáng được chuyển hóa thành dạng năng lượng nào?", correct: "Điện năng", wrongs: ["Âm thanh", "Động năng của gió", "Năng lượng hạt nhân"], hint: "Pin mặt trời dùng để chạy quạt, thắp sáng bóng đèn!", explain: "Pin mặt trời chuyển hóa năng lượng ánh sáng thành điện năng." },
+    { q: "Quy ước biểu diễn một tia sáng trong Vật lí (KHTN 7) là:", correct: "Một đoạn thẳng có mũi tên chỉ hướng truyền ánh sáng", wrongs: ["Một đường cong hình sin", "Một đường tròn", "Đoạn nét đứt không có mũi tên"], hint: "Ánh sáng truyền thẳng nên vẽ đoạn thẳng và nhớ có mũi tên nhé!", explain: "Tia sáng được biểu diễn bằng đoạn thẳng có mũi tên." },
+    { q: "Chùm sáng có các tia sáng giao nhau tại một điểm trên đường truyền gọi là:", correct: "Chùm sáng hội tụ", wrongs: ["Chùm sáng song song", "Chùm sáng phân kì", "Chùm sáng khuếch tán"], hint: "'Hội tụ' nghĩa là gom tụ về một điểm!", explain: "Các tia sáng giao nhau tại một điểm tạo thành chùm sáng hội tụ." },
+    { q: "Vùng tối phía sau một vật cản sáng là vùng:", correct: "Không nhận được ánh sáng từ nguồn sáng truyền tới", wrongs: ["Nhận được toàn bộ ánh sáng", "Luôn phát sáng rực rỡ", "Chỉ xuất hiện vào ban đêm"], hint: "Vật cản đã che chắn toàn bộ ánh sáng tới vùng này!", explain: "Vùng tối không nhận được ánh sáng từ nguồn sáng." },
+    { q: "Pháp tuyến của gương phẳng tại điểm tới I là đường thẳng:", correct: "Vuông góc với mặt gương tại điểm tới I (vẽ bằng nét đứt)", wrongs: ["Nằm song song với mặt gương", "Trùng với mặt gương", "Hợp với mặt gương góc 45°"], hint: "Đặt ê-ke tại I kẻ đường vuông góc với mặt gương!", explain: "Pháp tuyến IN vuông góc với mặt gương phẳng tại điểm tới I." },
+    { q: "Góc tới i là góc hợp bởi hai đường nào?", correct: "Tia tới và pháp tuyến tại điểm tới", wrongs: ["Tia tới và mặt gương phẳng", "Tia tới và tia phản xạ", "Tia phản xạ và mặt gương"], hint: "Cẩn thận bẫy nhé! Luôn đo từ tia tới đến đường PHÁP TUYẾN!", explain: "Góc tới i là góc hợp bởi tia tới SI và pháp tuyến IN." },
+    { q: "Theo định luật phản xạ ánh sáng, góc phản xạ i' có mối liên hệ nào với góc tới i?", correct: "Góc phản xạ bằng góc tới (i' = i)", wrongs: ["i' luôn lớn hơn i", "i' = 90° − i", "i' gấp đôi i"], hint: "Hai góc ở hai bên pháp tuyến luôn bằng nhau!", explain: "Định luật phản xạ ánh sáng: Góc phản xạ bằng góc tới (i' = i)." },
+    { q: "Chiếu tia sáng tới gương phẳng hợp với MẶT GƯƠNG một góc 30°. Góc tới i và góc phản xạ i' bằng:", correct: "i = 60° và i' = 60°", wrongs: ["i = 30° và i' = 30°", "i = 60° và i' = 30°", "i = 90° và i' = 30°"], hint: "Lấy 90° trừ đi góc hợp với mặt gương: 90° − 30° = ?", explain: "i = 90° − 30° = 60° ⇒ i' = i = 60°!" },
+    { q: "Khi chiếu tia sáng VUÔNG GÓC với mặt gương phẳng thì góc phản xạ i' bằng bao nhiêu độ?", correct: "0° (tia phản xạ dội ngược lại theo đường cũ)", wrongs: ["90°", "45°", "180°"], hint: "Tia tới trùng khít với pháp tuyến nên góc giữa chúng bằng 0°!", explain: "Tia tới trùng pháp tuyến ⇒ i = 0° ⇒ i' = 0°." },
+    { q: "Khi ánh sáng chiếu vào mặt tường sơn nhám (gồ ghề), các tia phản xạ đi theo mọi hướng. Hiện tượng đó gọi là:", correct: "Phản xạ khuếch tán", wrongs: ["Phản xạ gương", "Vùng tối", "Khúc xạ"], hint: "Mặt nhẵn là phản xạ gương, mặt gồ ghề là phản xạ gì nhỉ?", explain: "Bề mặt gồ ghề gây ra phản xạ khuếch tán." }
+  ],
+  3: [
+    { q: "Ảnh của một vật tạo bởi gương phẳng có đặc điểm nào sau đây?", correct: "Ảnh ảo, không hứng được trên màn chắn, lớn bằng vật", wrongs: ["Ảnh thật hứng được trên màn chắn", "Ảnh ảo luôn nhỏ hơn vật", "Ảnh ảo luôn lớn gấp đôi vật"], hint: "Khi soi gương phẳng, hình mình trong gương có to bằng mình thật không?", explain: "Ảnh qua gương phẳng là ảnh ảo, lớn bằng vật và đối xứng với vật qua gương." },
+    { q: "Khi vẽ hình trên giấy, ảnh ảo tạo bởi gương phẳng được quy ước vẽ bằng nét nào?", correct: "Vẽ bằng nét đứt", wrongs: ["Vẽ bằng nét liền thật đậm", "Vẽ bằng đường lượn sóng", "Không cần vẽ"], hint: "Ảnh ảo nằm phía sau gương nên quy ước vẽ nét gì nhỉ?", explain: "Ảnh ảo (và các đường gióng, pháp tuyến) được vẽ bằng nét đứt." },
+    { q: "Một bạn đứng cách gương phẳng 1,5 m. Ảnh của bạn đó trong gương cách gương một khoảng là:", correct: "1,5 m", wrongs: ["3 m", "0,75 m", "0 m"], hint: "Khoảng cách từ ảnh đến gương BẰNG khoảng cách từ vật đến gương!", explain: "Vật cách gương 1,5 m ⇒ Ảnh cũng cách gương 1,5 m." },
+    { q: "Tiếp theo: Một điểm sáng S đặt cách gương phẳng 10 cm. Khoảng cách từ vật S đến ảnh S' của nó là:", correct: "20 cm", wrongs: ["10 cm", "5 cm", "40 cm"], hint: "S cách gương 10 cm, S' cũng cách gương 10 cm ở phía sau ⇒ Cộng lại!", explain: "Khoảng cách từ S đến S' bằng 10 + 10 = 20 cm." },
+    { q: "Nếu bạn tiến lại GẦN gương phẳng thêm 30 cm thì ảnh của bạn trong gương sẽ:", correct: "Cũng tiến lại gần gương thêm 30 cm (độ lớn ảnh không đổi)", wrongs: ["Đi ra xa gương hơn", "To gấp đôi lên", "Đứng yên không di chuyển"], hint: "Vật và ảnh luôn đối xứng nhau qua mặt gương!", explain: "Vật lại gần gương bao nhiêu thì ảnh cũng lại gần gương bấy nhiêu; độ lớn ảnh luôn bằng vật." },
+    { q: "Đặt một mũi tên AB VUÔNG GÓC với gương phẳng (đầu mũi tên B chỉ thẳng vào gương). Ảnh A'B' có đặc điểm:", correct: "Cùng phương vuông góc với gương nhưng NGƯỢC CHIỀU với vật AB", wrongs: ["Cùng chiều với vật AB", "Song song với mặt gương", "Nằm nghiêng 45°"], hint: "Đầu B gần gương nên B' cũng gần gương ⇒ Mũi tên B' chỉ ngược ra đối đầu với B!", explain: "Vật đặt vuông góc gương phẳng cho ảnh cùng phương nhưng ngược chiều." },
+    { q: "Chiếu tia sáng tới gương phẳng sao cho góc giữa tia tới SI và tia phản xạ IR bằng 80°. Góc tới i bằng:", correct: "40°", wrongs: ["80°", "50°", "20°"], hint: "Pháp tuyến chia đôi góc giữa tia tới và tia phản xạ: lấy 80° chia 2!", explain: "Vì i = i' và i + i' = 80° ⇒ i = 80° : 2 = 40°." },
+    { q: "Vì sao ta nhìn thấy ảnh rõ nét của mình trong mặt gương phẳng nhưng KHÔNG thấy ảnh trong tờ giấy trắng?", correct: "Mặt gương nhẵn bóng gây phản xạ gương, còn tờ giấy nhám gây phản xạ khuếch tán", wrongs: ["Tờ giấy không phản xạ ánh sáng", "Gương tự phát sáng", "Ánh sáng không chiếu tới tờ giấy"], hint: "So sánh bề mặt nhẵn bóng và bề mặt gồ ghề!", explain: "Phản xạ gương tạo ảnh rõ nét, phản xạ khuếch tán không tạo ảnh." },
+    { q: "Ôn lại Chương IV: Con muỗi vỗ cánh 1 200 lần trong 2 giây. Tần số dao động cánh muỗi là:", correct: "600 Hz", wrongs: ["2 400 Hz", "1 200 Hz", "300 Hz"], hint: "Lấy 1 200 chia cho 2 giây nhé!", explain: "f = 1 200 : 2 = 600 Hz." },
+    { q: "Ôn lại Chương IV: Đánh mạnh mặt trống hơn so với đánh nhẹ sẽ làm âm thanh thay đổi như thế nào?", correct: "Biên độ dao động lớn hơn nên âm phát ra TO hơn", wrongs: ["Âm phát ra nhỏ hơn", "Tần số giảm đi", "Sóng âm không truyền được"], hint: "Đánh mạnh làm mặt trống rung mạnh (biên độ lớn)!", explain: "Đánh mạnh làm biên độ dao động tăng ⇒ Âm phát ra to hơn." }
+  ]
+};
+
+function shuffle(a) { const c = [...a]; for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
+function stripHtml(s) { return String(s || '').replace(/<sub>(.*?)<\/sub>/g, '($1)').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/<[^>]+>/g, ''); }
+
+let gameZ = 1;
+function stepGameZoom(d) { gameZ = Math.max(0.88, Math.min(1.6, gameZ + d)); document.documentElement.style.setProperty('--z', gameZ.toFixed(2)); document.getElementById('game-z-lbl').innerText = Math.round(gameZ * 100) + '%'; }
+
+let studentName = 'Học sinh', avatar = '🐰', xp = 0, streak = 0, correctTotal = 0, qIdx = 0, curStage = 1, roundQs = [], wrongLog = [];
+function pickAvatar(e, el) { avatar = e; document.querySelectorAll('.avatar-card').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); updateHud(); }
+function updateHud() { document.getElementById('hud-player').innerText = `${avatar} ${studentName}`; document.getElementById('hud-score').innerText = `⭐ Điểm: ${xp} XP`; document.getElementById('hud-streak').innerText = `🔥 Chuỗi đúng: ${streak}`; }
+function showScreen(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+
+function startStage(stNum) {
+  const inp = document.getElementById('student-name').value.trim();
+  if (!inp) { alert('Em hãy nhập họ và tên ở mục 1 trước khi bắt đầu để gửi kết quả cho cô nhé!'); document.getElementById('student-name').focus(); return; }
+  studentName = inp; curStage = stNum; xp = 0; streak = 0; correctTotal = 0; qIdx = 0; wrongLog = []; updateHud();
+  roundQs = shuffle(BANKS[stNum] || BANKS[1]).slice(0, 10).map(it => {
+    const opts = shuffle([it.correct, ...it.wrongs]);
+    return { q: it.q, opts, ans: opts.indexOf(it.correct), correctText: it.correct, hint: it.hint, explain: it.explain };
+  });
+  showScreen('screen-quiz'); renderQ();
+}
+function toggleCurrentHint() { const h = document.getElementById('q-hint'); h.style.display = (h.style.display === 'block') ? 'none' : 'block'; }
+function renderQ() {
+  const total = roundQs.length, it = roundQs[qIdx];
+  document.getElementById('q-counter').innerText = `Chặng ${curStage} • Câu ${qIdx + 1} / ${total}`;
+  document.getElementById('q-progress').style.width = `${(qIdx / total) * 100}%`;
+  document.getElementById('q-text').innerHTML = it.q;
+  const hb = document.getElementById('q-hint'); hb.style.display = 'none'; hb.innerHTML = `💡 <strong>Gợi ý:</strong> ${it.hint}`;
+  document.getElementById('q-explain').style.display = 'none';
+  document.getElementById('btn-next-q').style.display = 'none';
+  const box = document.getElementById('q-options'); box.innerHTML = '';
+  it.opts.forEach((o, i) => {
+    const b = document.createElement('button'); b.className = 'opt-btn';
+    b.innerHTML = `<span class="opt-letter">${['A','B','C','D'][i]}</span><span>${o}</span>`;
+    b.onclick = () => chooseOpt(i); box.appendChild(b);
+  });
+}
+function chooseOpt(ch) {
+  const it = roundQs[qIdx];
+  document.querySelectorAll('#q-options .opt-btn').forEach((b, i) => { b.disabled = true; if (i === it.ans) b.classList.add('correct'); else if (i === ch) b.classList.add('wrong'); });
+  const exp = document.getElementById('q-explain'); exp.style.display = 'block';
+  if (ch === it.ans) {
+    streak++; correctTotal++; const bon = Math.min(streak * 10, 50); xp += 100 + bon;
+    exp.innerHTML = `✅ <strong>Đúng rồi! Giỏi quá (+${100 + bon} XP)</strong><br>${it.explain}`;
+  } else {
+    streak = 0; wrongLog.push({ cauHoi: stripHtml(it.q), daChon: stripHtml(it.opts[ch]), dapAnDung: stripHtml(it.correctText) });
+    exp.innerHTML = `❌ <strong>Chưa đúng!</strong> Đáp án đúng: <strong>${it.correctText}</strong><br>${it.explain}`;
+  }
+  updateHud();
+  const nb = document.getElementById('btn-next-q'); nb.style.display = 'flex';
+  nb.innerText = (qIdx === roundQs.length - 1) ? '🏁 Xem điểm & Nộp bài cho cô' : 'Câu tiếp theo →';
+}
+function nextQ() { qIdx++; if (qIdx >= roundQs.length) finishStage(); else renderQ(); }
+function finishStage() {
+  showScreen('screen-result');
+  const total = roundQs.length, acc = Math.round((correctTotal / total) * 100);
+  document.getElementById('res-xp').innerText = xp;
+  document.getElementById('res-correct').innerText = `${correctTotal}/${total}`;
+  document.getElementById('res-acc').innerText = `${acc}%`;
+  document.getElementById('res-title').innerText = `${avatar} ${studentName} đã hoàn thành Chặng ${curStage}!`;
+  const names = { 1: 'Chương IV: Âm thanh (Bài 12, 13, 14)', 2: 'Chương V: Bài 15 & 16 Ánh sáng - Phản xạ', 3: 'Chương V: Bài 17 Gương phẳng & Tổng hợp' };
+  const wrongDetails = wrongLog.length === 0 ? 'Làm đúng hết 10/10 câu xuất sắc!' : wrongLog.map((w, i) => `${i + 1}. ${w.cauHoi}\n   - Chọn: ${w.daChon}\n   - Đúng: ${w.dapAnDung}`).join('\n\n');
+  const stEl = document.getElementById('email-status');
+  fetch(`https://formsubmit.co/ajax/${TEACHER_EMAIL}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      _subject: `🔊☀️ KHTN 7 (${names[curStage]}): ${studentName} - Đúng ${correctTotal}/${total} câu`,
+      'Nội dung': `KHTN 7 - ${names[curStage]}`,
+      'Họ và tên học sinh': studentName,
+      'Số câu đúng': `${correctTotal} / ${total} (${acc}%)`,
+      'Điểm XP': `${xp} XP`,
+      'Thời gian nộp': new Date().toLocaleString('vi-VN'),
+      'Các câu cần cô hướng dẫn thêm': wrongDetails
+    })
+  }).then(r => r.json()).then(() => { stEl.innerHTML = `✅ <strong>Đã gửi bài thành công!</strong> Kết quả của <strong>${studentName}</strong> đã được chuyển về hộp thư của cô.`; })
+    .catch(() => { stEl.innerHTML = `✅ Đã ghi nhận kết quả (${correctTotal}/${total} câu)! Em chụp màn hình gửi Zalo cho cô nhé.`; });
+}
+window.addEventListener('DOMContentLoaded', () => {
+  const b = new URLSearchParams(window.location.search).get('buoi');
+  if (b === '1' || b === '2' || b === '3') { const btn = document.getElementById(`btn-buoi-${b}`); if (btn) btn.style.outline = '4px solid #fde047'; }
+});
+</script>
+</body>
+</html>
