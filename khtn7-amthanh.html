@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHTN 7 - Chương IV: Âm Thanh (Bài 12, 13, 14)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<style>
+  :root {
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --secondary: #7c3aed;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --z: 1;
+    --spot-z: 1.35;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
+  body { background-color: #f0f9ff; color: var(--text); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+  sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+  sup { top: -0.45em; }
+  sub { bottom: -0.25em; }
+
+  .sticky-top-shell { position: sticky; top: 0; z-index: 900; background: #ffffff; box-shadow: 0 4px 16px rgba(15,23,42,0.1); }
+  header { background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 58%, #2563eb 100%); color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .logo-title h1 { font-size: 19.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .logo-title p { font-size: 12.5px; opacity: 0.94; margin-top: 2px; }
+
+  .zoom-bar { display: inline-flex; align-items: center; gap: 6px; background: rgba(15,23,42,0.3); border: 1.5px solid rgba(255,255,255,0.38); padding: 5px 10px; border-radius: 999px; }
+  .zoom-label { font-size: 12.5px; font-weight: 700; color: #e0f2fe; white-space: nowrap; }
+  .zoom-btn { background: #ffffff; color: #0f172a; border: none; border-radius: 8px; padding: 4px 11px; font-size: 13.5px; font-weight: 900; cursor: pointer; touch-action: manipulation; }
+  .zoom-val { background: transparent; color: #fde047; border: 1px dashed rgba(253,224,71,0.65); border-radius: 8px; padding: 3px 9px; font-size: 13px; font-weight: 800; cursor: pointer; min-width: 50px; text-align: center; }
+
+  nav.tab-bar { background: #ffffff; border-bottom: 2px solid var(--border); display: flex; overflow-x: auto; padding: 0 14px; }
+  .nav-tab { padding: 12px 15px; font-size: 14px; font-weight: 700; color: var(--muted); border: none; background: transparent; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; }
+  .nav-tab:hover { color: var(--primary); background: #f8fafc; }
+  .nav-tab.active { color: var(--primary-dark); border-bottom-color: var(--primary); background: #e0f2fe; }
+
+  main { flex: 1; max-width: min(100%, calc(1220px * var(--z, 1))); width: 100%; margin: 0 auto; padding: 22px 18px 80px; font-size: calc(16px * var(--z, 1)); }
+  .section-view { display: none; animation: fadeIn 0.25s ease; }
+  .section-view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card { background: white; border-radius: 20px; padding: 26px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); border: 1px solid var(--border); margin-bottom: 24px; overflow-wrap: break-word; }
+  .section-header { margin-bottom: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+  .section-header h2 { font-size: calc(22.5px * var(--z, 1)); font-weight: 800; color: #0c4a6e; display: flex; align-items: center; gap: 10px; line-height: 1.35; }
+  .section-header p { font-size: calc(14.5px * var(--z, 1)); color: var(--muted); margin-top: 4px; }
+
+  .btn-reset { background: #fff1f2; color: #be123c; border: 1.5px solid #fda4af; padding: 8px 15px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .btn-spotlight { background: #eef2ff; color: #3730a3; border: 1.5px solid #c7d2fe; padding: 6px 12px; border-radius: 9px; font-size: 13px !important; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .block-top-actions { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+
+  #spotlight-modal { display: none; position: fixed; inset: 0; z-index: 9600; background: rgba(15,23,42,0.85); backdrop-filter: blur(4px); padding: 14px; align-items: center; justify-content: center; }
+  #spotlight-modal.open { display: flex; }
+  .spotlight-sheet { background: #ffffff; width: 96vw; max-width: 1360px; max-height: 93vh; border-radius: 22px; box-shadow: 0 25px 60px rgba(0,0,0,0.45); display: flex; flex-direction: column; overflow: hidden; border: 2px solid #7dd3fc; }
+  .spotlight-bar { background: linear-gradient(135deg, #0c4a6e, #0284c7); color: white; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .spotlight-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .spot-btn { background: rgba(255,255,255,0.18); color: white; border: 1.5px solid rgba(255,255,255,0.4); padding: 7px 14px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .spot-btn.hint-ctl { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+  .spot-btn.primary { background: #fde047; color: #0f172a; border-color: #facc15; }
+  .spot-btn.close { background: #ef4444; color: white; border-color: #f87171; }
+  .spotlight-body { padding: 28px 30px; overflow-y: auto; flex: 1; --z: var(--spot-z, 1.35); font-size: calc(16px * var(--z, 1.35)); overflow-wrap: break-word; }
+  .spotlight-body .ex-card, .spotlight-body .theory-box, .spotlight-body .sim-panel, .spotlight-body .compare-2col { margin: 0; box-shadow: none; }
+
+  .theory-box { background: #f8fafc; border-left: 5px solid var(--primary); border-radius: 0 16px 16px 0; padding: 16px 20px; margin-bottom: 18px; font-size: calc(16px * var(--z, 1)); line-height: 1.68; }
+  .theory-box h3 { color: #0c4a6e; font-size: calc(18.5px * var(--z, 1)); margin-bottom: 8px; }
+  .formula-pill { display: inline-block; background: #e0f2fe; border: 2px solid #38bdf8; color: #0c4a6e; font-weight: 900; font-size: calc(18px * var(--z, 1)); padding: 8px 18px; border-radius: 999px; margin: 8px 0; }
+
+  .sim-panel { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 18px; padding: 18px; margin-bottom: 22px; }
+  .sim-btn { background: white; border: 1.5px solid #cbd5e1; padding: 8px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .sim-btn.play { background: linear-gradient(135deg, #0284c7, #2563eb); color: white; border: none; }
+
+  .compare-2col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 16px; margin: 16px 0; }
+  .compare-box { border-radius: 16px; padding: 18px; border: 2px solid; font-size: calc(15.5px * var(--z, 1)); line-height: 1.65; }
+  .compare-box h4 { font-size: calc(17px * var(--z, 1)); margin-bottom: 8px; }
+
+  .compare-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: calc(15.5px * var(--z, 1)); }
+  .compare-table th, .compare-table td { border: 1.5px solid #cbd5e1; padding: 11px 14px; text-align: left; line-height: 1.5; }
+  .compare-table th { background: #0369a1; color: white; font-weight: 800; text-align: center; }
+  .compare-table tr:nth-child(even) { background: #f8fafc; }
+
+  .ex-card { background: #ffffff; border: 2px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+  .ex-badge { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: calc(12.5px * var(--z, 1)); font-weight: 800; padding: 4px 12px; border-radius: 12px; margin-bottom: 8px; }
+  .ex-card .ex-title { font-size: calc(17.5px * var(--z, 1)) !important; font-weight: 700; color: #0f172a; line-height: 1.58 !important; margin-bottom: 12px; }
+  .hint-strip { display: none; background: #fffbeb; border-left: 4px solid #f59e0b; padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: calc(15px * var(--z, 1)); color: #92400e; margin-bottom: 12px; }
+  .ex-btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .hint-btn { background: #fef3c7; color: #b45309; border: 2px solid #fcd34d; border-radius: 10px; padding: 8px 14px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .ans-toggle-btn { background: #f1f5f9; color: #334155; border: 2px solid #cbd5e1; border-radius: 10px; padding: 8px 15px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .wb-toggle-btn { background: #f5f3ff; color: #6d28d9; border: 2px solid #ddd6fe; border-radius: 10px; padding: 8px 15px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .solution-box { display: none; background: #f0fdf4; border-left: 5px solid #10b981; border-radius: 0 12px 12px 0; padding: 16px 20px; margin-top: 14px; font-size: calc(16px * var(--z, 1)); line-height: 1.68; }
+
+  .quiz-opt-btn { padding: 11px 14px; text-align: left; border: 2px solid #cbd5e1; border-radius: 11px; background: white; font-size: calc(15.5px * var(--z, 1)); font-weight: 600; color: #1e293b; cursor: pointer; display: flex; align-items: center; gap: 10px; line-height: 1.45; }
+  .quiz-letter { width: 28px; height: 28px; border-radius: 7px; background: #e2e8f0; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0; }
+  .quiz-exp-box { display: none; margin-top: 10px; padding: 10px 14px; border-radius: 8px; font-size: calc(14.5px * var(--z, 1)); line-height: 1.55; }
+
+  /* SMART WHITEBOARD */
+  .smart-wb-wrapper { border: 2px solid #94a3b8; background: #f8fafc; border-radius: 16px; padding: 12px; margin: 18px 0; }
+  .smart-wb-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #cbd5e1; }
+  .wb-tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .wb-title-tag { font-size: 13.5px; font-weight: 800; color: #0c4a6e; margin-right: 6px; }
+  .wb-btn { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 700; color: #334155; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .wb-btn.active { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
+  .wb-btn.snip-btn { background: linear-gradient(135deg, #7c3aed, #6d28d9); color: white; border-color: #6d28d9; }
+  .color-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid white; box-shadow: 0 0 0 1.5px #94a3b8; cursor: pointer; }
+  .color-dot.active { transform: scale(1.22); box-shadow: 0 0 0 2.5px #1e293b; }
+  .wb-stage { position: relative; width: 100%; height: 420px; background-color: #ffffff; background-image: linear-gradient(to right, rgba(203,213,225,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(203,213,225,0.35) 1px, transparent 1px); background-size: 28px 28px; border-radius: 12px; border: 1.5px solid #cbd5e1; overflow: hidden; touch-action: none; }
+  .wb-stage canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; touch-action: none; }
+  .wb-bg-canvas { z-index: 1; }
+  .wb-ink-canvas { z-index: 2; cursor: crosshair; }
+
+  #snip-floating-bar { display: none; position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 9998; background: #0f172a; color: white; padding: 10px 18px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); align-items: center; gap: 12px; font-size: 14px; font-weight: 700; border: 2px solid #8b5cf6; }
+  #snip-overlay { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(15,23,42,0.25); cursor: crosshair; touch-action: none; }
+  #snip-rect { display: none; position: fixed; border: 2.5px dashed #0284c7; background: rgba(14,165,233,0.14); box-shadow: 0 0 0 9999px rgba(15,23,42,0.38); pointer-events: none; z-index: 10000; }
+
+  .btn-submit { background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 13px 22px; border-radius: 13px; font-size: 15.5px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+</style>
+</head>
+<body>
+
+<div id="snip-floating-bar">
+  <span>✂️ Cuộn đến nội dung muốn cắt, rồi bấm:</span>
+  <button onclick="beginSnipDragMode()" style="background:#8b5cf6; color:white; border:none; padding:6px 14px; border-radius:999px; font-weight:800; cursor:pointer;">🎯 Kéo chọn vùng cắt</button>
+  <button onclick="cancelSnipMode()" style="background:#334155; color:white; border:none; padding:6px 12px; border-radius:999px; font-weight:700; cursor:pointer;">✖ Hủy</button>
+</div>
+<div id="snip-overlay"></div>
+<div id="snip-rect"></div>
+
+<div id="spotlight-modal" onclick="if(event.target===this) closeSpotlight()">
+  <div class="spotlight-sheet">
+    <div class="spotlight-bar">
+      <div style="font-size:15.5px; font-weight:800;">🔍 CHẾ ĐỘ PHÓNG TO CHÉP BÀI (TỰ ĐỘNG XUỐNG DÒNG)</div>
+      <div class="spotlight-controls">
+        <button type="button" class="spot-btn" onclick="changeSpotScale(-0.15)">A&minus;</button>
+        <span id="spot-scale-label" style="font-weight:900; color:#fde047; min-width:50px; text-align:center;">135%</span>
+        <button type="button" class="spot-btn" onclick="changeSpotScale(0.15)">A+</button>
+        <button type="button" class="spot-btn hint-ctl" id="spot-hint-btn" style="display:none;" onclick="toggleSpotHint()">💡 Gợi ý</button>
+        <button type="button" class="spot-btn primary" id="spot-sol-btn" style="display:none;" onclick="toggleSpotSolution()">👁️ Lời giải</button>
+        <button type="button" class="spot-btn close" onclick="closeSpotlight()">✖ Thu nhỏ</button>
+      </div>
+    </div>
+    <div class="spotlight-body" id="spotlight-body"></div>
+  </div>
+</div>
+
+<div class="sticky-top-shell">
+  <header>
+    <div class="logo-title">
+      <h1><span>🔊</span> KHTN 7 &mdash; CHƯƠNG IV: ÂM THANH (BÀI 12, 13, 14)</h1>
+      <p>Sóng âm &bull; Độ to và độ cao của âm &bull; Phản xạ âm, chống ô nhiễm tiếng ồn (Trọng tâm định tính SGK)</p>
+    </div>
+    <div class="zoom-bar">
+      <span class="zoom-label">🔍 Cỡ chữ:</span>
+      <button type="button" class="zoom-btn" onclick="changePageScale(-1)">A&minus;</button>
+      <button type="button" class="zoom-val" id="page-scale-label" onclick="resetPageScale()">100%</button>
+      <button type="button" class="zoom-btn" onclick="changePageScale(1)">A+</button>
+    </div>
+  </header>
+
+  <nav class="tab-bar">
+    <button class="nav-tab active" onclick="switchTab('tab-b12', this)">1. Bài 12: Sóng âm &amp; Truyền âm</button>
+    <button class="nav-tab" onclick="switchTab('tab-b13', this)">2. Bài 13: Độ to &amp; Độ cao (Nghe thử âm thật!)</button>
+    <button class="nav-tab" onclick="switchTab('tab-b14', this)">3. Bài 14: Phản xạ âm &amp; Chống tiếng ồn</button>
+    <button class="nav-tab" onclick="switchTab('tab-ex', this)">4. Luyện tập Định tính Chương IV</button>
+    <button class="nav-tab" onclick="switchTab('tab-hw', this)" style="color:#b45309;">5. Bài tập về nhà Chương IV 📤</button>
+  </nav>
+</div>
+
+<main>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 1: BÀI 12 - SÓNG ÂM                                                   -->
+  <!-- ========================================================================= -->
+  <section id="tab-b12" class="section-view active">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2><span>🎵</span> 1. BÀI 12: SÓNG ÂM &amp; SỰ TRUYỀN SÓNG ÂM</h2>
+          <p>Nắm chắc 3 ý cốt lõi: Nguồn âm là gì? Sóng âm là gì? Âm truyền được qua những môi trường nào?</p>
+        </div>
+      </div>
+
+      <div class="theory-box zoom-block">
+        <h3>1.1. Nguồn âm và Sóng âm (Chuẩn SGK KHTN 7)</h3>
+        &bull; <strong>Nguồn âm</strong> là vật phát ra âm thanh. <strong>Đặc điểm chung của mọi nguồn âm:</strong> Khi phát ra âm, các vật đều <strong>dao động</strong> (rung qua rung lại quanh vị trí cân bằng).<br>
+        &nbsp;&nbsp;&ndash; <em>Ví dụ:</em> Khi gảy đàn thì dây đàn dao động; khi đánh trống thì mặt trống dao động; khi nói chuyện thì dây thanh quản ở cổ họng ta rung lên.<br>
+        &bull; <strong>Sóng âm</strong> là sự lan truyền dao động của nguồn âm ra môi trường xung quanh.
+      </div>
+
+      <div class="sim-panel zoom-block">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <strong style="font-size:calc(16.5px * var(--z, 1)); color:#0c4a6e;">🔬 Mô phỏng: Môi trường nào truyền được sóng âm?</strong>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="sim-btn play" onclick="runMediumSim('gas')">💨 Không khí (Khí)</button>
+            <button class="sim-btn play" onclick="runMediumSim('liquid')">💧 Nước (Lỏng)</button>
+            <button class="sim-btn play" onclick="runMediumSim('solid')">🪵 Gỗ / Sắt (Rắn)</button>
+            <button class="sim-btn" style="border-color:#ef4444; color:#b91c1c;" onclick="runMediumSim('vacuum')">🌌 Chân không (Hút hết khí)</button>
+          </div>
+        </div>
+        <canvas id="mediumCanvas" width="840" height="210" style="width:100%; height:auto; background:white; border-radius:14px; border:1.5px solid #cbd5e1;"></canvas>
+        <div id="medium-caption" style="margin-top:10px; padding:12px 16px; background:#e0f2fe; border-radius:10px; font-weight:700; color:#0c4a6e;">
+          Chọn 1 trong 4 môi trường phía trên để quan sát tốc độ lan truyền sóng âm từ chiếc chuông đến tai người nghe!
+        </div>
+      </div>
+
+      <div class="theory-box zoom-block" style="background:#f0fdf4; border-left-color:#10b981;">
+        <h3 style="color:#065f46;">1.2. Môi trường truyền âm (Rất hay ra kiểm tra!)</h3>
+        &bull; Sóng âm truyền được trong các môi trường: <strong>Chất rắn, Chất lỏng và Chất khí</strong>.<br>
+        &bull; Sóng âm <strong>KHÔNG truyền được trong CHÂN KHÔNG</strong> (vì chân không không có các hạt vật chất để truyền dao động &rArr; Các nhà du hành vũ trụ ngoài khoảng không không thể nói chuyện trực tiếp mà phải dùng bộ đàm sóng vô tuyến!).<br>
+        &bull; <strong>So sánh tốc độ truyền âm:</strong> Truyền <strong>nhanh nhất trong chất rắn</strong>, chậm hơn trong chất lỏng và chậm nhất trong chất khí: <strong>v<sub>rắn</sub> &gt; v<sub>lỏng</sub> &gt; v<sub>khí</sub></strong>.
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 2: BÀI 13 - ĐỘ TO VÀ ĐỘ CAO CỦA ÂM (NGHE THỬ ÂM THẬT TRÊN TV!)        -->
+  <!-- ========================================================================= -->
+  <section id="tab-b13" class="section-view">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2><span>🎚️</span> 2. BÀI 13: ĐỘ TO VÀ ĐỘ CAO CỦA ÂM</h2>
+          <p>Phân biệt thật rõ cặp khái niệm dễ nhầm nhất chương: Biên độ &harr; Độ to | Tần số &harr; Độ cao</p>
+        </div>
+      </div>
+
+      <!-- MÔ PHỎNG SÓNG ÂM + PHÁT ÂM THANH THẬT BẰNG WEB AUDIO -->
+      <div class="sim-panel zoom-block">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <strong style="font-size:calc(16.5px * var(--z, 1)); color:#0c4a6e;">🎹 Phòng thí nghiệm Âm thanh trực tiếp: Chỉnh Biên độ &amp; Tần số rồi bấm NGHE THỬ!</strong>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="sim-btn play" onclick="playToneSample()">🔊 Bấm NGHE thử âm này (1,2 giây)</button>
+            <button class="sim-btn" onclick="presetWave(85, 220)">🥁 Âm TO &amp; TRẦM</button>
+            <button class="sim-btn" onclick="presetWave(25, 660)">🐦 Âm NHỎ &amp; BỔNG</button>
+          </div>
+        </div>
+        <canvas id="waveCanvas" width="840" height="215" style="width:100%; height:auto; background:#0f172a; border-radius:14px;"></canvas>
+        <div class="compare-2col" style="margin-top:12px; margin-bottom:0;">
+          <div style="background:white; padding:12px 15px; border-radius:12px; border:1.5px solid #cbd5e1;">
+            <label style="font-weight:800; color:#b91c1c; display:block; margin-bottom:6px;">
+              1. Biên độ dao động (Độ cao gợn sóng): <span id="amp-lbl">55</span>% &rarr; <span id="amp-desc">Âm vừa</span>
+            </label>
+            <input type="range" id="amp-slider" min="15" max="95" value="55" style="width:100%;" oninput="updateWaveUI()">
+          </div>
+          <div style="background:white; padding:12px 15px; border-radius:12px; border:1.5px solid #cbd5e1;">
+            <label style="font-weight:800; color:#1d4ed8; display:block; margin-bottom:6px;">
+              2. Tần số dao động (Số gợn sóng/giây): <span id="freq-lbl">440</span> Hz &rarr; <span id="freq-desc">Âm trung bình</span>
+            </label>
+            <input type="range" id="freq-slider" min="180" max="880" step="20" value="440" style="width:100%;" oninput="updateWaveUI()">
+          </div>
+        </div>
+      </div>
+
+      <!-- BẢNG SO SÁNH ĐỘ TO vs ĐỘ CAO (CHÉP BÀI CỰC DỄ NHỚ CHO HS YẾU) -->
+      <div class="compare-2col zoom-block">
+        <div class="compare-box" style="background:#fef2f2; border-color:#fca5a5;">
+          <h4 style="color:#b91c1c;">📢 ĐỘ TO CỦA ÂM &harr; BIÊN ĐỘ DAO ĐỘNG</h4>
+          &bull; <strong>Biên độ dao động</strong> là độ lệch lớn nhất của vật dao động so với vị trí cân bằng.<br>
+          &bull; <strong>Quy tắc nhớ:</strong><br>
+          &nbsp;&ndash; Biên độ dao động càng <strong>LỚN</strong> (gõ mạnh) &rArr; Âm phát ra càng <strong>TO</strong>.<br>
+          &nbsp;&ndash; Biên độ dao động càng <strong>NHỎ</strong> (gõ nhẹ) &rArr; Âm phát ra càng <strong>NHỎ</strong>.<br>
+          &bull; <em>Ví dụ:</em> Gảy dây đàn mạnh thì dây đàn lệch rộng &rarr; nghe to hơn gảy nhẹ.
+        </div>
+
+        <div class="compare-box" style="background:#eff6ff; border-color:#93c5fd;">
+          <h4 style="color:#1d4ed8;">🎼 ĐỘ CAO CỦA ÂM &harr; TẦN SỐ (Hz)</h4>
+          &bull; <strong>Tần số</strong> là <strong>số dao động</strong> vật thực hiện được trong <strong>1 giây</strong>. Đơn vị đo tần số là <strong>Héc (kí hiệu: Hz)</strong>.<br>
+          <div class="formula-pill">Tần số = Số dao động : Thời gian (giây)</div><br>
+          &bull; <strong>Quy tắc nhớ:</strong><br>
+          &nbsp;&ndash; Tần số càng <strong>LỚN</strong> (rung nhanh) &rArr; Âm càng <strong>CAO (bổng)</strong>.<br>
+          &nbsp;&ndash; Tần số càng <strong>NHỎ</strong> (rung chậm) &rArr; Âm càng <strong>THẤP (trầm)</strong>.<br>
+          &bull; <em>Ví dụ:</em> Tiếng muỗi bay (cánh vỗ rất nhanh) cao, bổng hơn tiếng trống trường (mặt trống rung chậm, trầm).
+        </div>
+      </div>
+
+      <div class="ex-card">
+        <span class="ex-badge">Ví dụ tính nhanh Tần số (Mức cơ bản SGK)</span>
+        <div class="ex-title">
+          Một con ong mật khi bay đập cánh được <strong>600 lần trong 2 giây</strong>. Một con muỗi đập cánh được <strong>1 500 lần trong 3 giây</strong>.<br>
+          a) Tính tần số dao động cánh của ong mật và muỗi.<br>
+          b) Âm thanh do con nào phát ra <strong>cao (bổng) hơn</strong>? Vì sao?
+        </div>
+        <div class="ex-btn-row">
+          <button class="hint-btn" onclick="toggleEl('hint-b13-1')">💡 Gợi ý</button>
+          <button class="wb-toggle-btn" onclick="toggleInlineWB('wb-b13-wrap', 'wb-b13')">✍️ Bảng viết</button>
+          <button class="ans-toggle-btn" onclick="toggleAns('sol-b13-1', this)">👁️ Xem lời giải chuẩn</button>
+        </div>
+        <div id="hint-b13-1" class="hint-strip">Lấy Số lần đập cánh CHIA cho số giây để ra Tần số (Hz). Con nào có tần số lớn hơn thì phát ra âm cao hơn!</div>
+        <div id="wb-b13-wrap" style="display:none;"><div id="wb-b13"></div></div>
+        <div id="sol-b13-1" class="solution-box">
+          &bull; a) Tần số dao động cánh của ong mật: f<sub>ong</sub> = 600 : 2 = <strong>300 Hz</strong>.<br>
+          &bull; Tần số dao động cánh của muỗi: f<sub>muỗi</sub> = 1 500 : 3 = <strong>500 Hz</strong>.<br>
+          &bull; b) Vì f<sub>muỗi</sub> &gt; f<sub>ong</sub> (500 Hz &gt; 300 Hz) nên âm do <strong>con muỗi phát ra cao (bổng) hơn</strong> âm của con ong mật!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 3: BÀI 14 - PHẢN XẠ ÂM & CHỐNG Ô NHIỄM TIẾNG ỒN                       -->
+  <!-- ========================================================================= -->
+  <section id="tab-b14" class="section-view">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2><span>🏔️</span> 3. BÀI 14: PHẢN XẠ ÂM &amp; CHỐNG Ô NHIỄM TIẾNG ỒN</h2>
+          <p>Phân biệt vật phản xạ âm tốt / kém và 3 nhóm biện pháp chống ô nhiễm tiếng ồn theo SGK</p>
+        </div>
+      </div>
+
+      <div class="theory-box zoom-block">
+        <h3>3.1. Phản xạ âm và Tiếng vang</h3>
+        &bull; <strong>Phản xạ âm</strong> là hiện tượng sóng âm khi gặp mặt chắn bị dội ngược trở lại.<br>
+        &bull; <strong>Tiếng vang</strong> hình thành khi âm phản xạ nghe được <strong>tách biệt</strong> với âm truyền trực tiếp (âm phản xạ đến tai chậm hơn âm trực tiếp ít nhất <strong>1/15 giây</strong>).<br>
+        &nbsp;&nbsp;&ndash; <em>Ví dụ:</em> Hét to trong hang động lớn, đứng trước vách núi đá hay trong căn phòng rộng trống không sẽ nghe thấy tiếng vang vọng lại!
+      </div>
+
+      <div class="compare-2col zoom-block">
+        <div class="compare-box" style="background:#eff6ff; border-color:#60a5fa;">
+          <h4 style="color:#1e40af;">🪞 VẬT PHẢN XẠ ÂM TỐT</h4>
+          &bull; <strong>Đặc điểm bề mặt:</strong> <strong>Cứng</strong> và có bề mặt <strong>nhẵn, phẳng</strong>.<br>
+          &bull; <strong>Ví dụ chuẩn SGK:</strong> Tường gạch trát phẳng, mặt đá hoa cương, tấm kính, tấm kim loại phẳng, mặt gương, vách đá núi.
+        </div>
+
+        <div class="compare-box" style="background:#f0fdf4; border-color:#4ade80;">
+          <h4 style="color:#15803d;">🧸 VẬT PHẢN XẠ ÂM KÉM (HẤP THỤ ÂM TỐT)</h4>
+          &bull; <strong>Đặc điểm bề mặt:</strong> <strong>Mềm, xốp</strong> hoặc có bề mặt <strong>gồ ghề, sần sùi</strong>.<br>
+          &bull; <strong>Ví dụ chuẩn SGK:</strong> Miếng xốp, tấm bông, rèm vải nhung dày, áo len, ghế đệm mút, tường phòng thu âm dán mút sần sùi (làm giảm tiếng vang!).
+        </div>
+      </div>
+
+      <div class="theory-box zoom-block" style="background:#fffbeb; border-left-color:#f59e0b;">
+        <h3 style="color:#92400e;">3.2. Chống ô nhiễm tiếng ồn (3 biện pháp trọng tâm SGK)</h3>
+        Tiếng ồn gây ô nhiễm khi nó <strong>to và kéo dài</strong>, ảnh hưởng xấu đến sức khỏe (mất ngủ, nhức đầu, giảm thính lực) và hoạt động của con người. Có <strong>3 nhóm biện pháp</strong> giảm tiếng ồn:<br>
+        1) <strong>Tác động vào nguồn âm (giảm độ to):</strong> Treo biển &ldquo;Cấm bóp còi&rdquo; gần bệnh viện/trường học, đi nhẹ nói khẽ, không mở loa quá to.<br>
+        2) <strong>Phân tán âm trên đường truyền:</strong> Trồng nhiều <strong>cây xanh</strong> xung quanh trường học, bệnh viện, dọc đại lộ để tán lá hấp thụ và phân tán âm theo nhiều hướng.<br>
+        3) <strong>Ngăn chặn đường truyền âm:</strong> Xây tường chắn cao, lắp <strong>cửa kính 2 lớp cách âm</strong>, đóng kín cửa, treo rèm vải dày, công nhân đeo <strong>nút bịt tai chống ồn</strong>.
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 4: LUYỆN TẬP ĐỊNH TÍNH CHƯƠNG IV (10 TRẮC NGHIỆM + 4 TỰ LUẬN)          -->
+  <!-- ========================================================================= -->
+  <section id="tab-ex" class="section-view">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2><span>📝</span> 4. BÀI TẬP CỦNG CỐ CHƯƠNG IV: ÂM THANH (ĐỊNH TÍNH TRỌNG TÂM)</h2>
+          <p>10 câu trắc nghiệm nhận diện nhanh + 4 câu tự luận giải thích ngắn gọn hay ra kiểm tra</p>
+        </div>
+        <button class="btn-reset" onclick="resetSoundExercises()">🔄 Làm lại toàn bộ Phần 4</button>
+      </div>
+
+      <h3 style="color:#0c4a6e; margin-bottom:12px;">4.1. Trắc nghiệm củng cố (Điểm: <span id="snd-score" style="color:#059669;">0/10</span>)</h3>
+      <div id="snd-quiz-box"></div>
+
+      <hr style="margin:26px 0; border:none; border-top:2px dashed #cbd5e1;">
+
+      <h3 style="color:#0c4a6e; margin-bottom:12px;">4.2. Tự luận định tính giải thích ngắn gọn (4 câu trọng tâm)</h3>
+
+      <div class="ex-card" id="se-1">
+        <span class="ex-badge">Câu 1 &bull; Bài 12: Truyền âm trong chất rắn &amp; chân không</span>
+        <div class="ex-title">Ngày xưa để sớm phát hiện tiếng vó ngựa của quân địch ở rất xa, người ta thường áp sát tai xuống mặt đất để nghe. Hãy giải thích vì sao?</div>
+        <div class="ex-btn-row">
+          <button class="hint-btn" onclick="toggleEl('sh-1')">💡 Gợi ý</button>
+          <button class="ans-toggle-btn" onclick="toggleAns('ss-1', this)">👁️ Xem lời giải chuẩn</button>
+        </div>
+        <div id="sh-1" class="hint-strip">So sánh tốc độ truyền âm trong mặt đất (chất rắn) và trong không khí (chất khí)!</div>
+        <div id="ss-1" class="solution-box">Vì tốc độ truyền âm trong <strong>chất rắn (mặt đất) lớn hơn nhiều lần</strong> so với trong chất khí (không khí), nên áp tai xuống đất sẽ nghe được tiếng vó ngựa sớm hơn và rõ hơn!</div>
+      </div>
+
+      <div class="ex-card" id="se-2">
+        <span class="ex-badge">Câu 2 &bull; Bài 13: Phân biệt Độ to và Độ cao</span>
+        <div class="ex-title">Khi gảy một sợi dây đàn ghi-ta: muốn âm phát ra <strong>TO HƠN</strong> ta làm thế nào? Còn muốn âm phát ra <strong>CAO (BỔNG) HƠN</strong> ta làm thế nào?</div>
+        <div class="ex-btn-row">
+          <button class="hint-btn" onclick="toggleEl('sh-2')">💡 Gợi ý</button>
+          <button class="ans-toggle-btn" onclick="toggleAns('ss-2', this)">👁️ Xem lời giải chuẩn</button>
+        </div>
+        <div id="sh-2" class="hint-strip">Độ to gắn với biên độ (gảy mạnh/nhẹ); Độ cao gắn với tần số (dây căng/ngắn rung nhanh hơn)!</div>
+        <div id="ss-2" class="solution-box">
+          &bull; Muốn âm <strong>TO hơn</strong>: Gảy dây đàn <strong>mạnh hơn</strong> để <strong>biên độ dao động lớn hơn</strong>.<br>
+          &bull; Muốn âm <strong>CAO (bổng) hơn</strong>: Vặn cho dây đàn <strong>căng hơn</strong> (hoặc bấm phím làm ngắn phần dây dao động) để dây dao động nhanh hơn &rArr; <strong>tần số lớn hơn</strong>.
+        </div>
+      </div>
+
+      <div class="ex-card" id="se-3">
+        <span class="ex-badge">Câu 3 &bull; Bài 14: Phòng hát / Rạp chiếu phim chống tiếng vang</span>
+        <div class="ex-title">Tại sao tường của các rạp chiếu phim, phòng thu âm hay hội trường lớn thường được làm <strong>sần sùi</strong> và treo thêm <strong>rèm vải nhung dày</strong>?</div>
+        <div class="ex-btn-row">
+          <button class="hint-btn" onclick="toggleEl('sh-3')">💡 Gợi ý</button>
+          <button class="ans-toggle-btn" onclick="toggleAns('ss-3', this)">👁️ Xem lời giải chuẩn</button>
+        </div>
+        <div id="sh-3" class="hint-strip">Tường sần sùi và rèm nhung là vật phản xạ âm tốt hay kém?</div>
+        <div id="ss-3" class="solution-box">Vì tường sần sùi và rèm vải nhung là các <strong>vật phản xạ âm kém (hấp thụ âm tốt)</strong>, giúp hạn chế âm bị dội đi dội lại gây ra <strong>tiếng vang</strong> khó nghe, làm âm thanh trong rạp rõ ràng hơn.</div>
+      </div>
+
+      <div class="ex-card" id="se-4">
+        <span class="ex-badge">Câu 4 &bull; Bài 14: Biện pháp chống ô nhiễm tiếng ồn cho trường học</span>
+        <div class="ex-title">Một ngôi trường nằm sát mặt đường quốc lộ rất ồn ào bởi tiếng còi và động cơ xe tải. Em hãy nêu <strong>3 biện pháp cụ thể</strong> giúp giảm tiếng ồn ảnh hưởng đến giờ học của lớp!</div>
+        <div class="ex-btn-row">
+          <button class="hint-btn" onclick="toggleEl('sh-4')">💡 Gợi ý</button>
+          <button class="ans-toggle-btn" onclick="toggleAns('ss-4', this)">👁️ Xem lời giải chuẩn</button>
+        </div>
+        <div id="sh-4" class="hint-strip">Nhớ 3 nhóm: Giảm nguồn âm (biển báo) — Phân tán (cây xanh) — Ngăn chặn (tường/cửa)!</div>
+        <div id="ss-4" class="solution-box">
+          1) Đề nghị đặt biển báo <strong>&ldquo;Cấm bóp còi&rdquo;</strong> đoạn đường qua cổng trường (tác động nguồn âm).<br>
+          2) <strong>Trồng nhiều cây xanh</strong> dọc tường rào và sân trường để phân tán âm thanh.<br>
+          3) <strong>Xây tường rào cao</strong> chắn âm và lắp <strong>cửa kính cách âm</strong>, đóng cửa khi xe chạy ồn (ngăn chặn đường truyền âm).
+        </div>
+      </div>
+
+      <div id="wb-snd-tab4"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 5: BÀI TẬP VỀ NHÀ CHƯƠNG IV                                           -->
+  <!-- ========================================================================= -->
+  <section id="tab-hw" class="section-view">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2><span>📤</span> 5. BÀI TẬP VỀ NHÀ TRỰC TUYẾN — CHƯƠNG IV: ÂM THANH</h2>
+          <p>Trò chơi trắc nghiệm Chặng 1 (có nút 💡 Gợi ý hỗ trợ HS yếu) &mdash; Nộp điểm về <strong>thaomy1005@gmail.com</strong></p>
+        </div>
+      </div>
+      <div style="background:#e0f2fe; border:2px solid #7dd3fc; border-radius:16px; padding:20px; margin-bottom:16px;">
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="https://manduong1502.github.io/khtn8-game/khtn7-am-anh-game.html?buoi=1" target="_blank" class="btn-submit" style="background:linear-gradient(135deg,#0284c7,#2563eb);">🔗 Mở Bài tập về nhà Chương IV (Âm thanh)</a>
+          <button class="btn-submit" onclick="copyZaloHW()">📋 Sao chép tin nhắn Zalo gửi lớp</button>
+        </div>
+      </div>
+      <textarea id="zalo-hw" style="width:100%; height:165px; padding:14px; border:2px solid #cbd5e1; border-radius:12px; font-size:14.5px; line-height:1.55;">Cô gửi các em bài tập ôn luyện trực tuyến Chương IV - Âm thanh (Bài 12, 13, 14 - KHTN 7):
+🔗 Link làm bài: https://manduong1502.github.io/khtn8-game/khtn7-am-anh-game.html?buoi=1
+
+Hướng dẫn:
+1. Em nhập đầy đủ họ và tên và chọn "Chặng 1 - Chương IV: Âm thanh (Bài 12, 13, 14)".
+2. Nếu câu nào chưa nhớ rõ, em bấm nút "💡 Xem gợi ý" rồi chọn đáp án nhé!
+3. Kết quả sẽ tự động gửi về email thaomy1005@gmail.com để cô xem trước buổi học tới. Chúc các em làm bài thật tốt!</textarea>
+    </div>
+  </section>
+
+</main>
+
+<script>
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => {
+    Object.keys(WB_REGISTRY).forEach(id => resizeWB(id));
+    if (tabId === 'tab-b12') drawMediumSim();
+    if (tabId === 'tab-b13') updateWaveUI();
+  }, 40);
+}
+function toggleEl(id) { const e = document.getElementById(id); if (e) e.style.display = (e.style.display === 'block') ? 'none' : 'block'; }
+function toggleAns(id, btn) {
+  const e = document.getElementById(id); if (!e) return;
+  if (e.style.display === 'block') { e.style.display = 'none'; if (btn) btn.innerHTML = '👁️ Xem lời giải chuẩn'; }
+  else { e.style.display = 'block'; if (btn) btn.innerHTML = '🙈 Ẩn lời giải chuẩn'; }
+}
+
+// =============================================================================
+// MÔ PHỎNG 1: SỰ TRUYỀN SÓNG ÂM TRONG 4 MÔI TRƯỜNG (BÀI 12)
+// =============================================================================
+let medType = 'gas', medPos = 0, medRaf = null;
+const MED_INFO = {
+  gas:    { lbl: 'Không khí (~340 m/s)', speed: 3.5, bg: '#f0f9ff', msg: '💨 Sóng âm truyền được qua KHÔNG KHÍ (tốc độ khoảng 340 m/s — chậm nhất trong 3 thể).' },
+  liquid: { lbl: 'Nước (~1 500 m/s)', speed: 6.5, bg: '#dbeafe', msg: '💧 Sóng âm truyền trong NƯỚC (chất lỏng) nhanh hơn trong không khí khoảng 4 lần!' },
+  solid:  { lbl: 'Thanh thép / gỗ (~5 000 m/s)', speed: 10.5, bg: '#fef3c7', msg: '🪵 Sóng âm truyền NHANH NHẤT trong CHẤT RẮN (áp tai xuống mặt bàn gỗ gõ nhẹ nghe cực rõ)!' },
+  vacuum: { lbl: 'Chân không (0 m/s)', speed: 0, bg: '#1e293b', msg: '🌌 KHÔNG NGHE THẤY GÌ! Sóng âm KHÔNG truyền được trong CHÂN KHÔNG vì không có hạt vật chất truyền dao động!' }
+};
+function runMediumSim(type) {
+  medType = type; medPos = 0;
+  document.getElementById('medium-caption').innerText = MED_INFO[type].msg;
+  cancelAnimationFrame(medRaf);
+  function step() {
+    if (MED_INFO[medType].speed > 0) medPos += MED_INFO[medType].speed;
+    drawMediumSim();
+    if (medPos < 540 && MED_INFO[medType].speed > 0) medRaf = requestAnimationFrame(step);
+  }
+  step();
+}
+function drawMediumSim() {
+  const cv = document.getElementById('mediumCanvas'); if (!cv) return;
+  const ctx = cv.getContext('2d'), info = MED_INFO[medType];
+  ctx.fillStyle = info.bg; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.font = '50px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('🔔', 95, 118);
+  ctx.fillText(medType === 'vacuum' ? '🙉' : '👂', 745, 118);
+  ctx.fillStyle = medType === 'vacuum' ? '#fde047' : '#0c4a6e';
+  ctx.font = 'bold 16px sans-serif';
+  ctx.fillText('Môi trường: ' + info.lbl, cv.width / 2, 34);
+  if (medType === 'vacuum') {
+    ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(220, 65); ctx.lineTo(290, 145); ctx.moveTo(290, 65); ctx.lineTo(220, 145); ctx.stroke();
+    ctx.fillStyle = '#fca5a5'; ctx.fillText('Sóng âm bị chặn hoàn toàn — Không truyền qua chân không!', cv.width / 2, 182);
+  } else {
+    for (let i = 0; i < 4; i++) {
+      const r = Math.max(0, medPos - i * 55);
+      if (r > 0 && 130 + r < 700) {
+        ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(130, 105, r, -0.55, 0.55); ctx.stroke();
+      }
+    }
+    if (medPos >= 540) {
+      ctx.fillStyle = '#059669'; ctx.fillText('✅ Âm thanh đã truyền tới tai người nghe!', cv.width / 2, 182);
+    }
+  }
+}
+
+// =============================================================================
+// MÔ PHỎNG 2: BIÊN ĐỘ (ĐỘ TO) & TẦN SỐ (ĐỘ CAO) + PHÁT ÂM THANH THẬT (BÀI 13)
+// =============================================================================
+let audioCtx = null;
+function presetWave(a, f) {
+  document.getElementById('amp-slider').value = a;
+  document.getElementById('freq-slider').value = f;
+  updateWaveUI();
+  playToneSample();
+}
+function updateWaveUI() {
+  const amp = Number(document.getElementById('amp-slider').value);
+  const freq = Number(document.getElementById('freq-slider').value);
+  document.getElementById('amp-lbl').innerText = amp;
+  document.getElementById('amp-desc').innerText = amp < 38 ? 'Âm NHỎ (biên độ nhỏ)' : (amp > 70 ? 'Âm TO (biên độ lớn)' : 'Âm vừa');
+  document.getElementById('freq-lbl').innerText = freq;
+  document.getElementById('freq-desc').innerText = freq < 320 ? 'Âm TRẦM / THẤP (tần số nhỏ)' : (freq > 580 ? 'Âm BỔNG / CAO (tần số lớn)' : 'Âm trung bình');
+
+  const cv = document.getElementById('waveCanvas'); if (!cv) return;
+  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H);
+  // Center balance line
+  ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 6]);
+  ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke(); ctx.setLineDash([]);
+  // Sine wave
+  const maxH = (amp / 100) * (H / 2 - 22);
+  const cycles = (freq / 180) * 3.2;
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+  ctx.beginPath();
+  for (let x = 0; x <= W; x++) {
+    const y = H / 2 - Math.sin((x / W) * cycles * Math.PI * 2) * maxH;
+    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.fillStyle = '#fde047'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText(`Độ cao đỉnh sóng = Biên độ (${amp}%) | Số gợn sóng dày hay thưa = Tần số (${freq} Hz)`, 16, 26);
+}
+function playToneSample() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const amp = Number(document.getElementById('amp-slider').value) / 100;
+  const freq = Number(document.getElementById('freq-slider').value);
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  g.gain.setValueAtTime(amp * 0.42, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.15);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(); o.stop(audioCtx.currentTime + 1.2);
+}
+
+// =============================================================================
+// TRẮC NGHIỆM CỦNG CỐ CHƯƠNG IV (10 CÂU CHUẨN SGK)
+// =============================================================================
+const SND_QUIZ = [
+  { q: "Câu 1. Đặc điểm chung của mọi nguồn âm khi đang phát ra âm thanh là:", opts: ["Đều phát sáng", "Đều dao động", "Đều chuyển động thẳng đều", "Đều nóng lên"], ans: 1, exp: "Mọi vật phát ra âm (nguồn âm) đều dao động." },
+  { q: "Câu 2. Sóng âm KHÔNG thể truyền được trong môi trường nào sau đây?", opts: ["Không khí", "Nước biển", "Thanh sắt", "Chân không (khoảng không vũ trụ)"], ans: 3, exp: "Sóng âm chỉ truyền qua chất rắn, lỏng, khí; KHÔNG truyền trong chân không." },
+  { q: "Câu 3. Sắp xếp tốc độ truyền âm từ NHANH NHẤT đến CHẬM NHẤT trong các môi trường:", opts: ["Khí → Lỏng → Rắn", "Rắn → Lỏng → Khí", "Lỏng → Rắn → Khí", "Ba môi trường truyền nhanh bằng nhau"], ans: 1, exp: "Chất rắn truyền âm nhanh nhất, rồi đến chất lỏng, chậm nhất là chất khí." },
+  { q: "Câu 4. Độ TO của âm phụ thuộc vào yếu tố nào sau đây?", opts: ["Biên độ dao động của nguồn âm", "Màu sắc của vật", "Nhiệt độ phòng", "Khối lượng riêng của vật"], ans: 0, exp: "Biên độ dao động càng lớn thì âm phát ra càng to." },
+  { q: "Câu 5. Độ CAO (bổng hay trầm) của âm phụ thuộc vào yếu tố nào?", opts: ["Biên độ dao động", "Tần số dao động (Hz)", "Độ dày của tường", "Khoảng cách đến nguồn âm"], ans: 1, exp: "Tần số dao động càng lớn thì âm càng cao (bổng); tần số càng nhỏ thì âm càng thấp (trầm)." },
+  { q: "Câu 6. Đơn vị đo tần số dao động là:", opts: ["Mét trên giây (m/s)", "Paxcan (Pa)", "Héc (Hz)", "Kilôgam (kg)"], ans: 2, exp: "Đơn vị đo tần số là Héc, kí hiệu là Hz." },
+  { q: "Câu 7. Vật A thực hiện 400 dao động trong 2 giây; Vật B thực hiện 300 dao động trong 1 giây. Kết luận nào đúng?", opts: ["Vật A phát âm cao hơn vật B", "Vật B phát âm cao (bổng) hơn vật A vì f<sub>B</sub> = 300 Hz &gt; f<sub>A</sub> = 200 Hz", "Hai vật có độ cao bằng nhau", "Không xác định được"], ans: 1, exp: "f<sub>A</sub> = 400 : 2 = 200 Hz; f<sub>B</sub> = 300 : 1 = 300 Hz ⇒ Vật B phát âm cao hơn!" },
+  { q: "Câu 8. Những vật có đặc điểm bề mặt như thế nào thì PHẢN XẠ ÂM TỐT?", opts: ["Mềm, xốp, gồ ghề", "Cứng và bề mặt nhẵn, phẳng (như tường gạch phẳng, tấm kính, đá hoa)", "Vải nhung và bông gòn", "Mút xốp sần sùi"], ans: 1, exp: "Vật cứng, nhẵn phản xạ âm tốt; vật mềm, xốp, gồ ghề phản xạ âm kém (hấp thụ âm tốt)." },
+  { q: "Câu 9. Vật nào dưới đây phản xạ âm KÉM (thường dùng để tiêu âm, chống vang)?", opts: ["Tấm kính lớn", "Mặt đá hoa cương", "Rèm vải nhung dày và tấm mút xốp", "Tấm thép phẳng"], ans: 2, exp: "Rèm vải nhung và mút xốp có bề mặt mềm, xốp nên phản xạ âm kém (hấp thụ âm tốt)." },
+  { q: "Câu 10. Việc trồng nhiều cây xanh xung quanh bệnh viện và trường học giúp chống ô nhiễm tiếng ồn bằng cách:", opts: ["Làm giảm độ to nguồn âm", "Phân tán và hấp thụ bớt sóng âm trên đường truyền", "Tạo ra tiếng vang lớn hơn", "Tăng tốc độ truyền âm"], ans: 1, exp: "Tán lá cây xanh giúp phân tán sóng âm theo nhiều hướng và hấp thụ bớt năng lượng âm." }
+];
+
+let sndScore = 0;
+function renderSndQuiz() {
+  sndScore = 0;
+  document.getElementById('snd-score').innerText = '0/10';
+  const box = document.getElementById('snd-quiz-box');
+  box.innerHTML = '';
+  SND_QUIZ.forEach((item, idx) => {
+    const c = document.createElement('div');
+    c.className = 'ex-card'; c.style.background = '#f8fafc';
+    let h = `<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;"><div class="ex-title" style="flex:1;">${item.q}</div><button type="button" class="btn-spotlight" onclick="openSpotlight(this.closest('.ex-card'))">🔍 Phóng to</button></div><div style="display:flex; flex-direction:column; gap:8px;">`;
+    item.opts.forEach((o, oi) => { h += `<button class="quiz-opt-btn" id="sq-${idx}-${oi}" onclick="pickSQ(${idx},${oi})"><span class="quiz-letter">${['A','B','C','D'][oi]}</span><span>${o}</span></button>`; });
+    h += `</div><div id="sq-exp-${idx}" class="quiz-exp-box"></div>`;
+    c.innerHTML = h; box.appendChild(c);
+  });
+}
+function pickSQ(idx, oi) {
+  const it = SND_QUIZ[idx];
+  for (let i = 0; i < 4; i++) {
+    const b = document.getElementById(`sq-${idx}-${i}`); b.disabled = true;
+    if (i === it.ans) { b.style.borderColor = '#10b981'; b.style.background = '#ecfdf5'; b.style.color = '#065f46'; }
+    else if (i === oi) { b.style.borderColor = '#ef4444'; b.style.background = '#fef2f2'; b.style.color = '#991b1b'; }
+  }
+  const e = document.getElementById(`sq-exp-${idx}`); e.style.display = 'block';
+  if (oi === it.ans) { sndScore++; document.getElementById('snd-score').innerText = `${sndScore}/10`; e.style.background = '#ecfdf5'; e.style.color = '#065f46'; e.innerHTML = `✅ <strong>Chính xác!</strong> ${it.exp}`; }
+  else { e.style.background = '#fef2f2'; e.style.color = '#991b1b'; e.innerHTML = `❌ <strong>Chưa đúng:</strong> ${it.exp}`; }
+}
+function resetSoundExercises() {
+  renderSndQuiz();
+  for (let i = 1; i <= 4; i++) {
+    ['sh-', 'ss-'].forEach(p => { const el = document.getElementById(p + i); if (el) el.style.display = 'none'; });
+    const btn = document.querySelector(`#se-${i} .ans-toggle-btn`); if (btn) btn.innerHTML = '👁️ Xem lời giải chuẩn';
+  }
+  clearWBAll('wb-snd-tab4');
+}
+function copyZaloHW() { navigator.clipboard.writeText(document.getElementById('zalo-hw').value).then(() => alert('✅ Đã sao chép tin nhắn giao BTVN Chương IV!')); }
+
+// =============================================================================
+// SMART WHITEBOARD + SNIPPING + TABLET REFLOW ZOOM & SPOTLIGHT
+// =============================================================================
+const WB_REGISTRY = {}; let activeSnipTargetWB = null;
+function createSmartWhiteboard(mountId, titleText = "Bảng viết nháp", initialHeight = 420) {
+  const mount = document.getElementById(mountId); if (!mount || WB_REGISTRY[mountId]) return;
+  mount.innerHTML = `<div class="smart-wb-wrapper"><div class="smart-wb-toolbar"><div class="wb-tool-group"><span class="wb-title-tag">✍️ ${titleText}</span><button type="button" class="wb-btn active" id="${mountId}-tool-pen" onclick="setWBTool('${mountId}','pen')">🖊️ Bút</button><button type="button" class="wb-btn" id="${mountId}-tool-hl" onclick="setWBTool('${mountId}','hl')">🖍️ Dạ quang</button><button type="button" class="wb-btn" id="${mountId}-tool-eraser" onclick="setWBTool('${mountId}','eraser')">🧽 Tẩy</button><button type="button" class="wb-btn" id="${mountId}-tool-move" onclick="setWBTool('${mountId}','move')">✋ Chỉnh ảnh</button></div><div class="wb-tool-group"><div class="color-dot active" style="background:#dc2626;" onclick="setWBColor('${mountId}','#dc2626',this)"></div><div class="color-dot" style="background:#2563eb;" onclick="setWBColor('${mountId}','#2563eb',this)"></div><div class="color-dot" style="background:#059669;" onclick="setWBColor('${mountId}','#059669',this)"></div><div class="color-dot" style="background:#0f172a;" onclick="setWBColor('${mountId}','#0f172a',this)"></div><select onchange="setWBSize('${mountId}',this.value)" style="padding:5px 8px; border-radius:8px; border:1.5px solid #cbd5e1; font-size:12.5px; font-weight:700;"><option value="2.5">Mảnh</option><option value="4" selected>Vừa</option><option value="7">Đậm</option></select></div><div class="wb-tool-group"><button type="button" class="wb-btn snip-btn" onclick="startSnipForWB('${mountId}')">✂️ Cắt ảnh màn hình</button><button type="button" class="wb-btn" onclick="undoWB('${mountId}')">↩️ Hoàn tác</button><button type="button" class="wb-btn" onclick="changeWBHeight('${mountId}',180)">➕ Mở rộng</button><button type="button" class="wb-btn" onclick="clearWBInk('${mountId}')">🧹 Xóa nét</button><button type="button" class="wb-btn" style="color:#be123c;" onclick="clearWBAll('${mountId}')">🗑️ Xóa hết</button></div></div><div class="wb-stage" id="${mountId}-stage" style="height:${initialHeight}px;"><canvas class="wb-bg-canvas" id="${mountId}-bg"></canvas><canvas class="wb-ink-canvas" id="${mountId}-ink"></canvas></div></div>`;
+  const stage = document.getElementById(`${mountId}-stage`), bgCanvas = document.getElementById(`${mountId}-bg`), inkCanvas = document.getElementById(`${mountId}-ink`);
+  const st = { id: mountId, stage, bgCanvas, inkCanvas, bgCtx: bgCanvas.getContext('2d'), inkCtx: inkCanvas.getContext('2d'), tool: 'pen', color: '#dc2626', size: 4, drawing: false, lastPt: null, history: [], images: [], dragImg: null, resizingImg: null, dragOffset: { x: 0, y: 0 } };
+  WB_REGISTRY[mountId] = st; resizeWB(mountId); bindWBEvents(st);
+}
+function resizeWB(id) {
+  const st = WB_REGISTRY[id]; if (!st) return; const rect = st.stage.getBoundingClientRect(); if (rect.width < 10 || rect.height < 10) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), tW = Math.round(rect.width * dpr), tH = Math.round(rect.height * dpr);
+  if (st.inkCanvas.width === tW && st.inkCanvas.height === tH) return;
+  const tmp = document.createElement('canvas'); tmp.width = st.inkCanvas.width; tmp.height = st.inkCanvas.height;
+  if (tmp.width > 0 && tmp.height > 0) tmp.getContext('2d').drawImage(st.inkCanvas, 0, 0);
+  st.bgCanvas.width = tW; st.bgCanvas.height = tH; st.inkCanvas.width = tW; st.inkCanvas.height = tH;
+  st.bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0); st.inkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (tmp.width > 0 && tmp.height > 0) { st.inkCtx.save(); st.inkCtx.setTransform(1,0,0,1,0,0); st.inkCtx.drawImage(tmp,0,0); st.inkCtx.restore(); }
+  redrawWBImages(st);
+}
+function redrawWBImages(st) { const r = st.stage.getBoundingClientRect(); st.bgCtx.clearRect(0, 0, r.width || 2000, r.height || 2000); st.images.forEach(it => { st.bgCtx.drawImage(it.img, it.x, it.y, it.w, it.h); if (st.tool === 'move') { st.bgCtx.save(); st.bgCtx.strokeStyle = '#2563eb'; st.bgCtx.lineWidth = 2; st.bgCtx.setLineDash([6,4]); st.bgCtx.strokeRect(it.x, it.y, it.w, it.h); st.bgCtx.setLineDash([]); st.bgCtx.fillStyle = '#2563eb'; st.bgCtx.fillRect(it.x + it.w - 14, it.y + it.h - 14, 14, 14); st.bgCtx.restore(); } }); }
+function saveWBHistory(st) { if (!st.inkCanvas.width) return; if (st.history.length >= 15) st.history.shift(); const s = document.createElement('canvas'); s.width = st.inkCanvas.width; s.height = st.inkCanvas.height; s.getContext('2d').drawImage(st.inkCanvas, 0, 0); st.history.push(s); }
+function bindWBEvents(st) {
+  const cv = st.inkCanvas, getPos = e => { const r = cv.getBoundingClientRect(), p = (e.touches && e.touches[0]) ? e.touches[0] : e; return { x: p.clientX - r.left, y: p.clientY - r.top }; };
+  cv.addEventListener('pointerdown', e => {
+    if (e.button !== undefined && e.button !== 0) return; e.preventDefault(); const pos = getPos(e);
+    if (st.tool === 'move') { for (let i = st.images.length - 1; i >= 0; i--) { const it = st.images[i]; if (pos.x >= it.x + it.w - 22 && pos.x <= it.x + it.w + 8 && pos.y >= it.y + it.h - 22 && pos.y <= it.y + it.h + 8) { st.resizingImg = it; return; } if (pos.x >= it.x && pos.x <= it.x + it.w && pos.y >= it.y && pos.y <= it.y + it.h) { st.dragImg = it; st.dragOffset = { x: pos.x - it.x, y: pos.y - it.y }; return; } } return; }
+    saveWBHistory(st); st.drawing = true; st.lastPt = pos; const ctx = st.inkCtx; ctx.beginPath(); ctx.moveTo(pos.x, pos.y); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (st.tool === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 26; ctx.strokeStyle = 'rgba(0,0,0,1)'; }
+    else if (st.tool === 'hl') { ctx.globalCompositeOperation = 'source-over'; ctx.lineWidth = 20; ctx.strokeStyle = 'rgba(250,204,21,0.35)'; }
+    else { ctx.globalCompositeOperation = 'source-over'; ctx.lineWidth = st.size; ctx.strokeStyle = st.color; }
+    ctx.lineTo(pos.x + 0.1, pos.y + 0.1); ctx.stroke();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (st.tool === 'move') { if (!st.dragImg && !st.resizingImg) return; e.preventDefault(); const pos = getPos(e); if (st.resizingImg) { const ratio = st.resizingImg.aspect || (st.resizingImg.w / st.resizingImg.h); st.resizingImg.w = Math.max(80, pos.x - st.resizingImg.x); st.resizingImg.h = st.resizingImg.w / ratio; } else if (st.dragImg) { st.dragImg.x = pos.x - st.dragOffset.x; st.dragImg.y = pos.y - st.dragOffset.y; } redrawWBImages(st); return; }
+    if (!st.drawing) return; e.preventDefault(); const pos = getPos(e); st.inkCtx.quadraticCurveTo(st.lastPt.x, st.lastPt.y, (st.lastPt.x + pos.x) / 2, (st.lastPt.y + pos.y) / 2); st.inkCtx.stroke(); st.lastPt = pos;
+  });
+  window.addEventListener('pointerup', () => { st.drawing = false; st.dragImg = null; st.resizingImg = null; st.inkCtx.globalCompositeOperation = 'source-over'; });
+}
+function setWBTool(id, t) { const st = WB_REGISTRY[id]; if (!st) return; st.tool = t; ['pen','hl','eraser','move'].forEach(k => { const b = document.getElementById(`${id}-tool-${k}`); if (b) b.classList.toggle('active', k === t); }); redrawWBImages(st); }
+function setWBColor(id, c, el) { const st = WB_REGISTRY[id]; if (!st) return; st.color = c; if (st.tool === 'eraser' || st.tool === 'move') setWBTool(id, 'pen'); el.parentElement.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active')); el.classList.add('active'); }
+function setWBSize(id, v) { if (WB_REGISTRY[id]) WB_REGISTRY[id].size = parseFloat(v); }
+function undoWB(id) { const st = WB_REGISTRY[id]; if (!st || !st.history.length) return; const p = st.history.pop(); st.inkCtx.save(); st.inkCtx.setTransform(1,0,0,1,0,0); st.inkCtx.clearRect(0,0,st.inkCanvas.width,st.inkCanvas.height); st.inkCtx.drawImage(p,0,0); st.inkCtx.restore(); }
+function clearWBInk(id) { const st = WB_REGISTRY[id]; if (!st) return; saveWBHistory(st); st.inkCtx.save(); st.inkCtx.setTransform(1,0,0,1,0,0); st.inkCtx.clearRect(0,0,st.inkCanvas.width,st.inkCanvas.height); st.inkCtx.restore(); }
+function clearWBAll(id) { const st = WB_REGISTRY[id]; if (!st) return; clearWBInk(id); st.images = []; redrawWBImages(st); }
+function changeWBHeight(id, d) { const st = WB_REGISTRY[id]; if (!st) return; st.stage.style.height = `${Math.max(300, st.stage.offsetHeight + d)}px`; resizeWB(id); }
+function toggleInlineWB(wId, wbId) { const w = document.getElementById(wId); if (!w) return; if (w.style.display === 'none' || !w.style.display) { w.style.display = 'block'; createSmartWhiteboard(wbId, 'Bảng nháp', 380); setTimeout(() => resizeWB(wbId), 30); } else w.style.display = 'none'; }
+function addImageElementToWB(id, imgObj) { const st = WB_REGISTRY[id]; if (!st) return; resizeWB(id); const r = st.stage.getBoundingClientRect(), drawW = Math.min(imgObj.width, Math.max(260, r.width - 40)), ratio = imgObj.width / imgObj.height, drawH = drawW / ratio; if (drawH > r.height * 0.7 && drawH + 180 > r.height) { st.stage.style.height = `${Math.round(drawH + 180)}px`; resizeWB(id); } st.images.push({ img: imgObj, x: Math.max(16, (st.stage.getBoundingClientRect().width - drawW) / 2), y: 16, w: drawW, h: drawH, aspect: ratio }); setWBTool(id, 'pen'); redrawWBImages(st); }
+function startSnipForWB(id) { activeSnipTargetWB = id; document.getElementById('snip-floating-bar').style.display = 'flex'; }
+function cancelSnipMode() { activeSnipTargetWB = null; document.getElementById('snip-floating-bar').style.display = 'none'; document.getElementById('snip-overlay').style.display = 'none'; document.getElementById('snip-rect').style.display = 'none'; }
+function beginSnipDragMode() {
+  document.getElementById('snip-floating-bar').style.display = 'none';
+  const ov = document.getElementById('snip-overlay'), rc = document.getElementById('snip-rect'); ov.style.display = 'block'; rc.style.display = 'none';
+  let sx = 0, sy = 0, drag = false;
+  function down(e) { e.preventDefault(); const p = (e.touches && e.touches[0]) ? e.touches[0] : e; sx = p.clientX; sy = p.clientY; drag = true; rc.style.left = `${sx}px`; rc.style.top = `${sy}px`; rc.style.width = '0px'; rc.style.height = '0px'; rc.style.display = 'block'; }
+  function move(e) { if (!drag) return; e.preventDefault(); const p = (e.touches && e.touches[0]) ? e.touches[0] : e; rc.style.left = `${Math.min(sx, p.clientX)}px`; rc.style.top = `${Math.min(sy, p.clientY)}px`; rc.style.width = `${Math.abs(p.clientX - sx)}px`; rc.style.height = `${Math.abs(p.clientY - sy)}px`; }
+  async function up() {
+    if (!drag) return; drag = false; ov.removeEventListener('pointerdown', down); ov.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up);
+    const box = rc.getBoundingClientRect(); ov.style.display = 'none'; rc.style.display = 'none';
+    if (box.width < 20 || box.height < 20 || !activeSnipTargetWB) { cancelSnipMode(); return; }
+    const target = activeSnipTargetWB; activeSnipTargetWB = null;
+    if (window.html2canvas) { const snap = await window.html2canvas(document.body, { x: box.left + window.scrollX, y: box.top + window.scrollY, width: box.width, height: box.height, scale: Math.min(window.devicePixelRatio || 2, 2), backgroundColor: '#ffffff', useCORS: true, logging: false }); const im = new Image(); im.onload = () => { addImageElementToWB(target, im); document.getElementById(target).scrollIntoView({ behavior: 'smooth', block: 'center' }); }; im.src = snap.toDataURL('image/png'); }
+  }
+  ov.addEventListener('pointerdown', down); ov.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+}
+
+const PAGE_SCALES = [85, 100, 115, 130, 145, 165, 185]; let pageScaleIdx = 1, spotScale = 1.35, activeSpotSrc = null;
+function applyPageScale() { document.documentElement.style.setProperty('--z', (PAGE_SCALES[pageScaleIdx] / 100).toFixed(2)); document.getElementById('page-scale-label').innerText = PAGE_SCALES[pageScaleIdx] + '%'; setTimeout(() => Object.keys(WB_REGISTRY).forEach(id => resizeWB(id)), 40); }
+function changePageScale(d) { pageScaleIdx = Math.max(0, Math.min(PAGE_SCALES.length - 1, pageScaleIdx + d)); applyPageScale(); }
+function resetPageScale() { pageScaleIdx = 1; applyPageScale(); }
+function attachSpotlightButtons() {
+  document.querySelectorAll('.zoom-block').forEach(b => { if (b.querySelector('.block-top-actions')) return; const bar = document.createElement('div'); bar.className = 'block-top-actions'; const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-spotlight'; btn.innerHTML = '🔍 Phóng to khung này'; btn.onclick = () => openSpotlight(b); bar.appendChild(btn); b.insertBefore(bar, b.firstChild); });
+  document.querySelectorAll('.ex-card').forEach(c => { if (c.querySelector('.btn-spotlight')) return; const row = c.querySelector('.ex-btn-row'); const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-spotlight'; btn.innerHTML = '🔍 Phóng to chép bài'; btn.onclick = () => openSpotlight(c); if (row) row.appendChild(btn); });
+}
+function openSpotlight(src) { activeSpotSrc = src; renderSpotClone(); document.documentElement.style.setProperty('--spot-z', spotScale.toFixed(2)); document.getElementById('spot-scale-label').innerText = Math.round(spotScale * 100) + '%'; document.getElementById('spotlight-modal').classList.add('open'); }
+function renderSpotClone() {
+  const src = activeSpotSrc; if (!src) return; const body = document.getElementById('spotlight-body'); body.innerHTML = '';
+  const cl = src.cloneNode(true); cl.querySelectorAll('.smart-wb-wrapper,[id$="-wrap"],.wb-toggle-btn,.ans-toggle-btn,.hint-btn,.btn-spotlight,.block-top-actions').forEach(x => x.remove());
+  cl.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+  const sb = src.querySelectorAll('.quiz-opt-btn'), db = cl.querySelectorAll('.quiz-opt-btn');
+  db.forEach((b, i) => { b.removeAttribute('onclick'); b.onclick = ev => { ev.preventDefault(); if (sb[i] && !sb[i].disabled) { sb[i].click(); renderSpotClone(); } }; });
+  src.querySelectorAll('canvas').forEach((sc, i) => { const dc = cl.querySelectorAll('canvas')[i]; if (dc && sc.width > 0) { dc.width = sc.width; dc.height = sc.height; dc.getContext('2d').drawImage(sc, 0, 0); } });
+  const h = cl.querySelector('.hint-strip'), hb = document.getElementById('spot-hint-btn');
+  hb.style.display = h ? 'inline-block' : 'none';
+  const s = cl.querySelector('.solution-box'), sbtn = document.getElementById('spot-sol-btn');
+  if (s) { sbtn.style.display = 'inline-block'; s.style.display = 'block'; sbtn.innerHTML = '🙈 Ẩn lời giải'; } else sbtn.style.display = 'none';
+  body.appendChild(cl);
+}
+function toggleSpotHint() { const h = document.querySelector('#spotlight-body .hint-strip'); if (h) h.style.display = (h.style.display === 'block') ? 'none' : 'block'; }
+function toggleSpotSolution() { const s = document.querySelector('#spotlight-body .solution-box'), b = document.getElementById('spot-sol-btn'); if (!s) return; s.style.display = (s.style.display === 'none') ? 'block' : 'none'; b.innerHTML = s.style.display === 'none' ? '👁️ Hiện lời giải' : '🙈 Ẩn lời giải'; }
+function changeSpotScale(d) { spotScale = Math.max(0.95, Math.min(2.25, spotScale + d)); document.documentElement.style.setProperty('--spot-z', spotScale.toFixed(2)); document.getElementById('spot-scale-label').innerText = Math.round(spotScale * 100) + '%'; }
+function closeSpotlight() { document.getElementById('spotlight-modal').classList.remove('open'); }
+
+window.addEventListener('resize', () => Object.keys(WB_REGISTRY).forEach(id => resizeWB(id)));
+window.addEventListener('DOMContentLoaded', () => {
+  createSmartWhiteboard('wb-snd-tab4', 'Bảng viết nháp Chương IV', 400);
+  renderSndQuiz();
+  attachSpotlightButtons();
+  drawMediumSim();
+  updateWaveUI();
+});
+</script>
+</body>
+</html>
