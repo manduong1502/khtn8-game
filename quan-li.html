@@ -106,7 +106,18 @@
   .prog-fill { height: 100%; border-radius: 999px; transition: width 0.25s; }
 
   /* WEEKLY SCHEDULE BOARD */
-  .week-grid { display: grid; grid-template-columns: repeat(7, minmax(155px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+  .week-grid { display: grid; grid-template-columns: repeat(7, minmax(145px, 1fr)); gap: 10px; padding-bottom: 6px; }
+  @media (max-width: 1180px) {
+    .week-grid { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); }
+  }
+  .sync-status-btn { background: rgba(16,185,129,0.22); border: 1.5px solid rgba(110,231,183,0.7); color: #ecfdf5; }
+  .sync-status-btn.local-only { background: rgba(251,191,36,0.22); border-color: rgba(253,224,71,0.75); color: #fef9c3; }
+  .sync-subtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+  .sync-subtab { padding: 8px 13px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155; font-weight: 800; font-size: 13px; cursor: pointer; }
+  .sync-subtab.active { background: #1e40af; color: #fff; border-color: #1e40af; }
+  .sync-pane { display: none; }
+  .sync-pane.active { display: block; }
+  .sync-banner { background: linear-gradient(135deg, #fffbeb 0%, #eff6ff 100%); border: 2px solid #60a5fa; border-radius: 16px; padding: 14px 18px; margin-bottom: 18px; display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .day-col { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 14px; padding: 10px; min-height: 190px; display: flex; flex-direction: column; gap: 8px; }
   .day-col.today { border-color: #2563eb; background: #eff6ff; box-shadow: 0 0 0 2px rgba(37,99,235,0.15); }
   .day-hdr { font-weight: 800; font-size: calc(14px * var(--z, 1)); color: #1e293b; text-align: center; padding-bottom: 7px; border-bottom: 1.5px dashed #cbd5e1; }
@@ -171,7 +182,8 @@
         <button type="button" class="zoom-btn" onclick="stepZoom(1)">A+</button>
       </div>
       <button type="button" class="hdr-btn" onclick="exportExcelCSV()">📊 Xuất Excel</button>
-      <button type="button" class="hdr-btn" onclick="openModal('modal-sync')">☁️ Sao lưu / Chuyển máy</button>
+      <button type="button" class="hdr-btn" id="hdr-cloud-refresh-btn" style="display:none;" onclick="manualCloudSyncNow()" title="Tải ngay dữ liệu mới nhất từ Đám mây">🔄 Đồng bộ</button>
+      <button type="button" class="hdr-btn sync-status-btn local-only" id="hdr-sync-btn" onclick="openSyncModal()">☁️ Đồng bộ 2 máy</button>
     </div>
   </header>
 
@@ -190,6 +202,17 @@
   <!-- TAB 1: TỔNG QUAN & NHẮC ĐẾN KÌ NỘP HỌC PHÍ                            -->
   <!-- ===================================================================== -->
   <section id="view-overview" class="view-pane active">
+    <div id="tablet-sync-banner" class="sync-banner">
+      <div style="flex:1; min-width:260px; line-height:1.5; font-size:calc(14px * var(--z, 1)); color:#1e3a8a;">
+        <strong>📱 Đang mở trên Máy tính bảng (hoặc trình duyệt mới)?</strong><br>
+        <strong>Kho Học Liệu</strong> luôn tự cập nhật online, còn <strong>Ca học &amp; Danh sách học sinh</strong> lưu riêng theo từng máy cho đến khi cô đồng bộ từ Máy tính sang (chỉ mất 3 giây quét QR hoặc bật Đồng bộ Đám mây tự động 2 chiều!).
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="openSyncModal('cloud')">☁️ Bật Đồng bộ tự động 2 máy</button>
+        <button class="btn btn-soft btn-sm" onclick="openSyncModal('qr')">📱 Nhận từ QR / Link Zalo</button>
+      </div>
+    </div>
+
     <div class="kpi-grid">
       <div class="kpi-card">
         <span class="k-lbl">👩‍🏫 Quy mô lớp học</span>
@@ -787,37 +810,152 @@
 
 <!-- MODAL 10: SAO LƯU & ĐỒNG BỘ DỮ LIỆU GIỮA MÁY TÍNH VÀ TABLET -->
 <div class="modal-backdrop" id="modal-sync" onclick="if(event.target===this) closeModal('modal-sync')">
-  <div class="modal-box">
+  <div class="modal-box wide">
     <div class="modal-hdr">
-      <h3>☁️ Sao lưu & Chuyển dữ liệu giữa Máy tính ↔ Máy tính bảng</h3>
+      <h3>☁️ Đồng bộ Ca học, Học sinh, Điểm danh &amp; Học phí giữa Máy tính ↔ Máy tính bảng</h3>
       <button class="modal-close" onclick="closeModal('modal-sync')">✖ Đóng</button>
     </div>
     <div class="modal-body">
-      <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:12px 15px; margin-bottom:16px; font-size:14px; line-height:1.55; color:#1e3a8a;">
-        💡 Dữ liệu điểm danh & học phí được tự động lưu ngay trên trình duyệt thiết bị này. Khi cô muốn chuyển toàn bộ danh sách từ <strong>Máy tính sang Máy tính bảng</strong> (hoặc lưu dự phòng), dùng 1 trong 2 cách cực nhanh dưới đây:
+      <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:11px 14px; margin-bottom:14px; font-size:13.5px; line-height:1.55; color:#1e3a8a;">
+        💡 <strong>Vì sao Kho Học Liệu tự cập nhật còn Ca học &amp; Học sinh lại riêng từng máy?</strong><br>
+        Kho Học Liệu nằm sẵn trên web, còn danh sách học sinh &amp; học phí được lưu riêng tư trong từng trình duyệt. Cô chọn <strong>Cách 1 (Quét QR / Link 3 giây)</strong> để chuyển ngay lập tức, hoặc bật <strong>Cách 2 (Đồng bộ Đám mây Tự động 2 chiều)</strong> để từ nay sửa ở Máy tính là Máy tính bảng <strong>tự cập nhật 100%</strong>!
       </div>
 
-      <h4 style="margin-bottom:8px; color:#0f172a;">Cách 1: Tải / Nhập tệp sao lưu (.json)</h4>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
-        <button class="btn btn-primary" onclick="downloadBackupJSON()">📥 Tải tệp sao lưu về máy (.json)</button>
-        <label class="btn btn-emerald" style="margin:0;">
-          📤 Chọn tệp sao lưu để khôi phục
-          <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(this)">
-        </label>
+      <div id="sync-current-summary" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:9px 13px; margin-bottom:14px; font-size:13.5px; font-weight:700; color:#334155;"></div>
+
+      <div class="sync-subtabs">
+        <button type="button" class="sync-subtab active" id="stab-btn-qr" onclick="switchSyncTab('qr')">📱 1. Chuyển nhanh 3 giây (QR / Link Zalo)</button>
+        <button type="button" class="sync-subtab" id="stab-btn-cloud" onclick="switchSyncTab('cloud')">☁️ 2. Đồng bộ Tự động 2 chiều (Đám mây)</button>
+        <button type="button" class="sync-subtab" id="stab-btn-file" onclick="switchSyncTab('file')">💾 3. File sao lưu (.json) &amp; Mã văn bản</button>
       </div>
 
-      <hr style="border:none; border-top:1.5px dashed #cbd5e1; margin:16px 0;">
-
-      <h4 style="margin-bottom:8px; color:#0f172a;">Cách 2: Copy / Dán Mã Đồng Bộ Nhanh qua Zalo &ldquo;Cloud của tôi&rdquo; (Không cần tải file)</h4>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-        <button class="btn btn-soft" onclick="copySyncCode()">📋 1. Sao chép Mã dữ liệu hiện tại</button>
-        <button class="btn btn-amber" onclick="applySyncCode()">🔄 2. Khôi phục từ Mã đã dán bên dưới</button>
+      <!-- SUBTAB 1: QUÉT QR / LINK ZALO 1 CHẠM -->
+      <div id="sync-pane-qr" class="sync-pane active">
+        <p style="font-size:13.5px; color:#334155; margin-bottom:12px; line-height:1.5;">
+          <strong>Dùng ngay không cần đăng nhập:</strong> Bấm nút bên dưới trên <strong>Máy tính</strong> (nơi đã nhập đủ Ca học &amp; Học sinh) &rarr; lấy <strong>Máy tính bảng</strong> quét mã QR (hoặc gửi Link sang Zalo rồi bấm mở). Toàn bộ Lớp học, Ca học, Danh sách HS, Điểm danh &amp; Học phí sẽ sang máy tính bảng ngay lập tức!
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <button type="button" class="btn btn-primary" onclick="generateQuickSyncQR()">📱 Tạo Mã QR &amp; Link Đồng Bộ Ngay</button>
+          <button type="button" class="btn btn-soft" id="btn-copy-sync-link" style="display:none;" onclick="copyQuickSyncLink()">🔗 Copy Link đồng bộ gửi Zalo</button>
+        </div>
+        <div id="quick-sync-result" style="display:none; background:#f8fafc; border:1.5px solid #bfdbfe; border-radius:14px; padding:14px; text-align:center;">
+          <div id="quick-sync-qr-box" style="display:inline-block; background:#fff; padding:12px; border-radius:14px; border:2px solid #93c5fd; margin-bottom:10px;"></div>
+          <div id="quick-sync-msg" style="font-size:13.5px; color:#1e3a8a; font-weight:700; margin-bottom:8px;"></div>
+          <input type="text" class="inp" id="quick-sync-url-inp" readonly style="font-size:12px; color:#475569;" onclick="this.select()">
+        </div>
       </div>
-      <textarea class="inp" id="sync-code-box" rows="4" placeholder="Dán mã đồng bộ từ máy kia vào ô này rồi bấm nút số 2..."></textarea>
+
+      <!-- SUBTAB 2: ĐỒNG BỘ ĐÁM MÂY TỰ ĐỘNG 2 CHIỀU -->
+      <div id="sync-pane-cloud" class="sync-pane">
+        <div id="cloud-status-card" style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:12px 14px; margin-bottom:14px; font-size:13.5px; line-height:1.55;"></div>
+
+        <div class="field" style="margin-bottom:12px;">
+          <label>Chọn nơi lưu trữ Đám mây riêng tư của cô (Miễn phí trọn đời):</label>
+          <select class="inp" id="cloud-provider-sel" onchange="toggleCloudProviderFields()">
+            <option value="appscript">🌟 Google Drive của cô (Google Apps Script — Khuyên dùng, dễ nhất)</option>
+            <option value="gist">🐙 GitHub Private Gist (Tài khoản GitHub của cô)</option>
+          </select>
+        </div>
+
+        <!-- GOOGLE APPS SCRIPT FIELDS -->
+        <div id="cloud-fields-appscript">
+          <details style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:10px 14px; margin-bottom:12px; font-size:13px; line-height:1.6;">
+            <summary style="cursor:pointer; font-weight:800; color:#1e3a8a;">📖 Hướng dẫn tạo link Đồng bộ trên Google Drive (chỉ làm 1 lần duy nhất trong 1 phút)</summary>
+            <ol style="padding-left:20px; margin-top:8px; color:#334155;">
+              <li>Bấm nút <button type="button" class="btn btn-soft btn-sm" style="padding:3px 8px; font-size:12px;" onclick="copyGoogleAppsScriptTemplate()">📋 Copy đoạn mã Script</button>.</li>
+              <li>Mở <a href="https://script.google.com/home/start" target="_blank" style="color:#2563eb; font-weight:800;">script.google.com</a> &rarr; bấm <strong>Dự án mới (New project)</strong> &rarr; xóa hết code cũ và <strong>dán đoạn mã vừa copy</strong> &rarr; bấm lưu (Ctrl+S).</li>
+              <li>Bấm nút xanh <strong>Triển khai (Deploy)</strong> &rarr; <strong>Tùy chọn triển khai mới</strong> &rarr; chọn loại <strong>Ứng dụng web (Web app)</strong> &rarr; mục <em>Ai có quyền truy cập</em> chọn <strong>Bất kỳ ai (Anyone)</strong> &rarr; bấm <strong>Triển khai</strong> &rarr; cấp quyền bằng Gmail của cô.</li>
+              <li>Copy đường link <code>https://script.google.com/macros/s/.../exec</code> dán vào ô bên dưới rồi bấm <strong>Kết nối</strong> là xong vĩnh viễn!</li>
+            </ol>
+          </details>
+          <div class="form-row">
+            <div class="field" style="grid-column: span 2;">
+              <label>Đường dẫn Web App Google Apps Script:</label>
+              <input type="text" class="inp" id="cloud-gas-url" placeholder="https://script.google.com/macros/s/.../exec">
+            </div>
+            <div class="field">
+              <label>Mã khóa bảo vệ tự đặt (tùy chọn):</label>
+              <input type="text" class="inp" id="cloud-gas-key" placeholder="VD: co-my-khtn2026" value="khtn-daythem">
+            </div>
+          </div>
+        </div>
+
+        <!-- GITHUB GIST FIELDS -->
+        <div id="cloud-fields-gist" style="display:none;">
+          <div style="font-size:13px; color:#334155; margin-bottom:10px; line-height:1.5; background:#f8fafc; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1;">
+            Tạo Personal Access Token (Classic) có quyền <code>gist</code> tại <a href="https://github.com/settings/tokens/new?scopes=gist&description=KHTN-Quan-Li-Day-Them" target="_blank" style="color:#2563eb; font-weight:800;">GitHub Token (chỉ quyền Gist)</a>. Dữ liệu sẽ lưu vào <strong>Private Gist bí mật</strong> của riêng tài khoản cô (để trống ô Gist ID nếu lần đầu kết nối, web tự tạo mới).
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>GitHub Token (quyền gist):</label>
+              <input type="password" class="inp" id="cloud-gist-token" placeholder="ghp_...">
+            </div>
+            <div class="field">
+              <label>Private Gist ID (để trống để tự tạo mới):</label>
+              <input type="text" class="inp" id="cloud-gist-id" placeholder="Tự động điền sau lần đầu kết nối">
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <button type="button" class="btn btn-emerald" onclick="connectAndSyncCloud()">🔗 Lưu kết nối &amp; Đồng bộ ngay</button>
+          <button type="button" class="btn btn-primary" id="btn-pair-tablet" style="display:none;" onclick="generateCloudPairQR()">📱 Tạo QR ghép đôi sang Máy tính bảng</button>
+          <button type="button" class="btn btn-soft" id="btn-cloud-pull-now" style="display:none;" onclick="manualCloudSyncNow()">🔄 Tải &amp; Gộp từ Đám mây</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-cloud-disconnect" style="display:none;" onclick="disconnectCloud()">🔌 Ngắt kết nối máy này</button>
+        </div>
+
+        <div id="cloud-pair-result" style="display:none; margin-top:14px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:14px; padding:14px; text-align:center;">
+          <div style="font-weight:800; color:#1e3a8a; margin-bottom:8px;">📱 Lấy Máy tính bảng quét mã QR này 1 lần duy nhất để tự động đồng bộ 2 chiều mãi mãi:</div>
+          <div id="cloud-pair-qr-box" style="display:inline-block; background:#fff; padding:12px; border-radius:14px; border:2px solid #60a5fa; margin-bottom:8px;"></div>
+          <div style="margin-top:6px;">
+            <button type="button" class="btn btn-soft btn-sm" onclick="copyCloudPairLink()">🔗 Hoặc Copy Link ghép đôi gửi Zalo</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 3: FILE .JSON & MÃ VĂN BẢN -->
+      <div id="sync-pane-file" class="sync-pane">
+        <h4 style="margin-bottom:8px; color:#0f172a;">Cách A: Tải / Nhập tệp sao lưu (.json)</h4>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+          <button type="button" class="btn btn-primary" onclick="downloadBackupJSON()">📥 Tải tệp sao lưu về máy (.json)</button>
+          <label class="btn btn-emerald" style="margin:0;">
+            📤 Chọn tệp sao lưu để khôi phục / gộp
+            <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(this)">
+          </label>
+        </div>
+
+        <hr style="border:none; border-top:1.5px dashed #cbd5e1; margin:14px 0;">
+
+        <h4 style="margin-bottom:8px; color:#0f172a;">Cách B: Copy / Dán Mã Đồng Bộ (hoặc dán Link #sync=...)</h4>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <button type="button" class="btn btn-soft" onclick="copySyncCode()">📋 1. Sao chép Mã dữ liệu hiện tại</button>
+          <button type="button" class="btn btn-amber" onclick="applySyncCode()">🔄 2. Khôi phục từ Mã / Link bên dưới</button>
+        </div>
+        <textarea class="inp" id="sync-code-box" rows="4" placeholder="Dán mã đồng bộ hoặc nguyên đường link đồng bộ vào ô này rồi bấm nút số 2..."></textarea>
+      </div>
     </div>
     <div class="modal-ftr">
       <button class="btn btn-danger btn-sm" style="margin-right:auto;" onclick="resetAllDataConfirm()">🗑️ Xóa trắng dữ liệu làm lại từ đầu</button>
       <button class="btn btn-ghost" onclick="closeModal('modal-sync')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 11: XÁC NHẬN NHẬN DỮ LIỆU ĐỒNG BỘ TỪ QR / LINK / FILE -->
+<div class="modal-backdrop" id="modal-sync-confirm" onclick="if(event.target===this) closeModal('modal-sync-confirm')">
+  <div class="modal-box">
+    <div class="modal-hdr" style="background:linear-gradient(135deg,#047857,#059669);">
+      <h3>📥 Đã nhận dữ liệu đồng bộ từ thiết bị khác!</h3>
+      <button class="modal-close" onclick="closeModal('modal-sync-confirm')">✖ Đóng</button>
+    </div>
+    <div class="modal-body">
+      <div id="incoming-sync-summary" style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:14px; line-height:1.65; font-size:14.5px; color:#065f46; margin-bottom:14px;"></div>
+      <div id="local-sync-compare" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px 14px; font-size:13.5px; color:#475569; line-height:1.5;"></div>
+    </div>
+    <div class="modal-ftr">
+      <button type="button" class="btn btn-ghost" onclick="closeModal('modal-sync-confirm')">Hủy</button>
+      <button type="button" class="btn btn-soft" onclick="commitIncomingSync('merge')">🔀 Gộp thông minh (Không mất dữ liệu cũ)</button>
+      <button type="button" class="btn btn-emerald" onclick="commitIncomingSync('replace')">✅ Cập nhật y hệt bản mới này</button>
     </div>
   </div>
 </div>
@@ -1098,13 +1236,15 @@ function defaultState() {
   return {
     classes: [
       { id: 'cls-8', name: 'Nhóm KHTN 8', grade: '8', defaultRate: 100000, stdCycle: 8, note: 'Đang học Chương III: Khối lượng riêng & Áp suất' },
-      { id: 'cls-7', name: 'Nhóm KHTN 7', grade: '7', defaultRate: 100000, stdCycle: 8, note: 'Đang học Chương III: Tốc độ (Bài 8, 9, 10, 11)' }
+      { id: 'cls-7', name: 'Nhóm KHTN 7', grade: '7', defaultRate: 100000, stdCycle: 8, note: 'Đang học Chương III, IV, V: Tốc độ, Âm thanh & Ánh sáng' }
     ],
     schedules: [],
     students: [],
     attendance: [], // { id, classId, date, topic, records: { [stuId]: { status: 'present'|'makeup'|'excused'|'unexcused', billable: 1|0, note: '' } } }
     payments: [],   // { id, studentId, date, cycleNum, sessionsPaid, amount, note }
-    customMaterials: []
+    customMaterials: [],
+    deletedIds: {},
+    updatedAt: 0
   };
 }
 
@@ -1116,15 +1256,23 @@ function loadDB() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultState();
     const parsed = JSON.parse(raw);
-    return { ...defaultState(), ...parsed };
+    return { ...defaultState(), ...parsed, deletedIds: parsed.deletedIds || {} };
   } catch (e) {
     return defaultState();
   }
 }
 
-function saveDB() {
+function saveDB(skipCloudPush = false) {
+  if (!skipCloudPush) DB.updatedAt = Date.now();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
   refreshAllViews();
+  if (!skipCloudPush) scheduleCloudPush();
+}
+
+function recordTombstone(id) {
+  if (!id) return;
+  if (!DB.deletedIds) DB.deletedIds = {};
+  DB.deletedIds[id] = Date.now();
 }
 
 function uid(prefix) {
@@ -1150,7 +1298,23 @@ function showToast(msg) {
 }
 
 function copyText(txt, okMsg = 'Đã sao chép vào bộ nhớ tạm!') {
-  navigator.clipboard.writeText(txt).then(() => showToast(okMsg));
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(okMsg)).catch(() => fallbackCopyText(txt, okMsg));
+  } else {
+    fallbackCopyText(txt, okMsg);
+  }
+}
+function fallbackCopyText(txt, okMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand('copy'); showToast(okMsg); }
+  catch (e) { alert('Trình duyệt chặn tự sao chép, cô hãy chọn và copy thủ công nhé!'); }
+  document.body.removeChild(ta);
 }
 
 // =============================================================================
@@ -1277,8 +1441,13 @@ function renderOverview() {
   document.getElementById('kpi-students').innerText = `${DB.students.length} học sinh`;
   document.getElementById('kpi-classes').innerText = `Đang mở ${DB.classes.length} lớp / nhóm`;
 
-  // Demo seed button visibility
+  // Demo seed button visibility & Tablet sync prompt banner
   document.getElementById('btn-demo-seed').style.display = DB.students.length === 0 ? 'inline-flex' : 'none';
+  const syncBanner = document.getElementById('tablet-sync-banner');
+  if (syncBanner) {
+    const hasCloud = !!getCloudConfig();
+    syncBanner.style.display = (!hasCloud && DB.students.length === 0 && DB.schedules.length === 0) ? 'flex' : 'none';
+  }
 
   // Today's slots
   const todaySlots = DB.schedules.filter(s => Number(s.dow) === dow).sort((a, b) => a.time.localeCompare(b.time));
@@ -1297,7 +1466,7 @@ function renderOverview() {
             <span class="slot-time">⏰ ${sl.time}</span>
             ${checkedToday ? '<span class="pill pill-ok">✅ Đã điểm danh hôm nay</span>' : '<span class="pill pill-soon">⏳ Chưa điểm danh</span>'}
           </div>
-          <div class="slot-cls" style="font-size:16px; margin-top:4px;">${c.name}</div>
+          <div class="slot-cls" style="font-size:16px; margin-top:4px;">${c.name} <span style="font-size:12.5px; color:#64748b; font-weight:700;">(${DB.students.filter(s => s.classId === c.id).length} HS)</span></div>
           <div class="slot-note" style="margin-bottom:10px;">${sl.note || c.note || ''}</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-primary btn-sm" onclick="jumpToAttendance('${c.id}', '${todayISO()}')">✅ Điểm danh ngay</button>
@@ -1377,7 +1546,7 @@ function renderScheduleAndClasses() {
         const c = getClassById(sl.classId);
         return `<div class="slot-card">
           <div class="slot-time">⏰ ${sl.time}</div>
-          <div class="slot-cls">${c.name}</div>
+          <div class="slot-cls">${c.name} <span style="font-size:11.5px; color:#64748b; font-weight:700;">(${DB.students.filter(s => s.classId === c.id).length} HS)</span></div>
           ${sl.note ? `<div class="slot-note">${sl.note}</div>` : ''}
           <div style="display:flex; gap:5px; margin-top:7px; flex-wrap:wrap;">
             <button class="btn btn-soft btn-sm" style="padding:3px 8px; font-size:11.5px;" onclick="jumpToAttendance('${c.id}', '${todayISO()}')">✅ Điểm danh</button>
@@ -1451,7 +1620,9 @@ function deleteClass(cid) {
   if (hasStu && !confirm('Lớp này đang có học sinh. Cô có chắc chắn muốn xóa lớp này không?')) return;
   if (!hasStu && !confirm('Xóa lớp học này?')) return;
   DB.classes = DB.classes.filter(c => c.id !== cid);
+  DB.schedules.filter(s => s.classId === cid).forEach(s => recordTombstone(s.id));
   DB.schedules = DB.schedules.filter(s => s.classId !== cid);
+  recordTombstone(cid);
   populateClassSelects();
   saveDB();
 }
@@ -1493,6 +1664,7 @@ function saveSlot() {
 function deleteSlot(id) {
   if (!confirm('Xóa ca học này khỏi lịch tuần?')) return;
   DB.schedules = DB.schedules.filter(s => s.id !== id);
+  recordTombstone(id);
   saveDB();
 }
 
@@ -1673,6 +1845,7 @@ function renderAttendanceHistory() {
 function deleteAttendanceSession(attId) {
   if (!confirm('Xóa buổi điểm danh này? Số buổi của học sinh sẽ tự động được cập nhật lại tương ứng.')) return;
   DB.attendance = DB.attendance.filter(a => a.id !== attId);
+  recordTombstone(attId);
   saveDB();
   onChangeAttClassOrDate();
 }
@@ -1804,8 +1977,10 @@ function deleteStudent(stuId) {
   const s = DB.students.find(x => x.id === stuId);
   if (!s || !confirm(`Xóa học sinh "${s.name}" cùng lịch sử điểm danh của bạn này?`)) return;
   DB.students = DB.students.filter(x => x.id !== stuId);
+  DB.payments.filter(p => p.studentId === stuId).forEach(p => recordTombstone(p.id));
   DB.payments = DB.payments.filter(p => p.studentId !== stuId);
   DB.attendance.forEach(a => { if (a.records) delete a.records[stuId]; });
+  recordTombstone(stuId);
   saveDB();
   onChangeAttClassOrDate();
 }
@@ -1971,6 +2146,7 @@ function confirmSinglePayment() {
 function undoPayment(payId) {
   if (!confirm('Hủy biên lai thu tiền này? Số buổi của học sinh sẽ được cộng trả lại vào kì hiện tại.')) return;
   DB.payments = DB.payments.filter(p => p.id !== payId);
+  recordTombstone(payId);
   saveDB();
 }
 
@@ -2232,12 +2408,531 @@ function saveCustomMaterial() {
 function deleteCustomMaterial(id) {
   if (!confirm('Xóa học liệu tự thêm này?')) return;
   DB.customMaterials = (DB.customMaterials || []).filter(m => m.id !== id);
+  recordTombstone(id);
   saveDB();
 }
 
 // =============================================================================
-// SAO LƯU, ĐỒNG BỘ MÁY TÍNH <-> TABLET & XUẤT EXCEL (.CSV UTF-8 BOM)
+// ĐỒNG BỘ 3 LỚP: QR/LINK GZIP 3 GIÂY + ĐÁM MÂY TỰ ĐỘNG 2 CHIỀU + FILE JSON/EXCEL
 // =============================================================================
+const CLOUD_CFG_KEY = 'khtn_tutor_cloud_cfg_v1';
+let pendingIncomingDB = null;
+let lastQuickSyncUrl = '';
+let lastCloudPairUrl = '';
+let cloudPushTimer = null;
+let lastCloudPullTs = 0;
+
+function dbSummaryLine(d) {
+  return `${(d.classes||[]).length} lớp • ${(d.schedules||[]).length} ca học • ${(d.students||[]).length} học sinh • ${(d.attendance||[]).length} buổi điểm danh • ${(d.payments||[]).length} biên lai học phí`;
+}
+
+function getCloudConfig() {
+  try {
+    const raw = localStorage.getItem(CLOUD_CFG_KEY);
+    if (!raw) return null;
+    const cfg = JSON.parse(raw);
+    if (cfg && cfg.provider === 'appscript' && cfg.url) return cfg;
+    if (cfg && cfg.provider === 'gist' && cfg.token) return cfg;
+    return null;
+  } catch (e) { return null; }
+}
+
+function setCloudConfig(cfg) {
+  if (!cfg) localStorage.removeItem(CLOUD_CFG_KEY);
+  else localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg));
+  updateCloudHeaderUI();
+}
+
+function updateCloudHeaderUI(statusMsg) {
+  const cfg = getCloudConfig();
+  const btn = document.getElementById('hdr-sync-btn');
+  const refBtn = document.getElementById('hdr-cloud-refresh-btn');
+  if (!btn) return;
+  if (cfg) {
+    btn.classList.remove('local-only');
+    btn.innerText = statusMsg || '☁️ Đã bật Đồng bộ 2 máy';
+    if (refBtn) refBtn.style.display = 'inline-flex';
+  } else {
+    btn.classList.add('local-only');
+    btn.innerText = '☁️ Đồng bộ 2 máy';
+    if (refBtn) refBtn.style.display = 'none';
+  }
+}
+
+function openSyncModal(defaultTab) {
+  document.getElementById('sync-current-summary').innerText = '📊 Dữ liệu hiện có trên máy này: ' + dbSummaryLine(DB);
+  renderCloudStatusBox();
+  switchSyncTab(defaultTab || (getCloudConfig() ? 'cloud' : 'qr'));
+  openModal('modal-sync');
+}
+
+function switchSyncTab(name) {
+  ['qr', 'cloud', 'file'].forEach(t => {
+    const b = document.getElementById('stab-btn-' + t);
+    const p = document.getElementById('sync-pane-' + t);
+    if (b) b.classList.toggle('active', t === name);
+    if (p) p.classList.toggle('active', t === name);
+  });
+}
+
+// --- NÉN & GIẢI NÉN DỮ LIỆU ĐỒNG BỘ (GZIP + BASE64URL, FALLBACK BASE64) ---
+function bytesToBase64Url(bytes) {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function base64UrlToBytes(str) {
+  let s = str.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  const bin = atob(s);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function encodeSyncPayload(obj) {
+  const jsonStr = JSON.stringify(obj);
+  const rawBytes = new TextEncoder().encode(jsonStr);
+  if (typeof CompressionStream !== 'undefined') {
+    try {
+      const cs = new CompressionStream('gzip');
+      const writer = cs.writable.getWriter();
+      writer.write(rawBytes);
+      writer.close();
+      const compBytes = new Uint8Array(await new Response(cs.readable).arrayBuffer());
+      return 'gz.' + bytesToBase64Url(compBytes);
+    } catch (e) {}
+  }
+  return 'b64.' + bytesToBase64Url(rawBytes);
+}
+
+async function decodeSyncPayload(rawInput) {
+  let s = String(rawInput || '').trim();
+  const idx = s.toLowerCase().indexOf('#sync=');
+  if (idx !== -1) s = s.slice(idx + 6).split('&')[0];
+  s = s.replace(/\s+/g, '');
+  if (s.startsWith('gz.')) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('Trình duyệt quá cũ không hỗ trợ giải nén gzip!');
+    const compBytes = base64UrlToBytes(s.slice(3));
+    const ds = new DecompressionStream('gzip');
+    const writer = ds.writable.getWriter();
+    writer.write(compBytes);
+    writer.close();
+    const outBytes = new Uint8Array(await new Response(ds.readable).arrayBuffer());
+    return JSON.parse(new TextDecoder().decode(outBytes));
+  }
+  if (s.startsWith('b64.')) {
+    const rawBytes = base64UrlToBytes(s.slice(4));
+    return JSON.parse(new TextDecoder().decode(rawBytes));
+  }
+  // Legacy plain base64 support
+  try {
+    return JSON.parse(new TextDecoder().decode(base64UrlToBytes(s)));
+  } catch (e) {
+    return JSON.parse(decodeURIComponent(escape(atob(s))));
+  }
+}
+
+// --- GỘP THÔNG MINH 2 BẢN DỮ LIỆU (KHÔNG MẤT CA HỌC / HS / ĐIỂM DANH) ---
+function mergeDB(local, incoming) {
+  const loc = { ...defaultState(), ...(local || {}), deletedIds: { ...(local?.deletedIds || {}) } };
+  const inc = { ...defaultState(), ...(incoming || {}), deletedIds: { ...(incoming?.deletedIds || {}) } };
+  const deleted = { ...loc.deletedIds, ...inc.deletedIds };
+  const isDel = id => !!deleted[id];
+
+  function mergeById(arrA, arrB) {
+    const map = new Map();
+    (arrA || []).forEach(x => { if (x && x.id && !isDel(x.id)) map.set(x.id, x); });
+    (arrB || []).forEach(x => {
+      if (!x || !x.id || isDel(x.id)) return;
+      if (!map.has(x.id) || (inc.updatedAt || 0) >= (loc.updatedAt || 0)) map.set(x.id, x);
+    });
+    return [...map.values()];
+  }
+
+  const classes = mergeById(loc.classes, inc.classes);
+  const rawSchedules = mergeById(loc.schedules, inc.schedules);
+  const seenSched = new Set();
+  const schedules = rawSchedules.filter(s => {
+    const k = `${s.dow}|${(s.time||'').trim()}|${s.classId}`;
+    if (seenSched.has(k)) return false;
+    seenSched.add(k);
+    return true;
+  });
+  const students = mergeById(loc.students, inc.students);
+  const payments = mergeById(loc.payments, inc.payments);
+  const customMaterials = mergeById(loc.customMaterials, inc.customMaterials);
+
+  // Attendance: merge by classId + date, unioning student records
+  const attMap = new Map();
+  (loc.attendance || []).forEach(a => {
+    if (!a || isDel(a.id)) return;
+    attMap.set(`${a.classId}|${a.date}`, { ...a, records: { ...(a.records || {}) } });
+  });
+  (inc.attendance || []).forEach(a => {
+    if (!a || isDel(a.id)) return;
+    const k = `${a.classId}|${a.date}`;
+    if (!attMap.has(k)) {
+      attMap.set(k, { ...a, records: { ...(a.records || {}) } });
+    } else {
+      const cur = attMap.get(k);
+      const preferInc = (inc.updatedAt || 0) >= (loc.updatedAt || 0);
+      cur.topic = preferInc ? (a.topic || cur.topic) : (cur.topic || a.topic);
+      cur.records = preferInc ? { ...cur.records, ...(a.records || {}) } : { ...(a.records || {}), ...cur.records };
+    }
+  });
+
+  return {
+    classes: classes.length ? classes : defaultState().classes,
+    schedules,
+    students,
+    attendance: [...attMap.values()],
+    payments,
+    customMaterials,
+    deletedIds: deleted,
+    updatedAt: Math.max(loc.updatedAt || 0, inc.updatedAt || 0, Date.now())
+  };
+}
+
+function getLiveSyncBaseUrl() {
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    return location.origin + location.pathname;
+  }
+  return BASE_WEB + 'quan-li.html';
+}
+
+function renderQRCodeSafe(boxEl, text) {
+  boxEl.innerHTML = '';
+  if (text.length <= 2100 && window.QRCode) {
+    try {
+      new window.QRCode(boxEl, { text, width: 240, height: 240, correctLevel: window.QRCode.CorrectLevel.L });
+      return true;
+    } catch (e) {}
+  }
+  if (text.length <= 1800) {
+    boxEl.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&ecc=L&data=${encodeURIComponent(text)}" width="240" height="240" alt="QR">`;
+    return true;
+  }
+  return false;
+}
+
+async function generateQuickSyncQR() {
+  const payload = await encodeSyncPayload(DB);
+  const url = getLiveSyncBaseUrl() + '#sync=' + payload;
+  lastQuickSyncUrl = url;
+  const resBox = document.getElementById('quick-sync-result');
+  const qrBox = document.getElementById('quick-sync-qr-box');
+  const msgEl = document.getElementById('quick-sync-msg');
+  document.getElementById('quick-sync-url-inp').value = url;
+  document.getElementById('btn-copy-sync-link').style.display = 'inline-flex';
+  resBox.style.display = 'block';
+
+  const okQR = renderQRCodeSafe(qrBox, url);
+  if (okQR) {
+    qrBox.style.display = 'inline-block';
+    msgEl.innerHTML = `✅ Đã đóng gói <strong>${dbSummaryLine(DB)}</strong>.<br>Lấy Máy tính bảng mở Camera quét mã QR trên hoặc bấm Copy Link gửi Zalo!`;
+  } else {
+    qrBox.style.display = 'none';
+    msgEl.innerHTML = `⚠️ Dữ liệu đã tích lũy rất nhiều buổi học nên dài quá cỡ mã QR (${url.length} kí tự). Cô bấm <strong>🔗 Copy Link đồng bộ gửi Zalo</strong> (hoặc bật Tab 2: Đồng bộ Đám mây tự động) để chuyển trọn vẹn 100% nhé!`;
+  }
+}
+
+function copyQuickSyncLink() {
+  if (!lastQuickSyncUrl) return;
+  copyText(lastQuickSyncUrl, 'Đã copy Link đồng bộ! Cô gửi sang Zalo rồi bấm mở trên Máy tính bảng là tự cập nhật ngay.');
+}
+
+function openIncomingSyncConfirm(parsed, sourceLabel) {
+  pendingIncomingDB = { ...defaultState(), ...parsed, deletedIds: parsed.deletedIds || {} };
+  document.getElementById('incoming-sync-summary').innerHTML =
+    `<strong>📦 Nguồn dữ liệu (${sourceLabel}):</strong><br>👉 <strong>${dbSummaryLine(pendingIncomingDB)}</strong>`;
+  document.getElementById('local-sync-compare').innerHTML =
+    `<strong>📱 Dữ liệu hiện đang có trên máy này:</strong> ${dbSummaryLine(DB)}<br>` +
+    `<em>• Chọn <strong>Cập nhật y hệt bản mới này</strong> nếu cô muốn máy tính bảng giống 100% máy tính.<br>• Chọn <strong>Gộp thông minh</strong> nếu máy này cũng có điểm danh riêng chưa muốn mất.</em>`;
+  openModal('modal-sync-confirm');
+}
+
+function commitIncomingSync(mode) {
+  if (!pendingIncomingDB) return;
+  if (mode === 'merge') {
+    DB = mergeDB(DB, pendingIncomingDB);
+  } else {
+    DB = { ...defaultState(), ...pendingIncomingDB, updatedAt: Date.now() };
+  }
+  pendingIncomingDB = null;
+  // Reset class filters cleanly so no newly imported students are hidden
+  ['history-class-filter', 'tui-class-filter'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = 'all';
+  });
+  populateClassSelects();
+  saveDB();
+  onChangeAttClassOrDate();
+  closeModal('modal-sync-confirm');
+  closeModal('modal-sync');
+  showToast(`Đã đồng bộ đầy đủ: ${dbSummaryLine(DB)}!`);
+}
+
+// --- ĐỒNG BỘ ĐÁM MÂY TỰ ĐỘNG 2 CHIỀU (GOOGLE APPS SCRIPT / GITHUB GIST) ---
+const GAS_TEMPLATE_CODE = `function getSyncFile_(key) {
+  var safeKey = String(key || 'khtn-daythem').replace(/[^a-zA-Z0-9_-]/g, '_');
+  var name = 'KHTN_Quan_Li_Day_Them_Sync_' + safeKey + '.json';
+  var files = DriveApp.getFilesByName(name);
+  if (files.hasNext()) return files.next();
+  return DriveApp.createFile(name, '{"empty":true}', MimeType.PLAIN_TEXT);
+}
+function doGet(e) {
+  var key = (e && e.parameter && e.parameter.key) || 'khtn-daythem';
+  var raw = getSyncFile_(key).getBlob().getDataAsString('UTF-8') || '{"empty":true}';
+  return ContentService.createTextOutput(raw).setMimeType(ContentService.MimeType.JSON);
+}
+function doPost(e) {
+  var body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+  var key = body.key || 'khtn-daythem';
+  getSyncFile_(key).setContent(JSON.stringify(body.data || {}));
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, savedAt: Date.now() })).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+function copyGoogleAppsScriptTemplate() {
+  copyText(GAS_TEMPLATE_CODE, 'Đã sao chép đoạn mã Google Apps Script! Cô dán vào script.google.com rồi bấm Triển khai (Deploy) nhé.');
+}
+
+function toggleCloudProviderFields() {
+  const p = document.getElementById('cloud-provider-sel').value;
+  document.getElementById('cloud-fields-appscript').style.display = p === 'appscript' ? 'block' : 'none';
+  document.getElementById('cloud-fields-gist').style.display = p === 'gist' ? 'block' : 'none';
+}
+
+function renderCloudStatusBox() {
+  const cfg = getCloudConfig();
+  const card = document.getElementById('cloud-status-card');
+  const pairBtn = document.getElementById('btn-pair-tablet');
+  const pullBtn = document.getElementById('btn-cloud-pull-now');
+  const discBtn = document.getElementById('btn-cloud-disconnect');
+  document.getElementById('cloud-pair-result').style.display = 'none';
+  if (cfg) {
+    card.style.background = '#f0fdf4';
+    card.style.borderColor = '#86efac';
+    card.style.color = '#065f46';
+    const label = cfg.provider === 'appscript' ? 'Google Drive (Apps Script)' : `GitHub Private Gist (${cfg.gistId || 'mới'})`;
+    card.innerHTML = `<strong>🟢 Đang BẬT Đồng bộ Tự động 2 chiều qua ${label}!</strong><br>Mỗi khi cô thêm ca học, thêm học sinh, điểm danh hay thu tiền, máy tính &amp; máy tính bảng sẽ tự động cập nhật cho nhau.`;
+    document.getElementById('cloud-provider-sel').value = cfg.provider;
+    if (cfg.provider === 'appscript') {
+      document.getElementById('cloud-gas-url').value = cfg.url || '';
+      document.getElementById('cloud-gas-key').value = cfg.key || 'khtn-daythem';
+    } else {
+      document.getElementById('cloud-gist-token').value = cfg.token || '';
+      document.getElementById('cloud-gist-id').value = cfg.gistId || '';
+    }
+    pairBtn.style.display = 'inline-flex';
+    pullBtn.style.display = 'inline-flex';
+    discBtn.style.display = 'inline-flex';
+  } else {
+    card.style.background = '#fffbeb';
+    card.style.borderColor = '#fcd34d';
+    card.style.color = '#92400e';
+    card.innerHTML = `<strong>🟡 Chưa bật Đồng bộ Đám mây tự động trên máy này.</strong><br>Cài đặt 1 lần ở đây rồi quét 1 mã QR ghép đôi sang Máy tính bảng — từ đó về sau 2 máy luôn tự động cập nhật Ca học &amp; Học sinh cho nhau!`;
+    pairBtn.style.display = 'none';
+    pullBtn.style.display = 'none';
+    discBtn.style.display = 'none';
+  }
+  toggleCloudProviderFields();
+}
+
+async function fetchCloudData(cfg) {
+  if (cfg.provider === 'appscript') {
+    const sep = cfg.url.includes('?') ? '&' : '?';
+    const r = await fetch(`${cfg.url}${sep}key=${encodeURIComponent(cfg.key || 'khtn-daythem')}&t=${Date.now()}`);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    return (j && !j.empty && j.classes) ? j : null;
+  } else if (cfg.provider === 'gist') {
+    if (!cfg.gistId) return null;
+    const r = await fetch(`https://api.github.com/gists/${cfg.gistId}?t=${Date.now()}`, {
+      headers: { Authorization: 'token ' + cfg.token, Accept: 'application/vnd.github.v3+json' }
+    });
+    if (!r.ok) throw new Error('GitHub HTTP ' + r.status);
+    const j = await r.json();
+    const f = j.files && j.files['khtn_quan_li_day_them_db.json'];
+    if (!f || !f.content) return null;
+    const parsed = JSON.parse(f.content);
+    return parsed && parsed.classes ? parsed : null;
+  }
+  return null;
+}
+
+async function pushCloudData(cfg, data) {
+  if (cfg.provider === 'appscript') {
+    const r = await fetch(cfg.url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ key: cfg.key || 'khtn-daythem', data })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return cfg;
+  } else if (cfg.provider === 'gist') {
+    const body = {
+      description: 'KHTN Quan Li Day Them Sync DB (Private)',
+      public: false,
+      files: { 'khtn_quan_li_day_them_db.json': { content: JSON.stringify(data) } }
+    };
+    const isNew = !cfg.gistId;
+    const url = isNew ? 'https://api.github.com/gists' : `https://api.github.com/gists/${cfg.gistId}`;
+    const r = await fetch(url, {
+      method: isNew ? 'POST' : 'PATCH',
+      headers: {
+        Authorization: 'token ' + cfg.token,
+        Accept: 'application/vnd.github.v3+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(body)
+    });
+    if (!r.ok) throw new Error('GitHub HTTP ' + r.status);
+    const j = await r.json();
+    if (isNew && j.id) {
+      cfg.gistId = j.id;
+      setCloudConfig(cfg);
+    }
+    return cfg;
+  }
+  return cfg;
+}
+
+function nowHHMM() {
+  const d = new Date();
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+
+async function cloudSyncBothWays(silent = false) {
+  const cfg = getCloudConfig();
+  if (!cfg) return;
+  updateCloudHeaderUI('🔄 Đang đồng bộ...');
+  try {
+    const remote = await fetchCloudData(cfg);
+    const localHasData = DB.students.length > 0 || DB.schedules.length > 0 || DB.attendance.length > 0 || DB.payments.length > 0 || DB.classes.length > 2;
+    if (remote) {
+      const merged = localHasData ? mergeDB(DB, remote) : { ...defaultState(), ...remote, deletedIds: remote.deletedIds || {} };
+      const changedLocal = JSON.stringify({ ...DB, updatedAt: 0 }) !== JSON.stringify({ ...merged, updatedAt: 0 });
+      DB = merged;
+      if (changedLocal) {
+        populateClassSelects();
+        saveDB(true);
+        onChangeAttClassOrDate();
+      }
+      if ((DB.updatedAt || 0) > (remote.updatedAt || 0) || changedLocal) {
+        await pushCloudData(cfg, DB);
+      }
+    } else if (localHasData) {
+      DB.updatedAt = Date.now();
+      await pushCloudData(cfg, DB);
+    }
+    lastCloudPullTs = Date.now();
+    updateCloudHeaderUI(`☁️ Đã đồng bộ (${nowHHMM()})`);
+    if (!silent) showToast(`Đã đồng bộ Đám mây thành công: ${dbSummaryLine(DB)}!`);
+  } catch (e) {
+    updateCloudHeaderUI('⚠️ Lỗi đồng bộ mạng');
+    if (!silent) alert('Không thể kết nối Đám mây: ' + e.message + '\nCô hãy kiểm tra lại đường link / quyền truy cập và kết nối Internet nhé!');
+  }
+}
+
+function scheduleCloudPush() {
+  const cfg = getCloudConfig();
+  if (!cfg) return;
+  updateCloudHeaderUI('⏳ Đang lưu lên mây...');
+  clearTimeout(cloudPushTimer);
+  cloudPushTimer = setTimeout(async () => {
+    try {
+      const remote = await fetchCloudData(cfg);
+      if (remote && (remote.updatedAt || 0) > (DB.updatedAt || 0)) {
+        DB = mergeDB(DB, remote);
+        populateClassSelects();
+        saveDB(true);
+        onChangeAttClassOrDate();
+      }
+      await pushCloudData(cfg, DB);
+      lastCloudPullTs = Date.now();
+      updateCloudHeaderUI(`☁️ Đã đồng bộ (${nowHHMM()})`);
+    } catch (e) {
+      updateCloudHeaderUI('⚠️ Chưa đẩy lên mây');
+    }
+  }, 850);
+}
+
+async function connectAndSyncCloud() {
+  const provider = document.getElementById('cloud-provider-sel').value;
+  let cfg = null;
+  if (provider === 'appscript') {
+    const url = document.getElementById('cloud-gas-url').value.trim();
+    const key = document.getElementById('cloud-gas-key').value.trim() || 'khtn-daythem';
+    if (!url.startsWith('https://script.google.com/')) return alert('Vui lòng dán đúng link Web App bắt đầu bằng https://script.google.com/...');
+    cfg = { provider: 'appscript', url, key };
+  } else {
+    const token = document.getElementById('cloud-gist-token').value.trim();
+    const gistId = document.getElementById('cloud-gist-id').value.trim();
+    if (!token) return alert('Vui lòng nhập GitHub Token (quyền gist)!');
+    cfg = { provider: 'gist', token, gistId };
+  }
+  setCloudConfig(cfg);
+  await cloudSyncBothWays(false);
+  renderCloudStatusBox();
+}
+
+async function manualCloudSyncNow() {
+  await cloudSyncBothWays(false);
+}
+
+function disconnectCloud() {
+  if (!confirm('Ngắt kết nối Đồng bộ Đám mây trên thiết bị này? (Dữ liệu đang có trên máy vẫn giữ nguyên)')) return;
+  setCloudConfig(null);
+  renderCloudStatusBox();
+  showToast('Đã ngắt kết nối đám mây trên máy này.');
+}
+
+function generateCloudPairQR() {
+  const cfg = getCloudConfig();
+  if (!cfg) return alert('Vui lòng kết nối Đám mây trước!');
+  const encoded = bytesToBase64Url(new TextEncoder().encode(JSON.stringify(cfg)));
+  const url = getLiveSyncBaseUrl() + '#pair=' + encoded;
+  lastCloudPairUrl = url;
+  const res = document.getElementById('cloud-pair-result');
+  const box = document.getElementById('cloud-pair-qr-box');
+  res.style.display = 'block';
+  renderQRCodeSafe(box, url);
+}
+
+function copyCloudPairLink() {
+  if (!lastCloudPairUrl) return;
+  copyText(lastCloudPairUrl, 'Đã copy Link ghép đôi! Cô gửi qua Zalo rồi bấm mở trên Máy tính bảng để kích hoạt đồng bộ tự động 2 chiều.');
+}
+
+async function checkUrlSyncPayload() {
+  const h = location.hash || '';
+  if (h.startsWith('#sync=')) {
+    const raw = h.slice(6);
+    try {
+      const parsed = await decodeSyncPayload(raw);
+      if (!parsed || !Array.isArray(parsed.classes)) throw new Error('Invalid');
+      history.replaceState(null, '', location.pathname + location.search);
+      openIncomingSyncConfirm(parsed, 'Mã QR / Link đồng bộ');
+    } catch (e) {
+      alert('Đường link đồng bộ không hợp lệ hoặc bị cắt thiếu kí tự!');
+    }
+  } else if (h.startsWith('#pair=')) {
+    const raw = h.slice(6);
+    try {
+      const cfg = JSON.parse(new TextDecoder().decode(base64UrlToBytes(raw)));
+      if (!cfg || !cfg.provider) throw new Error('Invalid');
+      history.replaceState(null, '', location.pathname + location.search);
+      setCloudConfig(cfg);
+      showToast('🔗 Đã ghép đôi Đồng bộ Tự động 2 chiều thành công! Đang tải dữ liệu...');
+      await cloudSyncBothWays(false);
+    } catch (e) {
+      alert('Mã ghép đôi không hợp lệ!');
+    }
+  }
+}
+
+// --- FILE .JSON & MÃ VĂN BẢN ---
 function downloadBackupJSON() {
   const blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
@@ -2255,12 +2950,7 @@ function importBackupJSON(inp) {
     try {
       const parsed = JSON.parse(ev.target.result);
       if (!parsed.classes || !parsed.students) throw new Error('Invalid');
-      DB = { ...defaultState(), ...parsed };
-      populateClassSelects();
-      saveDB();
-      onChangeAttClassOrDate();
-      closeModal('modal-sync');
-      showToast('Đã khôi phục toàn bộ dữ liệu thành công!');
+      openIncomingSyncConfirm(parsed, 'Tệp sao lưu ' + f.name);
     } catch (e) {
       alert('Tệp sao lưu không hợp lệ!');
     }
@@ -2269,27 +2959,21 @@ function importBackupJSON(inp) {
   inp.value = '';
 }
 
-function copySyncCode() {
-  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(DB))));
+async function copySyncCode() {
+  const encoded = await encodeSyncPayload(DB);
   document.getElementById('sync-code-box').value = encoded;
-  copyText(encoded, 'Đã sao chép Mã đồng bộ! Cô có thể gửi qua Zalo để dán sang máy tính bảng.');
+  copyText(encoded, 'Đã sao chép Mã đồng bộ nén gọn! Cô có thể dán sang máy tính bảng.');
 }
 
-function applySyncCode() {
+async function applySyncCode() {
   const raw = document.getElementById('sync-code-box').value.trim();
-  if (!raw) return alert('Vui lòng dán mã đồng bộ vào ô trống trước!');
+  if (!raw) return alert('Vui lòng dán mã đồng bộ hoặc link #sync=... vào ô trống trước!');
   try {
-    const json = decodeURIComponent(escape(atob(raw)));
-    const parsed = JSON.parse(json);
+    const parsed = await decodeSyncPayload(raw);
     if (!parsed.classes || !parsed.students) throw new Error('Invalid');
-    DB = { ...defaultState(), ...parsed };
-    populateClassSelects();
-    saveDB();
-    onChangeAttClassOrDate();
-    closeModal('modal-sync');
-    showToast('Đã đồng bộ dữ liệu từ mã thành công!');
+    openIncomingSyncConfirm(parsed, 'Mã văn bản');
   } catch (e) {
-    alert('Mã đồng bộ không đúng hoặc bị cắt thiếu kí tự!');
+    alert('Mã đồng bộ không đúng hoặc bị cắt thiếu kí tự! Cô hãy dùng Cách 1 (QR / Link Zalo) hoặc xuất tệp .json để chính xác 100%.');
   }
 }
 
@@ -2335,20 +3019,22 @@ function resetAllDataConfirm() {
 // NẠP DỮ LIỆU MẪU MINH HỌA THÁNG ĐẦU VÀO TRƯỚC / VÀO SAU
 function loadDemoData() {
   const nowDow = new Date().getDay();
+  const c8 = (DB.classes.find(c => c.grade === '8') || DB.classes[0]).id;
+  const c7 = (DB.classes.find(c => c.grade === '7') || DB.classes[0]).id;
   DB.schedules = [
-    { id: uid('sl'), dow: nowDow, time: '18:00 - 19:30', classId: 'cls-8', note: 'Trình chiếu TV' },
-    { id: uid('sl'), dow: (nowDow + 2) % 7, time: '17:30 - 19:00', classId: 'cls-7', note: 'Kèm sát từng bước' },
-    { id: uid('sl'), dow: (nowDow + 4) % 7, time: '18:00 - 19:30', classId: 'cls-8', note: 'Luyện bài tập tổng hợp' }
+    { id: uid('sl'), dow: nowDow, time: '18:00 - 19:30', classId: c8, note: 'Trình chiếu TV' },
+    { id: uid('sl'), dow: (nowDow + 2) % 7, time: '17:30 - 19:00', classId: c7, note: 'Kèm sát từng bước' },
+    { id: uid('sl'), dow: (nowDow + 4) % 7, time: '18:00 - 19:30', classId: c8, note: 'Luyện bài tập tổng hợp' }
   ];
   DB.students = [
-    { id: 'stu-demo-1', name: 'Nguyễn Hoàng Nam (Vào đầu tháng)', classId: 'cls-8', joinDate: '2026-11-01', contact: 'Mẹ Nam', ratePerSession: 100000, priorSessions: 8, isCycle1: true, cycle1Target: 8, cycle1CustomFee: null, note: 'Học từ buổi 1, đã đủ 8 buổi' },
-    { id: 'stu-demo-2', name: 'Trần Bảo Ngọc (Vào sau 3 buổi)', classId: 'cls-8', joinDate: '2026-11-12', contact: 'Mẹ Ngọc', ratePerSession: 100000, priorSessions: 5, isCycle1: true, cycle1Target: 5, cycle1CustomFee: 450000, note: 'Tháng đầu học 5 buổi chốt thu riêng 450k, tháng sau tính đều 8 buổi' },
-    { id: 'stu-demo-3', name: 'Lê Minh Khôi', classId: 'cls-8', joinDate: '2026-11-05', contact: 'Bố Khôi', ratePerSession: 100000, priorSessions: 7, isCycle1: false, cycle1Target: 8, cycle1CustomFee: null, note: 'Còn 1 buổi nữa đủ kì 8 buổi' },
-    { id: 'stu-demo-4', name: 'Phạm Gia Hân', classId: 'cls-7', joinDate: '2026-11-20', contact: 'Mẹ Hân', ratePerSession: 100000, priorSessions: 3, isCycle1: true, cycle1Target: 6, cycle1CustomFee: null, note: 'Nhóm Lớp 7 mới nhận' }
+    { id: 'stu-demo-1', name: 'Nguyễn Hoàng Nam (Vào đầu tháng)', classId: c8, joinDate: '2026-11-01', contact: 'Mẹ Nam', ratePerSession: 100000, priorSessions: 8, isCycle1: true, cycle1Target: 8, cycle1CustomFee: null, note: 'Học từ buổi 1, đã đủ 8 buổi' },
+    { id: 'stu-demo-2', name: 'Trần Bảo Ngọc (Vào sau 3 buổi)', classId: c8, joinDate: '2026-11-12', contact: 'Mẹ Ngọc', ratePerSession: 100000, priorSessions: 5, isCycle1: true, cycle1Target: 5, cycle1CustomFee: 450000, note: 'Tháng đầu học 5 buổi chốt thu riêng 450k, tháng sau tính đều 8 buổi' },
+    { id: 'stu-demo-3', name: 'Lê Minh Khôi', classId: c8, joinDate: '2026-11-05', contact: 'Bố Khôi', ratePerSession: 100000, priorSessions: 7, isCycle1: false, cycle1Target: 8, cycle1CustomFee: null, note: 'Còn 1 buổi nữa đủ kì 8 buổi' },
+    { id: 'stu-demo-4', name: 'Phạm Gia Hân', classId: c7, joinDate: '2026-11-20', contact: 'Mẹ Hân', ratePerSession: 100000, priorSessions: 3, isCycle1: true, cycle1Target: 6, cycle1CustomFee: null, note: 'Nhóm Lớp 7 mới nhận' }
   ];
   saveDB();
   onChangeAttClassOrDate();
-  showToast('Đã nạp dữ liệu mẫu! Cô có thể bấm thử Thu tiền / Chốt tháng đầu, sau đó xóa trắng trong mục Sao lưu.');
+  showToast('Đã nạp dữ liệu mẫu! Cô có thể bấm thử Thu tiền / Chốt tháng đầu, sau đó xóa trắng trong mục Đồng bộ.');
 }
 
 // =============================================================================
@@ -2370,7 +3056,8 @@ function populateClassSelects() {
     if (!el) return;
     const prev = el.value;
     el.innerHTML = filterOpts;
-    if (prev) el.value = prev;
+    const isValid = prev === 'all' || DB.classes.some(c => c.id === prev);
+    el.value = isValid ? prev : 'all';
   });
 }
 
@@ -2382,11 +3069,21 @@ function refreshAllViews() {
   renderMaterials();
 }
 
+window.addEventListener('hashchange', checkUrlSyncPayload);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && getCloudConfig() && Date.now() - lastCloudPullTs > 20000) {
+    cloudSyncBothWays(true);
+  }
+});
+
 window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('att-date-inp').value = todayISO();
   populateClassSelects();
   onChangeAttClassOrDate();
   refreshAllViews();
+  updateCloudHeaderUI();
+  checkUrlSyncPayload();
+  if (getCloudConfig()) cloudSyncBothWays(true);
 });
 </script>
 </body>
