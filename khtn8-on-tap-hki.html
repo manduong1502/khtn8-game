@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn Tập Cuối Học Kì I — Phần Vật Lí KHTN 8 (2026 – 2027)</title>
+<style>
+  :root {
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --indigo: #4338ca;
+    --emerald: #059669;
+    --amber: #d97706;
+    --rose: #dc2626;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --z: 1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+
+  /* STICKY HEADER & TABS */
+  .sticky-top { position: sticky; top: 0; z-index: 900; background: #fff; box-shadow: 0 4px 18px rgba(15,23,42,0.08); }
+  header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #4338ca 100%); color: #fff; padding: 11px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .brand h1 { font-size: 18.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .brand p { font-size: 12.5px; opacity: 0.92; margin-top: 2px; }
+  .hdr-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .zoom-bar { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.14); border: 1.5px solid rgba(255,255,255,0.34); padding: 4px 9px; border-radius: 999px; }
+  .zoom-btn { background: #fff; color: #1e3a8a; border: none; border-radius: 7px; padding: 3px 9px; font-size: 13px; font-weight: 900; cursor: pointer; touch-action: manipulation; }
+  .zoom-val { color: #fde047; font-size: 12.5px; font-weight: 800; min-width: 44px; text-align: center; cursor: pointer; }
+  .hdr-btn { background: rgba(255,255,255,0.16); color: #fff; border: 1.5px solid rgba(255,255,255,0.36); padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .hdr-btn:hover { background: rgba(255,255,255,0.28); }
+
+  nav.tabs { display: flex; overflow-x: auto; padding: 0 12px; border-bottom: 2px solid var(--border); background: #fff; }
+  .tab-btn { padding: 12px 15px; font-size: 14px; font-weight: 700; color: var(--muted); background: transparent; border: none; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; transition: all 0.16s; }
+  .tab-btn:hover { color: var(--primary); background: #f8fafc; }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); background: #eff6ff; }
+
+  main { flex: 1; width: 100%; max-width: min(100%, calc(1140px * var(--z, 1))); margin: 0 auto; padding: 20px 16px 90px; font-size: calc(16px * var(--z, 1)); line-height: 1.65; }
+  .pane { display: none; animation: fadeIn 0.2s ease; }
+  .pane.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* CARDS */
+  .section-banner { background: linear-gradient(135deg, #eff6ff, #eef2ff); border: 2px solid #93c5fd; border-radius: 16px; padding: 14px 18px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .section-banner h2 { font-size: calc(19.5px * var(--z, 1)); font-weight: 900; color: #1e3a8a; }
+  .section-banner p { font-size: calc(14px * var(--z, 1)); color: #334155; margin-top: 2px; }
+
+  .q-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 18px; padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); overflow-wrap: break-word; }
+  .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 2px dashed #e2e8f0; }
+  .q-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: calc(13px * var(--z, 1)); font-weight: 800; background: #dbeafe; color: #1e40af; }
+  .q-tag.bt { background: #fef3c7; color: #92400e; }
+  .q-tag.calc { background: #dcfce7; color: #166534; }
+  .q-prompt { font-size: calc(17.5px * var(--z, 1)); font-weight: 800; color: #0f172a; line-height: 1.55; margin-top: 8px; }
+  .q-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+
+  /* BUTTONS */
+  .btn { border: none; border-radius: 10px; padding: 9px 14px; font-size: calc(14px * var(--z, 1)); font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; touch-action: manipulation; }
+  .btn:active { transform: scale(0.97); }
+  .btn-hint { background: #fef3c7; color: #92400e; border: 1.5px solid #fcd34d; }
+  .btn-sol { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+  .btn-sol.open { background: #e2e8f0; color: #334155; }
+  .btn-step { background: #eff6ff; color: #1d4ed8; border: 1.5px solid #93c5fd; }
+  .btn-step.open { background: #dbeafe; color: #1e3a8a; border-color: #3b82f6; }
+  .btn-spot { background: #f5f3ff; color: #6d28d9; border: 1.5px solid #c4b5fd; font-size: calc(13px * var(--z, 1)); padding: 6px 11px; }
+  .btn-board { background: #ecfeff; color: #0e7490; border: 1.5px solid #67e8f9; }
+  .btn-ghost { background: #f8fafc; color: #334155; border: 1.5px solid #cbd5e1; }
+
+  /* REVEAL BOXES — HIDDEN BY DEFAULT! */
+  .reveal-box { display: none; margin-top: 14px; border-radius: 14px; padding: 15px 18px; animation: fadeIn 0.2s ease; }
+  .reveal-box.show { display: block; }
+  .hint-box { background: #fffbeb; border: 1.5px solid #fcd34d; border-left: 5px solid #f59e0b; color: #78350f; font-size: calc(15.5px * var(--z, 1)); }
+  .sol-box { background: #f0fdf4; border: 1.5px solid #86efac; border-left: 5px solid #10b981; color: #0f172a; font-size: calc(16px * var(--z, 1)); }
+  .sol-box h4 { font-size: calc(16.5px * var(--z, 1)); font-weight: 800; color: #065f46; margin: 10px 0 6px; }
+  .sol-box h4:first-child { margin-top: 0; }
+  .sol-box ul, .sol-box ol { padding-left: 22px; margin: 6px 0; }
+  .sol-box li { margin-bottom: 6px; }
+
+  .formula-pill { display: inline-block; background: #fff; border: 2px solid #2563eb; color: #1e3a8a; font-weight: 900; font-size: calc(18px * var(--z, 1)); padding: 6px 16px; border-radius: 12px; margin: 6px 0; }
+  .unit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 10px 0; }
+  .unit-tile { background: #fff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 10px 13px; }
+  .unit-tile strong { color: #1e40af; }
+
+  .lever-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 10px 0; }
+  .lever-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px 14px; }
+  .lever-card h5 { font-size: calc(15.5px * var(--z, 1)); font-weight: 800; color: #1e3a8a; margin-bottom: 6px; }
+  .svg-wrap { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px; margin: 8px 0; text-align: center; }
+  .svg-wrap svg { max-width: 100%; height: auto; }
+
+  .calc-table { width: 100%; border-collapse: collapse; margin: 8px 0; background: #fff; border-radius: 10px; overflow: hidden; border: 1.5px solid #86efac; }
+  .calc-table th, .calc-table td { border: 1px solid #bbf7d0; padding: 10px 14px; vertical-align: top; text-align: left; }
+  .calc-table th { background: #dcfce7; color: #065f46; font-weight: 800; width: 34%; }
+
+  /* QUIZ CARDS */
+  .ex-card { background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
+  .ex-card .ex-title { font-size: calc(17.5px * var(--z, 1)) !important; font-weight: 800; color: #0f172a; margin-bottom: 12px; line-height: 1.5; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .quiz-opt { text-align: left; padding: 11px 14px; border-radius: 12px; border: 2px solid #cbd5e1; background: #f8fafc; font-size: calc(15.5px * var(--z, 1)); font-weight: 700; color: #1e293b; cursor: pointer; transition: all 0.15s; touch-action: manipulation; }
+  .quiz-opt:hover { border-color: #3b82f6; background: #eff6ff; }
+  .quiz-opt.correct { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; }
+  .quiz-opt.wrong { background: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b !important; }
+  .quiz-exp-box { display: none; margin-top: 11px; padding: 10px 14px; border-radius: 10px; background: #eff6ff; border-left: 4px solid #2563eb; font-size: calc(15px * var(--z, 1)); color: #1e3a8a; }
+  .quiz-exp-box.show { display: block; }
+
+  /* SMART WHITEBOARD */
+  .wb-wrap { background: #fff; border: 2px solid #93c5fd; border-radius: 18px; padding: 14px; }
+  .wb-toolbar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1.5px solid #e2e8f0; }
+  .wb-tool { padding: 7px 11px; border-radius: 9px; border: 1.5px solid #cbd5e1; background: #f8fafc; font-weight: 800; font-size: 13px; cursor: pointer; touch-action: manipulation; }
+  .wb-tool.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+  .wb-color { width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 0 0 1.5px #94a3b8; cursor: pointer; }
+  .wb-color.active { box-shadow: 0 0 0 3px #1d4ed8; transform: scale(1.1); }
+  #wb-canvas { width: 100%; height: 480px; border: 1.5px solid #cbd5e1; border-radius: 12px; background: #fff; cursor: crosshair; touch-action: none; display: block; }
+
+  /* SPOTLIGHT MODAL (PHÓNG TO CHÉP BÀI TRÊN TV) */
+  .spot-overlay { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(15,23,42,0.82); backdrop-filter: blur(4px); padding: 12px; flex-direction: column; }
+  .spot-overlay.open { display: flex; }
+  .spot-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #1e3a8a; color: #fff; padding: 10px 16px; border-radius: 14px 14px 0 0; }
+  .spot-body { flex: 1; background: #fff; border-radius: 0 0 14px 14px; padding: 22px 26px; overflow-y: auto; }
+  .spot-body .q-card, .spot-body .ex-card { border: none; box-shadow: none; padding: 0; margin: 0; }
+</style>
+</head>
+<body>
+
+<div class="sticky-top">
+  <header>
+    <div class="brand">
+      <h1><span>📘</span> ÔN TẬP CUỐI HỌC KÌ I — PHẦN VẬT LÍ (KHTN 8)</h1>
+      <p>Năm học 2026 – 2027 &bull; Chế độ Bài giảng trình chiếu: Đáp án ẩn sẵn, bấm mở từng bước cho HS suy nghĩ &amp; chép bài</p>
+    </div>
+    <div class="hdr-tools">
+      <div class="zoom-bar" title="Phóng to/thu nhỏ chữ tự động giãn dòng trên máy tính bảng">
+        <span style="font-size:12px; font-weight:700; color:#e0f2fe;">🔍 Cỡ chữ:</span>
+        <button type="button" class="zoom-btn" onclick="stepZoom(-1)">A&minus;</button>
+        <span class="zoom-val" id="z-lbl" onclick="resetZoom()">100%</span>
+        <button type="button" class="zoom-btn" onclick="stepZoom(1)">A+</button>
+      </div>
+      <button type="button" class="hdr-btn" onclick="hideAllAnswers()">🙈 Ẩn hết đáp án</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="openTab('tab-lythuyet', this)">📖 A. Lý thuyết (Câu 1 – 4)</button>
+    <button class="tab-btn" onclick="openTab('tab-dinhtinh', this)">💡 B. Bài tập Định tính (Bài 1 – 3)</button>
+    <button class="tab-btn" onclick="openTab('tab-tinhtoan', this)">🧮 B. Bài tập Tính toán (Bài 4 – 5)</button>
+    <button class="tab-btn" onclick="openTab('tab-quiz', this)">🎯 Kiểm tra nhanh Đề cương (12 câu)</button>
+    <button class="tab-btn" onclick="openTab('tab-board', this)">🎨 Bảng vẽ trình chiếu</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ========================================================================= -->
+<!-- TAB 1: A. LÝ THUYẾT (CÂU 1 – CÂU 4)                                       -->
+<!-- ========================================================================= -->
+<section id="tab-lythuyet" class="pane active">
+  <div class="section-banner">
+    <div>
+      <h2>I. PHẦN VẬT LÍ — A. LÝ THUYẾT (CÂU 1 ĐẾN CÂU 4)</h2>
+      <p>Cô cho HS đọc đề, phát biểu trước rồi bấm mở <strong>💡 Gợi ý</strong> hoặc <strong>✅ Hiện đáp án</strong> từng ý để HS chốt vở.</p>
+    </div>
+    <button type="button" class="btn btn-ghost" onclick="toggleAllInPane('tab-lythuyet', false)">🙈 Thu gọn tất cả</button>
+  </div>
+
+  <!-- CÂU 1 -->
+  <article class="q-card" id="card-lt-1">
+    <div class="q-head">
+      <div>
+        <span class="q-tag">📖 Lý thuyết • Câu 1 (Bài 18: Tác dụng làm quay của lực)</span>
+        <div class="q-prompt">Câu 1. Tác dụng làm quay của một lực lên vật có trục quay phụ thuộc vào những yếu tố nào? Khi nào lực tác dụng lên vật có thể làm vật quay?</div>
+      </div>
+      <button type="button" class="btn btn-spot" onclick="openSpotlight('card-lt-1')">🔍 Phóng to khung này</button>
+    </div>
+    <div class="q-actions">
+      <button type="button" class="btn btn-hint" onclick="toggleBox('lt1-hint', this)">💡 Xem gợi ý</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('lt1-p1', this)">1️⃣ Hiện ý 1 (Các yếu tố phụ thuộc)</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('lt1-p2', this)">2️⃣ Hiện ý 2 (Điều kiện để vật quay)</button>
+      <button type="button" class="btn btn-sol" onclick="toggleGroup(['lt1-p1','lt1-p2'], this)">✅ Hiện đủ Câu 1</button>
+    </div>
+
+    <div id="lt1-hint" class="reveal-box hint-box">
+      <strong>💡 Gợi ý cho HS nhớ qua cánh cửa lớp:</strong><br>
+      • Khi đẩy cửa: đẩy mạnh hay đẩy nhẹ cửa quay dễ hơn? Đẩy ở tay nắm (xa bản lề) hay đẩy sát bản lề cửa quay dễ hơn?<br>
+      • Nếu ta đẩy thẳng vào bản lề (trục quay) hoặc kéo dọc theo trục bản lề thì cánh cửa có quay được không?
+    </div>
+
+    <div id="lt1-p1" class="reveal-box sol-box">
+      <h4>1. Các yếu tố ảnh hưởng đến tác dụng làm quay của lực:</h4>
+      <ul>
+        <li>Tác dụng làm quay của một lực lên vật có trục quay cố định được đặc trưng bằng <strong>moment lực</strong> và phụ thuộc vào <strong>2 yếu tố</strong>:
+          <ol>
+            <li><strong>Độ lớn của lực</strong>: Lực càng lớn thì tác dụng làm quay (moment lực) càng lớn.</li>
+            <li><strong>Khoảng cách từ trục quay đến giá của lực</strong> (cánh tay đòn): Giá của lực càng xa trục quay thì tác dụng làm quay càng lớn.</li>
+          </ol>
+        </li>
+      </ul>
+    </div>
+
+    <div id="lt1-p2" class="reveal-box sol-box">
+      <h4>2. Điều kiện để lực tác dụng lên vật có thể làm vật quay:</h4>
+      <ul>
+        <li>Lực tác dụng lên một vật có trục quay cố định có thể làm vật quay quanh trục khi <strong>giá của lực KHÔNG đi qua trục quay và KHÔNG song song với trục quay</strong>.</li>
+        <li><em>Lưu ý nhớ nhanh:</em> Nếu giá của lực đi qua trục quay hoặc song song với trục quay thì lực đó <strong>không</strong> làm vật quay được.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- CÂU 2 -->
+  <article class="q-card" id="card-lt-2">
+    <div class="q-head">
+      <div>
+        <span class="q-tag">📖 Lý thuyết • Câu 2 (Bài 19: Đòn bẩy và ứng dụng)</span>
+        <div class="q-prompt">Câu 2. Nêu tác dụng của đòn bẩy. Trình bày các loại đòn bẩy, lợi ích và ví dụ thực tế cho từng loại; phân tích tác dụng của các ví dụ đó.</div>
+      </div>
+      <button type="button" class="btn btn-spot" onclick="openSpotlight('card-lt-2')">🔍 Phóng to khung này</button>
+    </div>
+    <div class="q-actions">
+      <button type="button" class="btn btn-hint" onclick="toggleBox('lt2-hint', this)">💡 Xem gợi ý</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('lt2-p1', this)">1️⃣ Tác dụng chung</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('lt2-p2', this)">2️⃣ Ba loại đòn bẩy + Ví dụ &amp; Phân tích</button>
+      <button type="button" class="btn btn-sol" onclick="toggleGroup(['lt2-p1','lt2-p2'], this)">✅ Hiện đủ Câu 2</button>
+    </div>
+
+    <div id="lt2-hint" class="reveal-box hint-box">
+      <strong>💡 Gợi ý phân biệt nhanh 3 loại đòn bẩy (nhìn điểm nằm ở GIỮA):</strong><br>
+      • <strong>Loại 1:</strong> Điểm tựa <strong>O</strong> nằm ở giữa (như cái kéo, bập bênh, xà beng).<br>
+      • <strong>Loại 2:</strong> Vật cần nâng/ép (<strong>F<sub>2</sub></strong>) nằm ở giữa (như xe cút kít / xe rùa, đồ mở nắp chai).<br>
+      • <strong>Loại 3:</strong> Lực tay tác dụng (<strong>F<sub>1</sub></strong>) nằm ở giữa (như cái nhíp, đôi đũa, cần câu cá).
+    </div>
+
+    <div id="lt2-p1" class="reveal-box sol-box">
+      <h4>1. Tác dụng của đòn bẩy:</h4>
+      <ul>
+        <li>Đòn bẩy là một thanh cứng có thể quay quanh một điểm cố định gọi là <strong>điểm tựa O</strong>.</li>
+        <li><strong>Tác dụng:</strong> Đòn bẩy có thể <strong>làm thay đổi hướng tác dụng của lực</strong> và có thể cho ta <strong>lợi về lực</strong> (dùng lực nhỏ để nâng/ép vật nặng) hoặc <strong>lợi về đường đi / tầm với</strong> tùy cách bố trí điểm tựa O.</li>
+      </ul>
+    </div>
+
+    <div id="lt2-p2" class="reveal-box sol-box">
+      <h4>2. Phân loại 3 loại đòn bẩy, lợi ích, ví dụ &amp; phân tích tác dụng:</h4>
+      <div class="lever-grid">
+        <!-- LOẠI 1 -->
+        <div class="lever-card">
+          <h5>🔹 Đòn bẩy Loại 1 (O nằm giữa)</h5>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 240 85" width="230">
+              <line x1="20" y1="44" x2="220" y2="44" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="95,46 82,70 108,70" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+              <text x="90" y="82" font-size="13" font-weight="bold" fill="#92400e">O</text>
+              <line x1="36" y1="12" x2="36" y2="39" stroke="#dc2626" stroke-width="3"/>
+              <polygon points="36,43 31,34 41,34" fill="#dc2626"/>
+              <text x="18" y="13" font-size="12" font-weight="bold" fill="#dc2626">Vật (O₁)</text>
+              <line x1="205" y1="12" x2="205" y2="39" stroke="#059669" stroke-width="3"/>
+              <polygon points="205,43 200,34 210,34" fill="#059669"/>
+              <text x="166" y="13" font-size="12" font-weight="bold" fill="#059669">Lực tay (O₂)</text>
+            </svg>
+          </div>
+          <p><strong>• Đặc điểm:</strong> Điểm tựa O nằm <strong>giữa</strong> vị trí vật (O<sub>1</sub>) và vị trí tác dụng lực (O<sub>2</sub>).</p>
+          <p><strong>• Lợi ích:</strong> Làm <strong>thay đổi hướng của lực</strong>; nếu OO<sub>2</sub> &gt; OO<sub>1</sub> thì được <strong>lợi về lực</strong>.</p>
+          <p><strong>• Ví dụ &amp; Phân tích:</strong> <em>Kéo cắt kim loại / xà beng bẩy đá / kìm</em>. Ở xà beng bẩy đá, ta ấn tay xuống ở đầu dài (OO<sub>2</sub> lớn) thì đầu ngắn (OO<sub>1</sub> nhỏ) nâng hòn đá nặng lên trên → vừa đổi hướng lực từ xuống sang lên, vừa tốn ít lực hơn trọng lượng đá.</p>
+        </div>
+
+        <!-- LOẠI 2 -->
+        <div class="lever-card">
+          <h5>🔹 Đòn bẩy Loại 2 (Vật nằm giữa)</h5>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 240 85" width="230">
+              <line x1="20" y1="48" x2="220" y2="48" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="32,50 20,72 44,72" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+              <text x="27" y="83" font-size="13" font-weight="bold" fill="#92400e">O</text>
+              <line x1="108" y1="14" x2="108" y2="43" stroke="#dc2626" stroke-width="3"/>
+              <polygon points="108,47 103,38 113,38" fill="#dc2626"/>
+              <text x="86" y="13" font-size="12" font-weight="bold" fill="#dc2626">Vật (O₁)</text>
+              <line x1="205" y1="45" x2="205" y2="16" stroke="#059669" stroke-width="3"/>
+              <polygon points="205,12 200,21 210,21" fill="#059669"/>
+              <text x="155" y="70" font-size="12" font-weight="bold" fill="#059669">Lực tay (O₂)</text>
+            </svg>
+          </div>
+          <p><strong>• Đặc điểm:</strong> Vật cần nâng/ép nằm <strong>giữa</strong> điểm tựa O và điểm đặt lực tác dụng (luôn có OO<sub>2</sub> &gt; OO<sub>1</sub>).</p>
+          <p><strong>• Lợi ích:</strong> Luôn cho <strong>lợi về lực</strong> (giữ nguyên hướng lực).</p>
+          <p><strong>• Ví dụ &amp; Phân tích:</strong> <em>Xe cút kít (xe rùa), kìm kẹp hạt óc chó, đồ mở nắp chai</em>. Ở xe cút kít: trục bánh xe là điểm tựa O, thùng hàng ở giữa (gần O), tay cầm ở cuối (xa O) → dùng lực nâng nhỏ hơn nhiều so với trọng lượng hàng hóa.</p>
+        </div>
+
+        <!-- LOẠI 3 -->
+        <div class="lever-card">
+          <h5>🔹 Đòn bẩy Loại 3 (Lực tay ở giữa)</h5>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 240 85" width="230">
+              <line x1="20" y1="48" x2="220" y2="48" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="32,50 20,72 44,72" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+              <text x="27" y="83" font-size="13" font-weight="bold" fill="#92400e">O</text>
+              <line x1="115" y1="45" x2="115" y2="16" stroke="#059669" stroke-width="3"/>
+              <polygon points="115,12 110,21 120,21" fill="#059669"/>
+              <text x="84" y="70" font-size="12" font-weight="bold" fill="#059669">Lực tay (O₂)</text>
+              <line x1="205" y1="14" x2="205" y2="43" stroke="#dc2626" stroke-width="3"/>
+              <polygon points="205,47 200,38 210,38" fill="#dc2626"/>
+              <text x="172" y="13" font-size="12" font-weight="bold" fill="#dc2626">Vật (O₁)</text>
+            </svg>
+          </div>
+          <p><strong>• Đặc điểm:</strong> Điểm đặt lực tác dụng nằm <strong>giữa</strong> điểm tựa O và vật (luôn có OO<sub>2</sub> &lt; OO<sub>1</sub>).</p>
+          <p><strong>• Lợi ích:</strong> Không cho lợi về lực nhưng cho <strong>lợi về đường đi / tốc độ / tầm với khéo léo</strong>.</p>
+          <p><strong>• Ví dụ &amp; Phân tích:</strong> <em>Cái nhíp, đôi đũa, cần câu cá, cẳng tay người</em>. Ở cái nhíp: khớp nối đuôi là điểm tựa O, ngón tay bóp ở giữa, đầu nhíp gắp vật ở xa O → chỉ cần bóp nhẹ quãng nhỏ là đầu nhíp kẹp gọn, chính xác vật nhỏ.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- CÂU 3 -->
+  <article class="q-card" id="card-lt-3">
+    <div class="q-head">
+      <div>
+        <span class="q-tag">📖 Lý thuyết • Câu 3 (Bài 13 &amp; 14: Khối lượng riêng)</span>
+        <div class="q-prompt">Câu 3. Nêu khái niệm khối lượng riêng, công thức tính, ý nghĩa và đơn vị của các đại lượng trong công thức. Trình bày cách xác định khối lượng riêng của khối gỗ hình hộp chữ nhật.</div>
+      </div>
+      <button type="button" class="btn btn-spot" onclick="openSpotlight('card-lt-3')">🔍 Phóng to khung này</button>
+    </div>
+    <div class="q-actions">
+      <button type="button" class="btn btn-hint" onclick="toggleBox('lt3-hint', this)">💡 Xem gợi ý</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('lt3-p1', this)">1️⃣ Khái niệm, Công thức &amp; Đơn vị</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('lt3-p2', this)">2️⃣ Cách xác định KLR khối gỗ hình hộp</button>
+      <button type="button" class="btn btn-sol" onclick="toggleGroup(['lt3-p1','lt3-p2'], this)">✅ Hiện đủ Câu 3</button>
+    </div>
+
+    <div id="lt3-hint" class="reveal-box hint-box">
+      <strong>💡 Gợi ý:</strong><br>
+      • Công thức gồm 3 chữ cái: <strong>D, m, V</strong>. Muốn tìm D của khối gỗ hình hộp chữ nhật ta cần đo hai đại lượng nào? Dùng dụng cụ gì để đo từng đại lượng đó?
+    </div>
+
+    <div id="lt3-p1" class="reveal-box sol-box">
+      <h4>1. Khái niệm, công thức tính, ý nghĩa &amp; đơn vị:</h4>
+      <ul>
+        <li><strong>Khái niệm:</strong> Khối lượng riêng của một chất được xác định bằng <strong>khối lượng của một đơn vị thể tích</strong> chất đó.</li>
+        <li><strong>Công thức tính:</strong><br>
+          <span class="formula-pill">D = m / V</span>
+        </li>
+        <li><strong>Ý nghĩa và đơn vị của các đại lượng:</strong>
+          <ul>
+            <li><strong>D</strong>: Khối lượng riêng của chất — đơn vị thường dùng: <strong>kg/m<sup>3</sup></strong>, <strong>g/cm<sup>3</sup></strong> hoặc <strong>g/mL</strong>.</li>
+            <li><strong>m</strong>: Khối lượng của vật — đơn vị tương ứng: <strong>kg</strong> hoặc <strong>g</strong>.</li>
+            <li><strong>V</strong>: Thể tích của vật — đơn vị tương ứng: <strong>m<sup>3</sup></strong>, <strong>cm<sup>3</sup></strong> hoặc <strong>mL</strong>.</li>
+            <li><em>Quy đổi quan trọng:</em> <strong>1 g/cm<sup>3</sup> = 1 g/mL = 1 000 kg/m<sup>3</sup></strong>.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div id="lt3-p2" class="reveal-box sol-box">
+      <h4>2. Cách xác định khối lượng riêng của khối gỗ hình hộp chữ nhật (Bài 14 SGK):</h4>
+      <ul>
+        <li><strong>Dụng cụ chuẩn bị:</strong> Cân điện tử (hoặc cân đồng hồ), thước đo độ dài có ĐCNN phù hợp (thước kẻ mm), khối gỗ hình hộp chữ nhật.</li>
+        <li><strong>Các bước tiến hành:</strong>
+          <ol>
+            <li><strong>Bước 1 (Đo kích thước):</strong> Dùng thước đo chiều dài <em>a</em>, chiều rộng <em>b</em> và chiều cao <em>c</em> của khối gỗ (nên đo 3 lần để lấy giá trị trung bình cho chính xác).</li>
+            <li><strong>Bước 2 (Tính thể tích):</strong> Tính thể tích khối gỗ theo công thức hình hộp chữ nhật: <strong>V = a &times; b &times; c</strong>.</li>
+            <li><strong>Bước 3 (Đo khối lượng):</strong> Đặt khối gỗ lên cân để xác định khối lượng <strong>m</strong> của khối gỗ (đo 3 lần lấy giá trị trung bình).</li>
+            <li><strong>Bước 4 (Tính khối lượng riêng):</strong> Quy đổi <em>m</em> và <em>V</em> về cùng hệ đơn vị rồi thay vào công thức <strong>D = m / V</strong> để tính khối lượng riêng của gỗ.</li>
+          </ol>
+        </li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- CÂU 4 -->
+  <article class="q-card" id="card-lt-4">
+    <div class="q-head">
+      <div>
+        <span class="q-tag">📖 Lý thuyết • Câu 4 (Bài 15: Áp suất trên một bề mặt)</span>
+        <div class="q-prompt">Câu 4. Thế nào là áp lực và áp suất? Nêu công thức tính áp suất, ý nghĩa và đơn vị của các đại lượng trong công thức; kể tên một số đơn vị áp suất.</div>
+      </div>
+      <button type="button" class="btn btn-spot" onclick="openSpotlight('card-lt-4')">🔍 Phóng to khung này</button>
+    </div>
+    <div class="q-actions">
+      <button type="button" class="btn btn-hint" onclick="toggleBox('lt4-hint', this)">💡 Xem gợi ý</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('lt4-p1', this)">1️⃣ Khái niệm Áp lực &amp; Áp suất</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('lt4-p2', this)">2️⃣ Công thức &amp; Các đơn vị áp suất SGK</button>
+      <button type="button" class="btn btn-sol" onclick="toggleGroup(['lt4-p1','lt4-p2'], this)">✅ Hiện đủ Câu 4</button>
+    </div>
+
+    <div id="lt4-hint" class="reveal-box hint-box">
+      <strong>💡 Gợi ý:</strong><br>
+      • Áp lực có phương như thế nào với mặt bị ép? (Vuông góc!).<br>
+      • Ngoài đơn vị chuẩn <strong>Pa (N/m<sup>2</sup>)</strong>, SGK KHTN 8 còn nêu 3 đơn vị thực tế nào nữa? (Nhớ: atm, mmHg, Bar).
+    </div>
+
+    <div id="lt4-p1" class="reveal-box sol-box">
+      <h4>1. Khái niệm áp lực và áp suất:</h4>
+      <ul>
+        <li><strong>Áp lực:</strong> Là <strong>lực ép có phương vuông góc với mặt bị ép</strong>.</li>
+        <li><strong>Áp suất:</strong> Được tính bằng <strong>độ lớn của áp lực trên một đơn vị diện tích bị ép</strong> (đặc trưng cho tác dụng mạnh hay yếu của áp lực lên bề mặt bị ép).</li>
+      </ul>
+    </div>
+
+    <div id="lt4-p2" class="reveal-box sol-box">
+      <h4>2. Công thức tính áp suất, ý nghĩa, đơn vị &amp; các đơn vị áp suất thường gặp:</h4>
+      <div><span class="formula-pill">p = F / S</span></div>
+      <ul>
+        <li><strong>p</strong>: Áp suất — đơn vị chuẩn trong hệ SI là <strong>Paxcan (Pa)</strong>, với <strong>1 Pa = 1 N/m<sup>2</sup></strong>.</li>
+        <li><strong>F</strong>: Độ lớn của áp lực tác dụng lên mặt bị ép — đơn vị: <strong>Niutơn (N)</strong>.</li>
+        <li><strong>S</strong>: Diện tích bề mặt bị ép — đơn vị: <strong>mét vuông (m<sup>2</sup>)</strong>.</li>
+      </ul>
+      <h4>Một số đơn vị đo áp suất khác (theo SGK KHTN 8):</h4>
+      <div class="unit-grid">
+        <div class="unit-tile"><strong>Paxcan (Pa):</strong><br>1 Pa = 1 N/m<sup>2</sup></div>
+        <div class="unit-tile"><strong>Atmôtphe (atm):</strong><br>1 atm = 1,013&middot;10<sup>5</sup> Pa</div>
+        <div class="unit-tile"><strong>Milimét thủy ngân (mmHg):</strong><br>1 mmHg = 133,3 Pa</div>
+        <div class="unit-tile"><strong>Bar (Bar):</strong><br>1 Bar = 10<sup>5</sup> Pa</div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ========================================================================= -->
+<!-- TAB 2: B. BÀI TẬP ĐỊNH TÍNH (BÀI 1 – BÀI 3)                               -->
+<!-- ========================================================================= -->
+<section id="tab-dinhtinh" class="pane">
+  <div class="section-banner">
+    <div>
+      <h2>B. BÀI TẬP ĐỊNH TÍNH — ỨNG DỤNG ÁP SUẤT (BÀI 1 ĐẾN BÀI 3)</h2>
+      <p>HS giải thích bằng công thức <strong>p = F / S</strong> trước, sau đó cô mới bấm mở đáp án để chuẩn hóa cách diễn đạt khi đi thi.</p>
+    </div>
+    <button type="button" class="btn btn-ghost" onclick="toggleAllInPane('tab-dinhtinh', false)">🙈 Thu gọn tất cả</button>
+  </div>
+
+  <!-- BÀI 1 -->
+  <article class="q-card" id="card-bt-1">
+    <div class="q-head">
+      <div>
+        <span class="q-tag bt">💡 Bài tập • Bài 1 (Áp suất lớn &amp; Áp suất nhỏ)</span>
+        <div class="q-prompt">Bài 1. Nêu ví dụ về vật gây áp suất lớn và ví dụ về vật gây áp suất nhỏ trong thực tế; giải thích sự khác nhau đó.</div>
+      </div>
+      <button type="button" class="btn btn-spot" onclick="openSpotlight('card-bt-1')">🔍 Phóng to khung này</button>
+    </div>
+    <div class="q-actions">
+      <button type="button" class="btn btn-hint" onclick="toggleBox('bt1-hint', this)">💡 Xem gợi ý</button>
+      <button type="button" class="btn btn-sol" onclick="toggleBox('bt1-sol', this)">✅ Hiện lời giải Bài 1</button>
+    </div>
+    <div id="bt1-hint" class="reveal-box hint-box">
+      <strong>💡 Gợi ý:</strong> Hãy nghĩ đến 1 vật có đầu thật nhọn/mỏng (cắm/cắt dễ dàng) và 1 vật có diện tích tiếp xúc thật rộng (không bị lún dù rất nặng), rồi dựa vào công thức <strong>p = F / S</strong> để giải thích!
+    </div>
+    <div id="bt1-sol" class="reveal-box sol-box">
+      <h4>1. Ví dụ trong thực tế:</h4>
+      <ul>
+        <li><strong>Vật gây áp suất lớn:</strong> Đầu chiếc đinh sắt khi đóng vào gỗ, lưỡi dao sắc khi cắt thức ăn, mũi kim khâu, giày cao gót đế nhọn khi giẫm lên nền đất mềm.</li>
+        <li><strong>Vật gây áp suất nhỏ:</strong> Xe tăng có bản xích rộng chạy trên đất bùn, người mang ván trượt tuyết rộng đi trên tuyết xốp, đường ray tàu hỏa đặt trên các thanh tà vẹt to rộng.</li>
+      </ul>
+      <h4>2. Giải thích sự khác nhau:</h4>
+      <ul>
+        <li>Theo công thức <strong>p = F / S</strong>, áp suất phụ thuộc vào cả độ lớn áp lực <strong>F</strong> và diện tích bị ép <strong>S</strong>.</li>
+        <li>Các vật như mũi đinh, lưỡi dao, gót giày nhọn có <strong>diện tích mặt bị ép S rất nhỏ</strong> nên chỉ cần lực ấn F vừa phải vẫn tạo ra <strong>áp suất p rất lớn</strong> (dễ cắm sâu, cắt đứt).</li>
+        <li>Ngược lại, bản xích xe tăng hay ván trượt tuyết có <strong>diện tích mặt bị ép S rất lớn</strong> nên dù trọng lượng F lớn nhưng <strong>áp suất p vẫn nhỏ</strong>, giúp vật không bị lún sâu xuống đất mềm hay tuyết.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- BÀI 2 -->
+  <article class="q-card" id="card-bt-2">
+    <div class="q-head">
+      <div>
+        <span class="q-tag bt">💡 Bài tập • Bài 2 (Tăng/giảm áp suất &amp; Cứu ô tô sa lầy)</span>
+        <div class="q-prompt">Bài 2. Nêu các cách làm tăng hoặc giảm áp suất và ứng dụng trong thực tế. Để ô tô vượt qua vùng đất mềm, lún (bị sa lầy), người ta thường làm như thế nào? Mô tả cách làm và giải thích tại sao lại làm như vậy.</div>
+      </div>
+      <button type="button" class="btn btn-spot" onclick="openSpotlight('card-bt-2')">🔍 Phóng to khung này</button>
+    </div>
+    <div class="q-actions">
+      <button type="button" class="btn btn-hint" onclick="toggleBox('bt2-hint', this)">💡 Xem gợi ý</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('bt2-p1', this)">1️⃣ Các cách tăng / giảm áp suất</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('bt2-p2', this)">2️⃣ Cách cứu ô tô bị sa lầy &amp; Giải thích</button>
+      <button type="button" class="btn btn-sol" onclick="toggleGroup(['bt2-p1','bt2-p2'], this)">✅ Hiện đủ Bài 2</button>
+    </div>
+    <div id="bt2-hint" class="reveal-box hint-box">
+      <strong>💡 Gợi ý:</strong> Từ <strong>p = F / S</strong>, muốn <em>tăng p</em> hoặc <em>giảm p</em> ta có 3 cách thay đổi F và S. Khi ô tô bị sa lầy trên bùn mềm, cần làm gì để <strong>giảm áp suất</strong> của bánh xe lên bùn?
+    </div>
+    <div id="bt2-p1" class="reveal-box sol-box">
+      <h4>1. Các cách làm tăng hoặc giảm áp suất (dựa vào p = F / S):</h4>
+      <ul>
+        <li><strong>Cách làm TĂNG áp suất:</strong>
+          <ul>
+            <li>Tăng áp lực F (giữ nguyên diện tích bị ép S); <em>hoặc</em></li>
+            <li>Giảm diện tích bị ép S (giữ nguyên áp lực F); <em>hoặc</em></li>
+            <li>Vừa tăng áp lực F vừa giảm diện tích bị ép S.</li>
+            <li><em>Ứng dụng:</em> Mài sắc lưỡi dao, làm nhọn đầu đinh/kim, đóng búa mạnh hơn vào đầu đinh.</li>
+          </ul>
+        </li>
+        <li><strong>Cách làm GIẢM áp suất:</strong>
+          <ul>
+            <li>Giảm áp lực F (giữ nguyên diện tích bị ép S); <em>hoặc</em></li>
+            <li>Tăng diện tích bị ép S (giữ nguyên áp lực F); <em>hoặc</em></li>
+            <li>Vừa giảm áp lực F vừa tăng diện tích bị ép S.</li>
+            <li><em>Ứng dụng:</em> Xây móng nhà rộng, đặt thanh tà vẹt dưới đường ray, làm quai cặp sách to bản, đi ván trượt tuyết.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <div id="bt2-p2" class="reveal-box sol-box">
+      <h4>2. Cách giúp ô tô vượt qua vùng đất mềm, lún (bị sa lầy):</h4>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 420 105" width="400">
+          <rect x="10" y="76" width="400" height="24" rx="6" fill="#d6b892"/>
+          <text x="155" y="93" font-size="12" font-weight="bold" fill="#78350f">Nền đất mềm, lún (bùn)</text>
+          <rect x="55" y="64" width="310" height="12" rx="3" fill="#92400e"/>
+          <text x="135" y="74" font-size="10.5" font-weight="bold" fill="#fef3c7">Tấm ván gỗ rộng lót dưới bánh xe (Tăng S)</text>
+          <rect x="95" y="20" width="220" height="32" rx="10" fill="#2563eb"/>
+          <rect x="135" y="6" width="120" height="22" rx="7" fill="#60a5fa"/>
+          <circle cx="140" cy="54" r="14" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+          <circle cx="270" cy="54" r="14" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+        </svg>
+      </div>
+      <ul>
+        <li><strong>Mô tả cách làm:</strong> Người ta đặt/lót những <strong>tấm ván gỗ rộng (hoặc cành cây, thanh gỗ phẳng, đá dăm, bao tải cát)</strong> ngay phía dưới và trước các bánh xe ô tô. Nếu xe chở quá nặng, có thể cho hành khách xuống xe hoặc dỡ bớt hàng hóa tạm thời.</li>
+        <li><strong>Giải thích:</strong> Theo công thức <strong>p = F / S</strong>, khi lót các tấm ván rộng dưới bánh xe sẽ <strong>làm tăng diện tích tiếp xúc S</strong> giữa xe với mặt đất mềm (và nếu bớt tải sẽ làm giảm áp lực F). Nhờ đó <strong>làm giảm áp suất p</strong> của ô tô tác dụng lên đất mềm, giúp bánh xe không bị lún sâu thêm và có điểm tựa cứng để lăn vượt qua chỗ lầy.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- BÀI 3 -->
+  <article class="q-card" id="card-bt-3">
+    <div class="q-head">
+      <div>
+        <span class="q-tag bt">💡 Bài tập • Bài 3 (Ứng dụng trong kỹ thuật &amp; đời sống)</span>
+        <div class="q-prompt">Bài 3. Nêu một số ứng dụng của việc tăng hoặc giảm áp suất trong thiết bị kỹ thuật hay vật dụng sinh hoạt; giải thích tác dụng của từng ứng dụng.</div>
+      </div>
+      <button type="button" class="btn btn-spot" onclick="openSpotlight('card-bt-3')">🔍 Phóng to khung này</button>
+    </div>
+    <div class="q-actions">
+      <button type="button" class="btn btn-hint" onclick="toggleBox('bt3-hint', this)">💡 Xem gợi ý</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('bt3-p1', this)">⬆️ Nhóm ứng dụng TĂNG áp suất</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('bt3-p2', this)">⬇️ Nhóm ứng dụng GIẢM áp suất</button>
+      <button type="button" class="btn btn-sol" onclick="toggleGroup(['bt3-p1','bt3-p2'], this)">✅ Hiện đủ Bài 3</button>
+    </div>
+    <div id="bt3-hint" class="reveal-box hint-box">
+      <strong>💡 Gợi ý trình bày ăn trọn điểm:</strong> Nên chia làm 2 mục rõ ràng (Tăng áp suất &amp; Giảm áp suất), mỗi mục lấy 3–4 ví dụ gắn với cả sinh hoạt (dao, kéo, ba lô, ghế) lẫn kỹ thuật (mũi khoan, móng nhà, máy xúc xích, đường ray).
+    </div>
+    <div id="bt3-p1" class="reveal-box sol-box">
+      <h4>1. Ứng dụng của việc TĂNG áp suất (giảm diện tích bị ép S để p lớn):</h4>
+      <ul>
+        <li><strong>Dao, kéo, lưỡi bào, cuốc, xẻng:</strong> Lưỡi được mài rất mỏng, sắc → giảm diện tích tiếp xúc S nên khi tác dụng lực nhỏ vẫn tạo áp suất lớn, dễ cắt gọt thức ăn, gỗ hoặc đào đất.</li>
+        <li><strong>Đinh, kim khâu, kim tiêm y tế, mũi khoan:</strong> Đầu được chế tạo cực nhọn → S rất nhỏ nên tạo áp suất cực lớn, dễ xuyên thủng gỗ, vải, da hoặc tường bê tông.</li>
+        <li><strong>Răng cưa / lưỡi cưa:</strong> Gồm nhiều đầu răng nhọn nhỏ giúp tập trung lực vào diện tích rất nhỏ để cưa đứt gỗ, kim loại nhanh chóng.</li>
+      </ul>
+    </div>
+    <div id="bt3-p2" class="reveal-box sol-box">
+      <h4>2. Ứng dụng của việc GIẢM áp suất (tăng diện tích bị ép S để p nhỏ):</h4>
+      <ul>
+        <li><strong>Móng nhà, móng trụ cầu (kỹ thuật xây dựng):</strong> Được xây rộng bản hơn nhiều so với thân cột/tường → tăng S để giảm áp suất lên nền đất, giúp công trình vững chắc không bị sụt lún.</li>
+        <li><strong>Đường ray tàu hỏa &amp; thanh tà vẹt:</strong> Đặt ray trên các thanh tà vẹt to rộng → phân tán trọng lượng rất lớn của đoàn tàu ra diện tích rộng, giảm áp suất lên nền đất.</li>
+        <li><strong>Máy ủi, máy xúc, xe tăng dùng bản xích rộng; xe tải nặng có nhiều bánh to:</strong> Tăng diện tích tiếp xúc với mặt đường → giảm áp suất để không bị sa lầy hoặc làm hỏng mặt đường.</li>
+        <li><strong>Quai cặp sách (ba lô) may to bản; đế chân bàn ghế có miếng lót rộng:</strong> Tăng diện tích tiếp xúc với vai người / nền nhà → giảm áp suất giúp đeo đỡ đau vai và không làm trầy lún sàn gỗ.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<!-- ========================================================================= -->
+<!-- TAB 3: B. BÀI TẬP TÍNH TOÁN (BÀI 4 – BÀI 5)                               -->
+<!-- ========================================================================= -->
+<section id="tab-tinhtoan" class="pane">
+  <div class="section-banner">
+    <div>
+      <h2>B. BÀI TẬP TÍNH TOÁN — KHỐI LƯỢNG RIÊNG (BÀI 4 &amp; BÀI 5)</h2>
+      <p>Cô có thể bấm <strong>📌 Đưa đề sang Bảng vẽ</strong> để giải cùng HS trước, rồi mở từng bước <em>Tóm tắt &rarr; Bài giải</em> cho HS đối chiếu!</p>
+    </div>
+    <button type="button" class="btn btn-ghost" onclick="toggleAllInPane('tab-tinhtoan', false)">🙈 Thu gọn tất cả</button>
+  </div>
+
+  <!-- BÀI 4 -->
+  <article class="q-card" id="card-bt-4">
+    <div class="q-head">
+      <div>
+        <span class="q-tag calc">🧮 Bài tập tính toán • Bài 4 (Khối lượng riêng)</span>
+        <div class="q-prompt">Bài 4. Một miếng gỗ có khối lượng 9,70 g và thể tích 10,0 cm<sup>3</sup>.<br>a) Tính khối lượng riêng của miếng gỗ theo đơn vị kg/m<sup>3</sup>.<br>b) Tính thể tích của khối gỗ khác cùng loại có khối lượng 5 kg.</div>
+      </div>
+      <button type="button" class="btn btn-spot" onclick="openSpotlight('card-bt-4')">🔍 Phóng to khung này</button>
+    </div>
+    <div class="q-actions">
+      <button type="button" class="btn btn-hint" onclick="toggleBox('bt4-hint', this)">💡 Xem gợi ý đổi đơn vị</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('bt4-a', this)">🅰️ Hiện lời giải câu a</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('bt4-b', this)">🅱️ Hiện lời giải câu b</button>
+      <button type="button" class="btn btn-sol" onclick="toggleGroup(['bt4-a','bt4-b'], this)">✅ Hiện trọn bộ Bài 4</button>
+      <button type="button" class="btn btn-board" onclick="sendProblemToBoard('Bài 4: Miếng gỗ m₁ = 9,70 g ; V₁ = 10,0 cm³.\na) Tính khối lượng riêng D theo kg/m³.\nb) Tính thể tích V₂ của khối gỗ cùng loại có m₂ = 5 kg.')">📌 Đưa đề sang Bảng vẽ</button>
+    </div>
+
+    <div id="bt4-hint" class="reveal-box hint-box">
+      <strong>💡 Gợi ý 2 mẹo siêu nhanh cho câu a và câu b:</strong><br>
+      • Câu a: Tính trước theo <strong>g/cm<sup>3</sup></strong> bằng <code>D = m / V</code>, sau đó nhớ <strong>1 g/cm<sup>3</sup> = 1 000 kg/m<sup>3</sup></strong> (chỉ việc nhân 1 000!).<br>
+      • Câu b: Vì là <em>khối gỗ khác cùng loại</em> nên có <strong>cùng khối lượng riêng D</strong> vừa tìm ở câu a. Từ <code>D = m / V</code> suy ra <strong>V = m / D</strong>!
+    </div>
+
+    <div id="bt4-a" class="reveal-box sol-box">
+      <h4>Lời giải câu a): Tính khối lượng riêng theo đơn vị kg/m<sup>3</sup></h4>
+      <table class="calc-table">
+        <tr>
+          <th>Tóm tắt</th>
+          <td>
+            m<sub>1</sub> = 9,70 g = 0,0097 kg<br>
+            V<sub>1</sub> = 10,0 cm<sup>3</sup> = 0,00001 m<sup>3</sup> (= 10&middot;10<sup>&minus;6</sup> m<sup>3</sup>)<br>
+            a) D = ? (kg/m<sup>3</sup>)
+          </td>
+        </tr>
+        <tr>
+          <th>Cách 1<br><small>(Tính g/cm<sup>3</sup> rồi đổi — Rất gọn!)</small></th>
+          <td>
+            Khối lượng riêng của miếng gỗ theo đơn vị g/cm<sup>3</sup> là:<br>
+            <strong>D = m<sub>1</sub> / V<sub>1</sub> = 9,70 / 10,0 = 0,97 (g/cm<sup>3</sup>)</strong><br>
+            Đổi sang đơn vị kg/m<sup>3</sup> (vì 1 g/cm<sup>3</sup> = 1 000 kg/m<sup>3</sup>):<br>
+            <strong>D = 0,97 &times; 1 000 = 970 (kg/m<sup>3</sup>)</strong>.
+          </td>
+        </tr>
+        <tr>
+          <th>Cách 2<br><small>(Đổi sang kg và m<sup>3</sup> ngay từ đầu)</small></th>
+          <td>
+            Đổi: m<sub>1</sub> = 9,70 g = 0,0097 kg ; &nbsp; V<sub>1</sub> = 10,0 cm<sup>3</sup> = 0,00001 m<sup>3</sup>.<br>
+            Khối lượng riêng của miếng gỗ là:<br>
+            <strong>D = m<sub>1</sub> / V<sub>1</sub> = 0,0097 / 0,00001 = 970 (kg/m<sup>3</sup>)</strong>.
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div id="bt4-b" class="reveal-box sol-box">
+      <h4>Lời giải câu b): Tính thể tích khối gỗ cùng loại có khối lượng m<sub>2</sub> = 5 kg</h4>
+      <table class="calc-table">
+        <tr>
+          <th>Tóm tắt</th>
+          <td>
+            Cùng loại gỗ &rArr; D = 970 kg/m<sup>3</sup><br>
+            m<sub>2</sub> = 5 kg<br>
+            b) V<sub>2</sub> = ? (m<sup>3</sup>)
+          </td>
+        </tr>
+        <tr>
+          <th>Bài giải</th>
+          <td>
+            Vì khối gỗ khác cùng loại nên có cùng khối lượng riêng D = 970 kg/m<sup>3</sup>.<br>
+            Từ công thức <code>D = m / V</code>, thể tích của khối gỗ 5 kg là:<br>
+            <strong>V<sub>2</sub> = m<sub>2</sub> / D = 5 / 970 &approx; 0,00515 (m<sup>3</sup>)</strong><br>
+            <em>(Hoặc đổi ra: <strong>V<sub>2</sub> &approx; 5,15 dm<sup>3</sup> &approx; 5 155 cm<sup>3</sup></strong>; nếu giữ 4 chữ số thập phân: 0,0052 m<sup>3</sup>).</em><br>
+            <strong>Đáp số:</strong> a) 970 kg/m<sup>3</sup> ; &nbsp; b) &approx; 0,00515 m<sup>3</sup> (hay 5,15 dm<sup>3</sup>).
+          </td>
+        </tr>
+      </table>
+    </div>
+  </article>
+
+  <!-- BÀI 5 -->
+  <article class="q-card" id="card-bt-5">
+    <div class="q-head">
+      <div>
+        <span class="q-tag calc">🧮 Bài tập tính toán • Bài 5 (Đổi lít &rarr; m<sup>3</sup> &amp; Tính khối lượng)</span>
+        <div class="q-prompt">Bài 5. Khối lượng riêng của dầu ăn khoảng 800 kg/m<sup>3</sup>. Tính khối lượng của 2 lít dầu ăn.</div>
+      </div>
+      <button type="button" class="btn btn-spot" onclick="openSpotlight('card-bt-5')">🔍 Phóng to khung này</button>
+    </div>
+    <div class="q-actions">
+      <button type="button" class="btn btn-hint" onclick="toggleBox('bt5-hint', this)">💡 Xem gợi ý đổi đơn vị</button>
+      <button type="button" class="btn btn-sol" onclick="toggleBox('bt5-sol', this)">✅ Hiện lời giải Bài 5</button>
+      <button type="button" class="btn btn-board" onclick="sendProblemToBoard('Bài 5: Dầu ăn có D = 800 kg/m³ ; V = 2 lít.\nTính khối lượng m của 2 lít dầu ăn.')">📌 Đưa đề sang Bảng vẽ</button>
+    </div>
+
+    <div id="bt5-hint" class="reveal-box hint-box">
+      <strong>💡 Gợi ý:</strong> Cẩn thận bước đổi đơn vị thể tích!<br>
+      • Nhớ: <strong>1 lít = 1 dm<sup>3</sup> = 0,001 m<sup>3</sup></strong> &rArr; Vậy 2 lít bằng bao nhiêu m<sup>3</sup>?<br>
+      • Sau đó áp dụng công thức suy ra từ <code>D = m / V</code>: <strong>m = D &times; V</strong>.
+    </div>
+
+    <div id="bt5-sol" class="reveal-box sol-box">
+      <h4>Lời giải chi tiết Bài 5:</h4>
+      <table class="calc-table">
+        <tr>
+          <th>Tóm tắt</th>
+          <td>
+            D = 800 kg/m<sup>3</sup><br>
+            V = 2 lít = 2 dm<sup>3</sup> = 0,002 m<sup>3</sup><br>
+            m = ? (kg)
+          </td>
+        </tr>
+        <tr>
+          <th>Bài giải</th>
+          <td>
+            Đổi thể tích: <strong>V = 2 lít = 2 dm<sup>3</sup> = 0,002 m<sup>3</sup></strong>.<br>
+            Từ công thức <code>D = m / V</code>, khối lượng của 2 lít dầu ăn là:<br>
+            <strong>m = D &times; V = 800 &times; 0,002 = 1,6 (kg)</strong> (hay 1 600 g).<br>
+            <strong>Đáp số:</strong> 1,6 kg.
+          </td>
+        </tr>
+      </table>
+    </div>
+  </article>
+</section>
+
+<!-- ========================================================================= -->
+<!-- TAB 4: KIỂM TRA NHANH 12 CÂU BÁM SÁT ĐỀ CƯƠNG (ẨN SẴN ĐÁP ÁN)             -->
+<!-- ========================================================================= -->
+<section id="tab-quiz" class="pane">
+  <div class="section-banner">
+    <div>
+      <h2>🎯 KIỂM TRA NHANH 12 CÂU BÁM SÁT ĐỀ CƯƠNG CUỐI HKI</h2>
+      <p>Gọi HS chọn đáp án trên TV — hệ thống chấm ngay và hiện giải thích ngắn gọn (bấm Làm lại để xóa sạch chọn lại).</p>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span id="quiz-score-pill" style="background:#fff; border:2px solid #2563eb; color:#1e3a8a; font-weight:900; padding:6px 14px; border-radius:999px;">Điểm: 0 / 12</span>
+      <button type="button" class="btn btn-step" onclick="resetQuiz()">🔄 Làm lại từ đầu</button>
+    </div>
+  </div>
+  <div id="quiz-container"></div>
+</section>
+
+<!-- ========================================================================= -->
+<!-- TAB 5: BẢNG VẼ THÔNG MINH TRÌNH CHIẾU TRÊN TABLET                         -->
+<!-- ========================================================================= -->
+<section id="tab-board" class="pane">
+  <div class="section-banner">
+    <div>
+      <h2>🎨 BẢNG VẼ TRÌNH CHIẾU THÔNG MINH (THAY BẢNG ĐEN)</h2>
+      <p>Dùng bút cảm ứng hoặc ngón tay trên máy tính bảng để viết tóm tắt, vẽ hình đòn bẩy hoặc giải Bài 4, Bài 5 trực tiếp trên TV.</p>
+    </div>
+  </div>
+  <div class="wb-wrap">
+    <div class="wb-toolbar">
+      <button type="button" class="wb-tool active" id="tool-pen" onclick="setWbTool('pen', this)">✏️ Bút vẽ</button>
+      <button type="button" class="wb-tool" id="tool-line" onclick="setWbTool('line', this)">📏 Đường thẳng</button>
+      <button type="button" class="wb-tool" id="tool-dash" onclick="setWbTool('dash', this)">┄ Nét đứt</button>
+      <button type="button" class="wb-tool" id="tool-eraser" onclick="setWbTool('eraser', this)">🧽 Tẩy</button>
+      <span style="margin:0 4px; color:#cbd5e1;">|</span>
+      <button type="button" class="wb-color active" style="background:#0f172a;" onclick="setWbColor('#0f172a', this)" title="Đen"></button>
+      <button type="button" class="wb-color" style="background:#1d4ed8;" onclick="setWbColor('#1d4ed8', this)" title="Xanh dương"></button>
+      <button type="button" class="wb-color" style="background:#dc2626;" onclick="setWbColor('#dc2626', this)" title="Đỏ"></button>
+      <button type="button" class="wb-color" style="background:#059669;" onclick="setWbColor('#059669', this)" title="Xanh lá"></button>
+      <span style="margin:0 4px; color:#cbd5e1;">|</span>
+      <label style="font-size:13px; font-weight:700; color:#334155;">Cỡ nét:
+        <input type="range" id="wb-size" min="2" max="12" value="3" style="vertical-align:middle; width:75px;">
+      </label>
+      <button type="button" class="wb-tool" onclick="toggleWbGrid()" id="btn-wb-grid">▦ Lưới ô ly</button>
+      <button type="button" class="wb-tool" onclick="wbUndo()">↩️ Hoàn tác</button>
+      <button type="button" class="wb-tool" style="background:#fff1f2; color:#be123c; border-color:#fda4af;" onclick="wbClear()">🗑️ Xóa bảng</button>
+    </div>
+    <canvas id="wb-canvas"></canvas>
+  </div>
+</section>
+
+</main>
+
+<!-- SPOTLIGHT MODAL PHÓNG TO CHÉP BÀI -->
+<div class="spot-overlay" id="spot-overlay" onclick="if(event.target===this) closeSpotlight()">
+  <div class="spot-bar">
+    <strong style="font-size:15.5px;">🔍 Chế độ Phóng to trình chiếu TV (HS chép bài &amp; tương tác trực tiếp)</strong>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <button type="button" class="zoom-btn" onclick="stepZoom(-1)">A&minus;</button>
+      <span class="zoom-val" id="spot-z-lbl">100%</span>
+      <button type="button" class="zoom-btn" onclick="stepZoom(1)">A+</button>
+      <button type="button" class="hdr-btn" style="background:#dc2626; border-color:#fca5a5;" onclick="closeSpotlight()">✖ Đóng</button>
+    </div>
+  </div>
+  <div class="spot-body" id="spot-body"></div>
+</div>
+
+<script>
+// =============================================================================
+// 1. CHUYỂN TAB & PHÓNG TO REFLOW TABLET
+// =============================================================================
+const ZOOM_STEPS = [90, 100, 115, 130, 145, 165, 185];
+let zoomIdx = 1;
+function stepZoom(d) {
+  zoomIdx = Math.max(0, Math.min(ZOOM_STEPS.length - 1, zoomIdx + d));
+  applyZoom();
+}
+function resetZoom() { zoomIdx = 1; applyZoom(); }
+function applyZoom() {
+  const pct = ZOOM_STEPS[zoomIdx];
+  document.documentElement.style.setProperty('--z', (pct / 100).toFixed(2));
+  document.getElementById('z-lbl').innerText = pct + '%';
+  const sl = document.getElementById('spot-z-lbl');
+  if (sl) sl.innerText = pct + '%';
+}
+
+function openTab(id, btn) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (id === 'tab-board') setTimeout(resizeWbCanvas, 40);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// =============================================================================
+// 2. ẨN / HIỆN GỢI Ý & ĐÁP ÁN TỪNG BƯỚC (ĐỒNG BỘ CẢ KHI ĐANG PHÓNG TO SPOTLIGHT)
+// =============================================================================
+let currentSpotCardId = null;
+
+function toggleBox(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const willShow = !el.classList.contains('show');
+  el.classList.toggle('show', willShow);
+  if (btn) btn.classList.toggle('open', willShow);
+  if (currentSpotCardId) syncSpotlightContent();
+}
+
+function toggleGroup(ids, btn) {
+  const allOpen = ids.every(id => document.getElementById(id)?.classList.contains('show'));
+  const target = !allOpen;
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('show', target);
+  });
+  if (btn) btn.classList.toggle('open', target);
+  if (currentSpotCardId) syncSpotlightContent();
+}
+
+function toggleAllInPane(paneId, show) {
+  const pane = document.getElementById(paneId);
+  if (!pane) return;
+  pane.querySelectorAll('.reveal-box').forEach(b => b.classList.toggle('show', !!show));
+  pane.querySelectorAll('.btn-sol, .btn-step, .btn-hint').forEach(b => b.classList.toggle('open', !!show));
+}
+
+function hideAllAnswers() {
+  document.querySelectorAll('.reveal-box').forEach(b => b.classList.remove('show'));
+  document.querySelectorAll('.btn-sol, .btn-step, .btn-hint').forEach(b => b.classList.remove('open'));
+  resetQuiz();
+  if (currentSpotCardId) syncSpotlightContent();
+}
+
+// =============================================================================
+// 3. SPOTLIGHT MODAL (PHÓNG TO 1 KHUNG CÂU HỎI / ĐÁP ÁN TRÊN TV)
+// =============================================================================
+function openSpotlight(cardId) {
+  currentSpotCardId = cardId;
+  if (zoomIdx < 2) { zoomIdx = 2; applyZoom(); }
+  syncSpotlightContent();
+  document.getElementById('spot-overlay').classList.add('open');
+}
+
+function syncSpotlightContent() {
+  const orig = document.getElementById(currentSpotCardId);
+  const body = document.getElementById('spot-body');
+  if (!orig || !body) return;
+  const clone = orig.cloneNode(true);
+  // Remove duplicate IDs inside clone so getElementById still targets the live original card
+  clone.removeAttribute('id');
+  clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+  clone.querySelectorAll('.btn-spot').forEach(b => b.remove());
+  body.innerHTML = '';
+  body.appendChild(clone);
+}
+
+function closeSpotlight() {
+  document.getElementById('spot-overlay').classList.remove('open');
+  currentSpotCardId = null;
+}
+
+// =============================================================================
+// 4. KIỂM TRA NHANH 12 CÂU BÁM SÁT ĐỀ CƯƠNG (CHỈ HIỆN ĐÁP ÁN KHI BẤM CHỌN)
+// =============================================================================
+const QUIZ_DATA = [
+  {
+    q: 'Câu 1. Lực tác dụng lên một vật có trục quay cố định KHÔNG làm vật quay khi nào?',
+    opts: ['A. Giá của lực cách xa trục quay', 'B. Giá của lực đi qua trục quay hoặc song song với trục quay', 'C. Độ lớn của lực rất lớn', 'D. Giá của lực vuông góc với thanh'],
+    ans: 1,
+    exp: 'Giá của lực đi qua trục quay hoặc song song với trục quay thì không tạo ra tác dụng làm quay.'
+  },
+  {
+    q: 'Câu 2. Tác dụng làm quay của lực lên vật có trục quay cố định phụ thuộc vào:',
+    opts: ['A. Độ lớn của lực và khối lượng của vật', 'B. Độ lớn của lực và khoảng cách từ trục quay đến giá của lực', 'C. Diện tích tiếp xúc và thể tích vật', 'D. Chỉ phụ thuộc vào chiều dài của vật'],
+    ans: 1,
+    exp: 'Moment lực phụ thuộc vào độ lớn lực tác dụng và khoảng cách từ trục quay đến giá của lực.'
+  },
+  {
+    q: 'Câu 3. Dụng cụ nào sau đây là đòn bẩy có điểm tựa O nằm ở giữa (Loại 1)?',
+    opts: ['A. Xe cút kít (xe rùa)', 'B. Cái nhíp gắp vật', 'C. Cái kéo cắt giấy / xà beng bẩy đá', 'D. Đôi đũa gắp thức ăn'],
+    ans: 2,
+    exp: 'Cái kéo, kìm, bập bênh, xà beng có điểm tựa O nằm giữa vật và lực tác dụng (Loại 1).'
+  },
+  {
+    q: 'Câu 4. Xe cút kít (xe rùa) thuộc đòn bẩy loại nào và mang lại lợi ích gì?',
+    opts: ['A. Loại 2 (vật ở giữa) — cho lợi về lực', 'B. Loại 1 (O ở giữa) — chỉ đổi hướng lực', 'C. Loại 3 (lực tay ở giữa) — lợi về đường đi', 'D. Không phải là đòn bẩy'],
+    ans: 0,
+    exp: 'Xe cút kít có bánh xe là điểm tựa O, hàng ở giữa, tay cầm xa O nên luôn cho lợi về lực (Loại 2).'
+  },
+  {
+    q: 'Câu 5. Cái nhíp và đôi đũa thuộc loại đòn bẩy nào?',
+    opts: ['A. Loại 1', 'B. Loại 2', 'C. Loại 3 (lực tác dụng nằm giữa điểm tựa O và vật)', 'D. Vừa loại 1 vừa loại 2'],
+    ans: 2,
+    exp: 'Nhíp và đũa có lực tay đặt giữa điểm tựa O và đầu gắp vật → không lợi về lực nhưng lợi về đường đi, sự khéo léo.'
+  },
+  {
+    q: 'Câu 6. Công thức tính khối lượng riêng và quy đổi đơn vị nào sau đây là ĐÚNG?',
+    opts: ['A. D = m · V ; 1 g/cm<sup>3</sup> = 100 kg/m<sup>3</sup>', 'B. D = V / m ; 1 g/cm<sup>3</sup> = 1 000 kg/m<sup>3</sup>', 'C. D = m / V ; 1 g/cm<sup>3</sup> = 1 000 kg/m<sup>3</sup>', 'D. D = m / V ; 1 kg/m<sup>3</sup> = 1 000 g/cm<sup>3</sup>'],
+    ans: 2,
+    exp: 'Khối lượng riêng D = m / V, và 1 g/cm³ = 1 000 kg/m³.'
+  },
+  {
+    q: 'Câu 7. Để xác định khối lượng riêng của một khối gỗ hình hộp chữ nhật, cần dùng 2 dụng cụ chính là:',
+    opts: ['A. Lực kế và nhiệt kế', 'B. Cân và thước đo chiều dài', 'C. Đồng hồ bấm giây và thước dây', 'D. Ống nghiệm và đèn cồn'],
+    ans: 1,
+    exp: 'Dùng thước đo a, b, c để tính V = a·b·c và dùng cân đo khối lượng m, sau đó tính D = m / V.'
+  },
+  {
+    q: 'Câu 8. Áp lực là lực ép có phương như thế nào đối với mặt bị ép?',
+    opts: ['A. Song song với mặt bị ép', 'B. Hợp với mặt bị ép góc 45°', 'C. Vuông góc với mặt bị ép', 'D. Nằm ngang trong mọi trường hợp'],
+    ans: 2,
+    exp: 'Theo định nghĩa SGK, áp lực là lực ép có phương vuông góc với mặt bị ép.'
+  },
+  {
+    q: 'Câu 9. Theo SGK KHTN 8, cách quy đổi đơn vị áp suất nào sau đây ĐÚNG?',
+    opts: ['A. 1 atm = 133,3 Pa', 'B. 1 Bar = 10<sup>5</sup> Pa ; 1 mmHg = 133,3 Pa', 'C. 1 Pa = 1 N/m<sup>3</sup>', 'D. 1 Bar = 1,013·10<sup>5</sup> Pa'],
+    ans: 1,
+    exp: 'Chuẩn SGK: 1 Pa = 1 N/m²; 1 atm = 1,013·10⁵ Pa; 1 mmHg = 133,3 Pa; 1 Bar = 10⁵ Pa.'
+  },
+  {
+    q: 'Câu 10. Khi ô tô bị sa lầy trên vùng đất mềm, việc lót tấm ván gỗ rộng dưới bánh xe nhằm mục đích:',
+    opts: ['A. Tăng diện tích tiếp xúc S để giảm áp suất p lên đất mềm', 'B. Giảm diện tích tiếp xúc S để tăng áp suất p', 'C. Tăng trọng lượng của ô tô', 'D. Làm giảm khối lượng riêng của đất'],
+    ans: 0,
+    exp: 'Theo p = F / S, lót ván rộng làm tăng S nên giảm áp suất p, giúp xe không lún sâu thêm.'
+  },
+  {
+    q: 'Câu 11. Miếng gỗ có khối lượng 9,70 g và thể tích 10,0 cm<sup>3</sup>. Khối lượng riêng của miếng gỗ là:',
+    opts: ['A. 97 kg/m<sup>3</sup>', 'B. 970 kg/m<sup>3</sup>', 'C. 9 700 kg/m<sup>3</sup>', 'D. 0,97 kg/m<sup>3</sup>'],
+    ans: 1,
+    exp: 'D = 9,70 / 10,0 = 0,97 g/cm³ = 0,97 × 1 000 = 970 kg/m³.'
+  },
+  {
+    q: 'Câu 12. Dầu ăn có khối lượng riêng 800 kg/m<sup>3</sup>. Khối lượng của 2 lít dầu ăn là:',
+    opts: ['A. 1 600 kg', 'B. 16 kg', 'C. 1,6 kg', 'D. 0,4 kg'],
+    ans: 2,
+    exp: 'Đổi 2 lít = 2 dm³ = 0,002 m³ ⇒ m = D · V = 800 × 0,002 = 1,6 kg.'
+  }
+];
+
+let quizAnswered = {};
+function renderQuiz() {
+  const box = document.getElementById('quiz-container');
+  box.innerHTML = QUIZ_DATA.map((item, idx) => {
+    const picked = quizAnswered[idx];
+    const done = picked !== undefined;
+    return `<div class="ex-card" id="quiz-card-${idx}">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+        <div class="ex-title">${item.q}</div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('quiz-card-${idx}')">🔍 Phóng to</button>
+      </div>
+      <div class="quiz-opts">
+        ${item.opts.map((op, oi) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (oi === item.ans) cls += ' correct';
+            else if (oi === picked) cls += ' wrong';
+          }
+          return `<button type="button" class="${cls}" onclick="pickQuiz(${idx}, ${oi})">${op}</button>`;
+        }).join('')}
+      </div>
+      <div class="quiz-exp-box ${done ? 'show' : ''}">
+        <strong>${done && picked === item.ans ? '✅ Chính xác!' : '❌ Chưa đúng!'}</strong> ${item.exp}
+      </div>
+    </div>`;
+  }).join('');
+  const score = Object.entries(quizAnswered).filter(([i, v]) => Number(v) === QUIZ_DATA[Number(i)].ans).length;
+  document.getElementById('quiz-score-pill').innerText = `Điểm: ${score} / ${QUIZ_DATA.length}`;
+}
+
+function pickQuiz(idx, oi) {
+  quizAnswered[idx] = oi;
+  renderQuiz();
+  if (currentSpotCardId && currentSpotCardId.startsWith('quiz-card-')) syncSpotlightContent();
+}
+
+function resetQuiz() {
+  quizAnswered = {};
+  renderQuiz();
+}
+
+// =============================================================================
+// 5. BẢNG VẼ THÔNG MINH (BÚT, THƯỚC THẲNG, NÉT ĐỨT, LƯỚI Ô LY, CHÈN ĐỀ BÀI)
+// =============================================================================
+const wbCanvas = document.getElementById('wb-canvas');
+const wbCtx = wbCanvas.getContext('2d');
+let wbTool = 'pen', wbColor = '#0f172a', wbDrawing = false, wbGrid = false;
+let wbStartX = 0, wbStartY = 0, wbSnapshot = null;
+let wbHistory = [];
+
+function resizeWbCanvas() {
+  const rect = wbCanvas.getBoundingClientRect();
+  if (!rect.width) return;
+  const saved = wbCanvas.width > 0 ? wbCanvas.toDataURL() : null;
+  wbCanvas.width = Math.round(rect.width);
+  wbCanvas.height = Math.max(460, Math.round(rect.height));
+  drawWbBackground();
+  if (saved) {
+    const img = new Image();
+    img.onload = () => wbCtx.drawImage(img, 0, 0);
+    img.src = saved;
+  }
+}
+
+function drawWbBackground() {
+  wbCtx.fillStyle = '#ffffff';
+  wbCtx.fillRect(0, 0, wbCanvas.width, wbCanvas.height);
+  if (wbGrid) {
+    wbCtx.save();
+    wbCtx.strokeStyle = '#e2e8f0';
+    wbCtx.lineWidth = 1;
+    for (let x = 0; x < wbCanvas.width; x += 28) {
+      wbCtx.beginPath(); wbCtx.moveTo(x, 0); wbCtx.lineTo(x, wbCanvas.height); wbCtx.stroke();
+    }
+    for (let y = 0; y < wbCanvas.height; y += 28) {
+      wbCtx.beginPath(); wbCtx.moveTo(0, y); wbCtx.lineTo(wbCanvas.width, y); wbCtx.stroke();
+    }
+    wbCtx.restore();
+  }
+}
+
+function pushWbHistory() {
+  if (wbHistory.length > 20) wbHistory.shift();
+  wbHistory.push(wbCtx.getImageData(0, 0, wbCanvas.width, wbCanvas.height));
+}
+
+function setWbTool(t, btn) {
+  wbTool = t;
+  document.querySelectorAll('#tool-pen,#tool-line,#tool-dash,#tool-eraser').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function setWbColor(c, btn) {
+  wbColor = c;
+  document.querySelectorAll('.wb-color').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (wbTool === 'eraser') setWbTool('pen', document.getElementById('tool-pen'));
+}
+
+function toggleWbGrid() {
+  wbGrid = !wbGrid;
+  document.getElementById('btn-wb-grid').classList.toggle('active', wbGrid);
+  const cur = wbCanvas.toDataURL();
+  drawWbBackground();
+  const img = new Image();
+  img.onload = () => wbCtx.drawImage(img, 0, 0);
+  img.src = cur;
+}
+
+function wbUndo() {
+  if (wbHistory.length > 0) wbCtx.putImageData(wbHistory.pop(), 0, 0);
+}
+
+function wbClear() {
+  pushWbHistory();
+  drawWbBackground();
+}
+
+function sendProblemToBoard(text) {
+  const boardTabBtn = document.querySelectorAll('.tab-btn')[4];
+  openTab('tab-board', boardTabBtn);
+  setTimeout(() => {
+    resizeWbCanvas();
+    pushWbHistory();
+    drawWbBackground();
+    wbCtx.save();
+    wbCtx.fillStyle = '#eff6ff';
+    wbCtx.strokeStyle = '#3b82f6';
+    wbCtx.lineWidth = 2;
+    wbCtx.fillRect(14, 14, wbCanvas.width - 28, 76);
+    wbCtx.strokeRect(14, 14, wbCanvas.width - 28, 76);
+    wbCtx.fillStyle = '#1e3a8a';
+    wbCtx.font = 'bold 17px Segoe UI, Arial, sans-serif';
+    text.split('\n').forEach((line, i) => wbCtx.fillText(line, 26, 40 + i * 24));
+    wbCtx.restore();
+  }, 80);
+}
+
+function getWbPos(e) {
+  const r = wbCanvas.getBoundingClientRect();
+  const pt = e.touches ? e.touches[0] : e;
+  return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+}
+
+wbCanvas.addEventListener('pointerdown', e => {
+  wbCanvas.setPointerCapture(e.pointerId);
+  wbDrawing = true;
+  pushWbHistory();
+  const p = getWbPos(e);
+  wbStartX = p.x; wbStartY = p.y;
+  if (wbTool === 'line' || wbTool === 'dash') {
+    wbSnapshot = wbCtx.getImageData(0, 0, wbCanvas.width, wbCanvas.height);
+  } else {
+    wbCtx.beginPath();
+    wbCtx.moveTo(p.x, p.y);
+  }
+});
+
+wbCanvas.addEventListener('pointermove', e => {
+  if (!wbDrawing) return;
+  const p = getWbPos(e);
+  const sz = Number(document.getElementById('wb-size').value) || 3;
+  wbCtx.lineCap = 'round';
+  wbCtx.lineJoin = 'round';
+  if (wbTool === 'line' || wbTool === 'dash') {
+    wbCtx.putImageData(wbSnapshot, 0, 0);
+    wbCtx.save();
+    wbCtx.strokeStyle = wbColor;
+    wbCtx.lineWidth = sz;
+    if (wbTool === 'dash') wbCtx.setLineDash([10, 7]);
+    wbCtx.beginPath();
+    wbCtx.moveTo(wbStartX, wbStartY);
+    wbCtx.lineTo(p.x, p.y);
+    wbCtx.stroke();
+    wbCtx.restore();
+  } else {
+    wbCtx.strokeStyle = wbTool === 'eraser' ? '#ffffff' : wbColor;
+    wbCtx.lineWidth = wbTool === 'eraser' ? sz * 5 : sz;
+    wbCtx.lineTo(p.x, p.y);
+    wbCtx.stroke();
+  }
+});
+
+wbCanvas.addEventListener('pointerup', () => { wbDrawing = false; wbSnapshot = null; });
+wbCanvas.addEventListener('pointercancel', () => { wbDrawing = false; wbSnapshot = null; });
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderQuiz();
+  applyZoom();
+});
+</script>
+</body>
+</html>
