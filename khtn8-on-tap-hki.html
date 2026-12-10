@@ -79,7 +79,10 @@
   .sol-box ul, .sol-box ol { padding-left: 22px; margin: 6px 0; }
   .sol-box li { margin-bottom: 6px; }
 
-  .formula-pill { display: inline-block; background: #fff; border: 2px solid #2563eb; color: #1e3a8a; font-weight: 900; font-size: calc(18px * var(--z, 1)); padding: 6px 16px; border-radius: 12px; margin: 6px 0; }
+  .formula-pill { display: inline-flex; align-items: center; gap: 4px; background: #fff; border: 2px solid #2563eb; color: #1e3a8a; font-weight: 900; font-size: calc(18px * var(--z, 1)); padding: 7px 16px; border-radius: 12px; margin: 6px 0; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.15; font-style: normal; }
+  .frac .num { border-bottom: 1.8px solid currentColor; padding: 0 5px 2px; text-align: center; }
+  .frac .den { padding: 2px 5px 0; text-align: center; }
   .unit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 10px 0; }
   .unit-tile { background: #fff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 10px 13px; }
   .unit-tile strong { color: #1e40af; }
@@ -344,7 +347,7 @@
       <ul>
         <li><strong>Khái niệm:</strong> Khối lượng riêng của một chất được xác định bằng <strong>khối lượng của một đơn vị thể tích</strong> chất đó.</li>
         <li><strong>Công thức tính:</strong><br>
-          <span class="formula-pill">D = m / V</span>
+          <span class="formula-pill">D = <span class="frac"><span class="num">m</span><span class="den">V</span></span></span>
         </li>
         <li><strong>Ý nghĩa và đơn vị của các đại lượng:</strong>
           <ul>
@@ -366,7 +369,7 @@
             <li><strong>Bước 1 (Đo kích thước):</strong> Dùng thước đo chiều dài <em>a</em>, chiều rộng <em>b</em> và chiều cao <em>c</em> của khối gỗ (nên đo 3 lần để lấy giá trị trung bình cho chính xác).</li>
             <li><strong>Bước 2 (Tính thể tích):</strong> Tính thể tích khối gỗ theo công thức hình hộp chữ nhật: <strong>V = a &times; b &times; c</strong>.</li>
             <li><strong>Bước 3 (Đo khối lượng):</strong> Đặt khối gỗ lên cân để xác định khối lượng <strong>m</strong> của khối gỗ (đo 3 lần lấy giá trị trung bình).</li>
-            <li><strong>Bước 4 (Tính khối lượng riêng):</strong> Quy đổi <em>m</em> và <em>V</em> về cùng hệ đơn vị rồi thay vào công thức <strong>D = m / V</strong> để tính khối lượng riêng của gỗ.</li>
+            <li><strong>Bước 4 (Tính khối lượng riêng):</strong> Quy đổi <em>m</em> và <em>V</em> về cùng hệ đơn vị rồi thay vào công thức <strong>D = <span class="frac"><span class="num">m</span><span class="den">V</span></span></strong> để tính khối lượng riêng của gỗ.</li>
           </ol>
         </li>
       </ul>
@@ -405,7 +408,7 @@
 
     <div id="lt4-p2" class="reveal-box sol-box">
       <h4>2. Công thức tính áp suất, ý nghĩa, đơn vị &amp; các đơn vị áp suất thường gặp:</h4>
-      <div><span class="formula-pill">p = F / S</span></div>
+      <div><span class="formula-pill">p = <span class="frac"><span class="num">F</span><span class="den">S</span></span></span></div>
       <ul>
         <li><strong>p</strong>: Áp suất — đơn vị chuẩn trong hệ SI là <strong>Paxcan (Pa)</strong>, với <strong>1 Pa = 1 N/m<sup>2</sup></strong>.</li>
         <li><strong>F</strong>: Độ lớn của áp lực tác dụng lên mặt bị ép — đơn vị: <strong>Niutơn (N)</strong>.</li>
@@ -429,7 +432,7 @@
   <div class="section-banner">
     <div>
       <h2>B. BÀI TẬP ĐỊNH TÍNH — ỨNG DỤNG ÁP SUẤT (BÀI 1 ĐẾN BÀI 3)</h2>
-      <p>HS giải thích bằng công thức <strong>p = F / S</strong> trước, sau đó cô mới bấm mở đáp án để chuẩn hóa cách diễn đạt khi đi thi.</p>
+      <p>HS giải thích bằng công thức <strong>p = <span class="frac"><span class="num">F</span><span class="den">S</span></span></strong> trước, sau đó cô mới bấm mở đáp án để chuẩn hóa cách diễn đạt khi đi thi.</p>
     </div>
     <button type="button" class="btn btn-ghost" onclick="toggleAllInPane('tab-dinhtinh', false)">🙈 Thu gọn tất cả</button>
   </div>
@@ -448,7 +451,7 @@
       <button type="button" class="btn btn-sol" onclick="toggleBox('bt1-sol', this)">✅ Hiện lời giải Bài 1</button>
     </div>
     <div id="bt1-hint" class="reveal-box hint-box">
-      <strong>💡 Gợi ý:</strong> Hãy nghĩ đến 1 vật có đầu thật nhọn/mỏng (cắm/cắt dễ dàng) và 1 vật có diện tích tiếp xúc thật rộng (không bị lún dù rất nặng), rồi dựa vào công thức <strong>p = F / S</strong> để giải thích!
+      <strong>💡 Gợi ý:</strong> Hãy nghĩ đến 1 vật có đầu thật nhọn/mỏng (cắm/cắt dễ dàng) và 1 vật có diện tích tiếp xúc thật rộng (không bị lún dù rất nặng), rồi dựa vào công thức <strong>p = <span class="frac"><span class="num">F</span><span class="den">S</span></span></strong> để giải thích!
     </div>
     <div id="bt1-sol" class="reveal-box sol-box">
       <h4>1. Ví dụ trong thực tế:</h4>
@@ -458,7 +461,7 @@
       </ul>
       <h4>2. Giải thích sự khác nhau:</h4>
       <ul>
-        <li>Theo công thức <strong>p = F / S</strong>, áp suất phụ thuộc vào cả độ lớn áp lực <strong>F</strong> và diện tích bị ép <strong>S</strong>.</li>
+        <li>Theo công thức <strong>p = <span class="frac"><span class="num">F</span><span class="den">S</span></span></strong>, áp suất phụ thuộc vào cả độ lớn áp lực <strong>F</strong> và diện tích bị ép <strong>S</strong>.</li>
         <li>Các vật như mũi đinh, lưỡi dao, gót giày nhọn có <strong>diện tích mặt bị ép S rất nhỏ</strong> nên chỉ cần lực ấn F vừa phải vẫn tạo ra <strong>áp suất p rất lớn</strong> (dễ cắm sâu, cắt đứt).</li>
         <li>Ngược lại, bản xích xe tăng hay ván trượt tuyết có <strong>diện tích mặt bị ép S rất lớn</strong> nên dù trọng lượng F lớn nhưng <strong>áp suất p vẫn nhỏ</strong>, giúp vật không bị lún sâu xuống đất mềm hay tuyết.</li>
       </ul>
@@ -481,10 +484,10 @@
       <button type="button" class="btn btn-sol" onclick="toggleGroup(['bt2-p1','bt2-p2'], this)">✅ Hiện đủ Bài 2</button>
     </div>
     <div id="bt2-hint" class="reveal-box hint-box">
-      <strong>💡 Gợi ý:</strong> Từ <strong>p = F / S</strong>, muốn <em>tăng p</em> hoặc <em>giảm p</em> ta có 3 cách thay đổi F và S. Khi ô tô bị sa lầy trên bùn mềm, cần làm gì để <strong>giảm áp suất</strong> của bánh xe lên bùn?
+      <strong>💡 Gợi ý:</strong> Từ <strong>p = <span class="frac"><span class="num">F</span><span class="den">S</span></span></strong>, muốn <em>tăng p</em> hoặc <em>giảm p</em> ta có 3 cách thay đổi F và S. Khi ô tô bị sa lầy trên bùn mềm, cần làm gì để <strong>giảm áp suất</strong> của bánh xe lên bùn?
     </div>
     <div id="bt2-p1" class="reveal-box sol-box">
-      <h4>1. Các cách làm tăng hoặc giảm áp suất (dựa vào p = F / S):</h4>
+      <h4>1. Các cách làm tăng hoặc giảm áp suất (dựa vào p = <span class="frac"><span class="num">F</span><span class="den">S</span></span>):</h4>
       <ul>
         <li><strong>Cách làm TĂNG áp suất:</strong>
           <ul>
@@ -520,7 +523,7 @@
       </div>
       <ul>
         <li><strong>Mô tả cách làm:</strong> Người ta đặt/lót những <strong>tấm ván gỗ rộng (hoặc cành cây, thanh gỗ phẳng, đá dăm, bao tải cát)</strong> ngay phía dưới và trước các bánh xe ô tô. Nếu xe chở quá nặng, có thể cho hành khách xuống xe hoặc dỡ bớt hàng hóa tạm thời.</li>
-        <li><strong>Giải thích:</strong> Theo công thức <strong>p = F / S</strong>, khi lót các tấm ván rộng dưới bánh xe sẽ <strong>làm tăng diện tích tiếp xúc S</strong> giữa xe với mặt đất mềm (và nếu bớt tải sẽ làm giảm áp lực F). Nhờ đó <strong>làm giảm áp suất p</strong> của ô tô tác dụng lên đất mềm, giúp bánh xe không bị lún sâu thêm và có điểm tựa cứng để lăn vượt qua chỗ lầy.</li>
+        <li><strong>Giải thích:</strong> Theo công thức <strong>p = <span class="frac"><span class="num">F</span><span class="den">S</span></span></strong>, khi lót các tấm ván rộng dưới bánh xe sẽ <strong>làm tăng diện tích tiếp xúc S</strong> giữa xe với mặt đất mềm (và nếu bớt tải sẽ làm giảm áp lực F). Nhờ đó <strong>làm giảm áp suất p</strong> của ô tô tác dụng lên đất mềm, giúp bánh xe không bị lún sâu thêm và có điểm tựa cứng để lăn vượt qua chỗ lầy.</li>
       </ul>
     </div>
   </article>
@@ -595,8 +598,8 @@
 
     <div id="bt4-hint" class="reveal-box hint-box">
       <strong>💡 Gợi ý 2 mẹo siêu nhanh cho câu a và câu b:</strong><br>
-      • Câu a: Tính trước theo <strong>g/cm<sup>3</sup></strong> bằng <code>D = m / V</code>, sau đó nhớ <strong>1 g/cm<sup>3</sup> = 1 000 kg/m<sup>3</sup></strong> (hoặc đổi sẵn sang kg và m<sup>3</sup> ngay ở phần Tóm tắt).<br>
-      • Câu b: Vì là <em>khối gỗ khác cùng loại</em> nên có <strong>cùng khối lượng riêng D</strong> vừa tìm ở câu a. Từ <code>D = m / V</code> suy ra <strong>V = m / D</strong>!
+      • Câu a: Tính trước theo <strong>g/cm<sup>3</sup></strong> bằng <strong>D = <span class="frac"><span class="num">m</span><span class="den">V</span></span></strong>, sau đó nhớ <strong>1 g/cm<sup>3</sup> = 1 000 kg/m<sup>3</sup></strong> (hoặc đổi sẵn sang kg và m<sup>3</sup> ngay ở phần Tóm tắt).<br>
+      • Câu b: Vì là <em>khối gỗ khác cùng loại</em> nên có <strong>cùng khối lượng riêng D</strong> vừa tìm ở câu a. Từ <strong>D = <span class="frac"><span class="num">m</span><span class="den">V</span></span></strong> suy ra <strong>V = <span class="frac"><span class="num">m</span><span class="den">D</span></span></strong>!
     </div>
 
     <div id="bt4-tt" class="reveal-box sol-box">
@@ -623,17 +626,17 @@
     <div id="bt4-a" class="reveal-box sol-box">
       <h4>Bài giải — Câu a): Tính khối lượng riêng của miếng gỗ (kg/m<sup>3</sup>)</h4>
       <p>• <strong>Cách 1 (tính theo g/cm<sup>3</sup> rồi đổi):</strong><br>
-      Khối lượng riêng của miếng gỗ là: <strong>D = m<sub>1</sub> / V<sub>1</sub> = 9,70 / 10,0 = 0,97 (g/cm<sup>3</sup>)</strong>.<br>
+      Khối lượng riêng của miếng gỗ là: <strong>D = <span class="frac"><span class="num">m<sub>1</sub></span><span class="den">V<sub>1</sub></span></span> = <span class="frac"><span class="num">9,70</span><span class="den">10,0</span></span> = 0,97 (g/cm<sup>3</sup>)</strong>.<br>
       Đổi sang đơn vị kg/m<sup>3</sup>: <strong>D = 0,97 &times; 1 000 = 970 (kg/m<sup>3</sup>)</strong>.</p>
-      <p style="margin-top:6px;">• <strong>Cách 2 (dùng số liệu đã đổi sang kg và m<sup>3</sup>):</strong><br>
-      <strong>D = m<sub>1</sub> / V<sub>1</sub> = 0,0097 / 0,00001 = 970 (kg/m<sup>3</sup>)</strong>.</p>
+      <p style="margin-top:8px;">• <strong>Cách 2 (dùng số liệu đã đổi sang kg và m<sup>3</sup>):</strong><br>
+      <strong>D = <span class="frac"><span class="num">m<sub>1</sub></span><span class="den">V<sub>1</sub></span></span> = <span class="frac"><span class="num">0,0097</span><span class="den">0,00001</span></span> = 970 (kg/m<sup>3</sup>)</strong>.</p>
     </div>
 
     <div id="bt4-b" class="reveal-box sol-box">
       <h4>Bài giải — Câu b): Tính thể tích khối gỗ cùng loại có khối lượng 5 kg</h4>
       <p>Vì khối gỗ khác cùng loại nên có cùng khối lượng riêng D = 970 kg/m<sup>3</sup>.</p>
       <p>Thể tích của khối gỗ có khối lượng 5 kg là:<br>
-      <strong>V<sub>2</sub> = m<sub>2</sub> / D = 5 / 970 &approx; 0,00515 (m<sup>3</sup>)</strong> <em>(hay &approx; 5,15 dm<sup>3</sup> &approx; 5 155 cm<sup>3</sup>)</em>.</p>
+      <strong>V<sub>2</sub> = <span class="frac"><span class="num">m<sub>2</sub></span><span class="den">D</span></span> = <span class="frac"><span class="num">5</span><span class="den">970</span></span> &approx; 0,00515 (m<sup>3</sup>)</strong> <em>(hay &approx; 5,15 dm<sup>3</sup> &approx; 5 155 cm<sup>3</sup>)</em>.</p>
       <p style="margin-top:6px;"><strong>Đáp số:</strong> a) 970 kg/m<sup>3</sup> ; &nbsp; b) &approx; 0,00515 m<sup>3</sup> (hay 5,15 dm<sup>3</sup>).</p>
     </div>
   </article>
@@ -656,7 +659,7 @@
     <div id="bt5-hint" class="reveal-box hint-box">
       <strong>💡 Gợi ý:</strong> Cẩn thận bước đổi đơn vị thể tích!<br>
       • Nhớ: <strong>1 lít = 1 dm<sup>3</sup> = 0,001 m<sup>3</sup></strong> &rArr; Vậy 2 lít bằng bao nhiêu m<sup>3</sup>?<br>
-      • Sau đó áp dụng công thức suy ra từ <code>D = m / V</code>: <strong>m = D &times; V</strong>.
+      • Sau đó áp dụng công thức suy ra từ <strong>D = <span class="frac"><span class="num">m</span><span class="den">V</span></span></strong>: <strong>m = D &times; V</strong>.
     </div>
 
     <div id="bt5-sol" class="reveal-box sol-box">
@@ -674,7 +677,7 @@
           <th>Bài giải</th>
           <td>
             Đổi thể tích: <strong>V = 2 lít = 2 dm<sup>3</sup> = 0,002 m<sup>3</sup></strong>.<br>
-            Từ công thức <code>D = m / V</code>, khối lượng của 2 lít dầu ăn là:<br>
+            Từ công thức <strong>D = <span class="frac"><span class="num">m</span><span class="den">V</span></span></strong>, khối lượng của 2 lít dầu ăn là:<br>
             <strong>m = D &times; V = 800 &times; 0,002 = 1,6 (kg)</strong> (hay 1 600 g).<br>
             <strong>Đáp số:</strong> 1,6 kg.
           </td>
@@ -828,7 +831,7 @@ function exportWordHandout() {
   // Nếu đang mở trên mạng (GitHub Pages), tải ngay bản Word .docx chuẩn in A4 gốc!
   if (location.protocol === 'http:' || location.protocol === 'https:') {
     const a = document.createElement('a');
-    a.href = 'https://manduong1502.github.io/khtn8-game/docs/DAP_AN_DE_CUONG_ON_TAP_CUOI_HKI_VAT_LI_KHTN8.docx';
+    a.href = 'https://manduong1502.github.io/khtn8-game/docs/DAP_AN_DE_CUONG_ON_TAP_CUOI_HKI_VAT_LI_KHTN8.docx?v=20261211';
     a.download = 'DAP_AN_DE_CUONG_ON_TAP_CUOI_HKI_VAT_LI_KHTN8.docx';
     document.body.appendChild(a);
     a.click();
@@ -928,15 +931,20 @@ const QUIZ_DATA = [
   },
   {
     q: 'Câu 6. Công thức tính khối lượng riêng và quy đổi đơn vị nào sau đây là ĐÚNG?',
-    opts: ['A. D = m · V ; 1 g/cm<sup>3</sup> = 100 kg/m<sup>3</sup>', 'B. D = V / m ; 1 g/cm<sup>3</sup> = 1 000 kg/m<sup>3</sup>', 'C. D = m / V ; 1 g/cm<sup>3</sup> = 1 000 kg/m<sup>3</sup>', 'D. D = m / V ; 1 kg/m<sup>3</sup> = 1 000 g/cm<sup>3</sup>'],
+    opts: [
+      'A. D = m · V ; 1 g/cm<sup>3</sup> = 100 kg/m<sup>3</sup>',
+      'B. D = <span class="frac"><span class="num">V</span><span class="den">m</span></span> ; 1 g/cm<sup>3</sup> = 1 000 kg/m<sup>3</sup>',
+      'C. D = <span class="frac"><span class="num">m</span><span class="den">V</span></span> ; 1 g/cm<sup>3</sup> = 1 000 kg/m<sup>3</sup>',
+      'D. D = <span class="frac"><span class="num">m</span><span class="den">V</span></span> ; 1 kg/m<sup>3</sup> = 1 000 g/cm<sup>3</sup>'
+    ],
     ans: 2,
-    exp: 'Khối lượng riêng D = m / V, và 1 g/cm³ = 1 000 kg/m³.'
+    exp: 'Khối lượng riêng D = <span class="frac"><span class="num">m</span><span class="den">V</span></span>, và 1 g/cm<sup>3</sup> = 1 000 kg/m<sup>3</sup>.'
   },
   {
     q: 'Câu 7. Để xác định khối lượng riêng của một khối gỗ hình hộp chữ nhật, cần dùng 2 dụng cụ chính là:',
     opts: ['A. Lực kế và nhiệt kế', 'B. Cân và thước đo chiều dài', 'C. Đồng hồ bấm giây và thước dây', 'D. Ống nghiệm và đèn cồn'],
     ans: 1,
-    exp: 'Dùng thước đo a, b, c để tính V = a·b·c và dùng cân đo khối lượng m, sau đó tính D = m / V.'
+    exp: 'Dùng thước đo a, b, c để tính V = a·b·c và dùng cân đo khối lượng m, sau đó tính D = <span class="frac"><span class="num">m</span><span class="den">V</span></span>.'
   },
   {
     q: 'Câu 8. Áp lực là lực ép có phương như thế nào đối với mặt bị ép?',
@@ -954,13 +962,13 @@ const QUIZ_DATA = [
     q: 'Câu 10. Khi ô tô bị sa lầy trên vùng đất mềm, việc lót tấm ván gỗ rộng dưới bánh xe nhằm mục đích:',
     opts: ['A. Tăng diện tích tiếp xúc S để giảm áp suất p lên đất mềm', 'B. Giảm diện tích tiếp xúc S để tăng áp suất p', 'C. Tăng trọng lượng của ô tô', 'D. Làm giảm khối lượng riêng của đất'],
     ans: 0,
-    exp: 'Theo p = F / S, lót ván rộng làm tăng S nên giảm áp suất p, giúp xe không lún sâu thêm.'
+    exp: 'Theo p = <span class="frac"><span class="num">F</span><span class="den">S</span></span>, lót ván rộng làm tăng S nên giảm áp suất p, giúp xe không lún sâu thêm.'
   },
   {
     q: 'Câu 11. Miếng gỗ có khối lượng 9,70 g và thể tích 10,0 cm<sup>3</sup>. Khối lượng riêng của miếng gỗ là:',
     opts: ['A. 97 kg/m<sup>3</sup>', 'B. 970 kg/m<sup>3</sup>', 'C. 9 700 kg/m<sup>3</sup>', 'D. 0,97 kg/m<sup>3</sup>'],
     ans: 1,
-    exp: 'D = 9,70 / 10,0 = 0,97 g/cm³ = 0,97 × 1 000 = 970 kg/m³.'
+    exp: 'D = <span class="frac"><span class="num">9,70</span><span class="den">10,0</span></span> = 0,97 g/cm<sup>3</sup> = 0,97 × 1 000 = 970 kg/m<sup>3</sup>.'
   },
   {
     q: 'Câu 12. Dầu ăn có khối lượng riêng 800 kg/m<sup>3</sup>. Khối lượng của 2 lít dầu ăn là:',
