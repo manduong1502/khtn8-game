@@ -202,6 +202,16 @@
   <!-- TAB 1: TỔNG QUAN & NHẮC ĐẾN KÌ NỘP HỌC PHÍ                            -->
   <!-- ===================================================================== -->
   <section id="view-overview" class="view-pane active">
+    <div id="file-origin-banner" class="sync-banner" style="background:linear-gradient(135deg,#fef2f2 0%,#fffbeb 100%); border-color:#f59e0b;">
+      <div style="flex:1; min-width:260px; line-height:1.5; font-size:calc(14px * var(--z, 1)); color:#92400e;">
+        <strong>⚠️ Cô đang mở file HTML trực tiếp từ ổ đĩa máy tính (không phải bản Web trực tuyến)!</strong><br>
+        Trình duyệt tách riêng bộ nhớ giữa <em>file trên máy</em> và <em>Web trực tuyến</em>, nên phần <strong>Điểm danh &amp; Học sinh</strong> cô chấm trên Web sẽ nằm ở bản Web trực tuyến. Cô hãy mở và ghim cố định <strong>1 địa chỉ Web trực tuyến duy nhất</strong> để không bị lệch dữ liệu nhé!
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="https://manduong1502.github.io/khtn8-game/quan-li.html" target="_blank" class="btn btn-primary btn-sm">🌐 Mở đúng bản Web trực tuyến</a>
+      </div>
+    </div>
+
     <div id="tablet-sync-banner" class="sync-banner">
       <div style="flex:1; min-width:260px; line-height:1.5; font-size:calc(14px * var(--z, 1)); color:#1e3a8a;">
         <strong>📱 Đang mở trên Máy tính bảng (hoặc trình duyệt mới)?</strong><br>
@@ -987,14 +997,14 @@ const BUILTIN_MATERIALS = [
     id: 'm-g8-hki-dc', grade: '8', type: 'lesson', session: 'Ôn tập Cuối HKI',
     topic: 'Lớp 8 • Ôn tập Cuối Học Kì I — Đề cương Phần Vật lí (2026 – 2027)',
     title: 'Web Bài giảng Giải Đề cương Cuối HK I — Phần Vật lí KHTN 8 (Ẩn sẵn đáp án + Xuất Word/PDF)',
-    url: BASE_WEB + 'khtn8-on-tap-hki.html',
+    url: BASE_WEB + 'khtn8-on-tap-hki.html?v=20261210',
     desc: 'Trọn bộ 4 câu Lý thuyết (chuẩn SGK, bảng so sánh 3 loại đòn bẩy) + 5 Bài tập (tóm tắt chung Bài 4) + 12 câu kiểm tra nhanh, Bảng vẽ & nút xuất Word/PDF phát HS!'
   },
   {
     id: 'm-g8-hki-docx', grade: '8', type: 'key', session: 'Bản in Word A4',
     topic: 'Lớp 8 • Ôn tập Cuối Học Kì I — Đề cương Phần Vật lí (2026 – 2027)',
     title: 'File Word Đáp án Đề cương Ôn tập Cuối HK I — Phần Vật lí KHTN 8 (In phát HS)',
-    url: BASE_WEB + 'docs/DAP_AN_DE_CUONG_ON_TAP_CUOI_HKI_VAT_LI_KHTN8.docx',
+    url: BASE_WEB + 'docs/DAP_AN_DE_CUONG_ON_TAP_CUOI_HKI_VAT_LI_KHTN8.docx?v=20261210',
     desc: 'Khớp 100% Web Bài giảng: Câu 1–4 Lý thuyết (kẻ bảng 3 loại đòn bẩy) & Bài 1–5 Bài tập (tóm tắt chung Bài 4), cỡ chữ Times New Roman 12pt chuẩn in A4.'
   },
   // --- KHTN 8: CHỦ ĐỀ ÁP SUẤT (BÀI 15 & 16) ---
@@ -1498,12 +1508,14 @@ function renderOverview() {
   document.getElementById('kpi-students').innerText = `${DB.students.length} học sinh`;
   document.getElementById('kpi-classes').innerText = `Đang mở ${DB.classes.length} lớp / nhóm`;
 
-  // Demo seed button visibility & Tablet sync prompt banner
+  // Demo seed button visibility & Tablet/File-origin sync prompt banners
   document.getElementById('btn-demo-seed').style.display = DB.students.length === 0 ? 'inline-flex' : 'none';
+  const fileBanner = document.getElementById('file-origin-banner');
+  if (fileBanner) fileBanner.style.display = (location.protocol === 'file:') ? 'flex' : 'none';
   const syncBanner = document.getElementById('tablet-sync-banner');
   if (syncBanner) {
     const hasCloud = !!getCloudConfig();
-    syncBanner.style.display = (!hasCloud && DB.students.length === 0 && DB.schedules.length === 0) ? 'flex' : 'none';
+    syncBanner.style.display = (location.protocol !== 'file:' && !hasCloud && DB.students.length === 0 && DB.schedules.length === 0) ? 'flex' : 'none';
   }
 
   // Today's slots
