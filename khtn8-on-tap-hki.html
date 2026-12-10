@@ -84,11 +84,45 @@
   .unit-tile { background: #fff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 10px 13px; }
   .unit-tile strong { color: #1e40af; }
 
-  .lever-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 10px 0; }
-  .lever-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px 14px; }
-  .lever-card h5 { font-size: calc(15.5px * var(--z, 1)); font-weight: 800; color: #1e3a8a; margin-bottom: 6px; }
+  .lever-tbl-wrap { width: 100%; overflow-x: auto; margin: 10px 0; }
+  .lever-tbl { width: 100%; border-collapse: collapse; background: #fff; font-size: calc(15px * var(--z, 1)); }
+  .lever-tbl th, .lever-tbl td { border: 1.5px solid #94a3b8; padding: 9px 11px; vertical-align: top; text-align: left; line-height: 1.5; }
+  .lever-tbl th { background: #dbeafe; color: #1e3a8a; font-weight: 800; text-align: center; }
+  .lever-tbl td:first-child { font-weight: 800; color: #1e3a8a; background: #f8fafc; white-space: nowrap; }
   .svg-wrap { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px; margin: 8px 0; text-align: center; }
   .svg-wrap svg { max-width: 100%; height: auto; }
+
+  .print-only-hdr { display: none; }
+
+  @media print {
+    @page { size: A4 portrait; margin: 1.4cm 1.5cm; }
+    * { font-family: 'Times New Roman', Times, serif !important; color: #000 !important; }
+    body { background: #fff !important; }
+    .sticky-top, .q-actions, .btn-spot, .hint-box, .section-banner button, #tab-quiz, #tab-board, .spot-overlay { display: none !important; }
+    .print-only-hdr { display: block !important; text-align: center; margin-bottom: 14px; border-bottom: 2px solid #000; padding-bottom: 8px; }
+    .print-only-hdr h2 { font-size: 15pt; font-weight: bold; }
+    .print-only-hdr p { font-size: 12pt; margin-top: 3px; }
+    main { max-width: 100% !important; padding: 0 !important; font-size: 12pt !important; line-height: 1.42 !important; }
+    .pane { display: block !important; animation: none !important; }
+    .section-banner { background: none !important; border: none !important; padding: 8px 0 4px !important; margin: 8px 0 4px !important; }
+    .section-banner h2 { font-size: 13pt !important; text-transform: uppercase; }
+    .section-banner p { display: none !important; }
+    .q-card { border: none !important; box-shadow: none !important; padding: 4px 0 10px !important; margin-bottom: 8px !important; }
+    .q-head { border-bottom: none !important; padding-bottom: 2px !important; margin-bottom: 4px !important; }
+    .q-tag { display: none !important; }
+    .q-prompt { font-size: 12pt !important; margin-top: 0 !important; }
+    .sol-box { display: block !important; background: none !important; border: none !important; padding: 4px 0 4px 10px !important; margin-top: 2px !important; font-size: 12pt !important; }
+    .sol-box h4 { font-size: 12pt !important; margin: 4px 0 3px !important; }
+    .formula-pill { border: 1px solid #000 !important; font-size: 12pt !important; padding: 2px 10px !important; }
+    .unit-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; }
+    .unit-tile { border: 1px solid #666 !important; padding: 5px 8px !important; }
+    .lever-tbl th { background: #eee !important; }
+    .lever-tbl td:first-child { background: #fafafa !important; }
+    .lever-tbl, .calc-table { border-color: #000 !important; font-size: 11.5pt !important; break-inside: avoid; }
+    .lever-tbl th, .lever-tbl td, .calc-table th, .calc-table td { border: 1px solid #000 !important; padding: 5px 7px !important; }
+    .calc-table th { background: #eee !important; }
+    .svg-wrap { border: none !important; break-inside: avoid; }
+  }
 
   .calc-table { width: 100%; border-collapse: collapse; margin: 8px 0; background: #fff; border-radius: 10px; overflow: hidden; border: 1.5px solid #86efac; }
   .calc-table th, .calc-table td { border: 1px solid #bbf7d0; padding: 10px 14px; vertical-align: top; text-align: left; }
@@ -137,6 +171,8 @@
         <span class="zoom-val" id="z-lbl" onclick="resetZoom()">100%</span>
         <button type="button" class="zoom-btn" onclick="stepZoom(1)">A+</button>
       </div>
+      <button type="button" class="hdr-btn" style="background:rgba(16,185,129,0.28); border-color:rgba(110,231,183,0.75);" onclick="exportWordHandout()">📄 Xuất Word (.docx)</button>
+      <button type="button" class="hdr-btn" style="background:rgba(245,158,11,0.28); border-color:rgba(253,224,71,0.75);" onclick="printPDFHandout()">🖨️ In / Xuất PDF</button>
       <button type="button" class="hdr-btn" onclick="hideAllAnswers()">🙈 Ẩn hết đáp án</button>
     </div>
   </header>
@@ -151,6 +187,10 @@
 </div>
 
 <main>
+<div class="print-only-hdr">
+  <h2>HƯỚNG DẪN ÔN TẬP CUỐI HỌC KÌ I — MÔN KHOA HỌC TỰ NHIÊN 8</h2>
+  <p><strong>I. PHẦN VẬT LÍ — ĐÁP ÁN &amp; HƯỚNG DẪN CHI TIẾT (NĂM HỌC 2026 – 2027)</strong></p>
+</div>
 
 <!-- ========================================================================= -->
 <!-- TAB 1: A. LÝ THUYẾT (CÂU 1 – CÂU 4)                                       -->
@@ -189,11 +229,11 @@
     <div id="lt1-p1" class="reveal-box sol-box">
       <h4>1. Các yếu tố ảnh hưởng đến tác dụng làm quay của lực:</h4>
       <ul>
-        <li>Tác dụng làm quay của một lực lên vật có trục quay cố định được đặc trưng bằng <strong>moment lực</strong> và phụ thuộc vào <strong>2 yếu tố</strong>:
-          <ol>
-            <li><strong>Độ lớn của lực</strong>: Lực càng lớn thì tác dụng làm quay (moment lực) càng lớn.</li>
-            <li><strong>Khoảng cách từ trục quay đến giá của lực</strong> (cánh tay đòn): Giá của lực càng xa trục quay thì tác dụng làm quay càng lớn.</li>
-          </ol>
+        <li>Tác dụng làm quay của lực lên một vật quanh một trục hay một điểm cố định được đặc trưng bằng <strong>moment lực</strong> và phụ thuộc vào <strong>2 yếu tố</strong>:
+          <ul>
+            <li><strong>Độ lớn của lực:</strong> Lực càng lớn, moment lực càng lớn, tác dụng làm quay càng lớn.</li>
+            <li><strong>Khoảng cách từ trục quay đến giá của lực (cánh tay đòn):</strong> Giá của lực càng xa trục quay, moment lực càng lớn, tác dụng làm quay càng lớn.</li>
+          </ul>
         </li>
       </ul>
     </div>
@@ -201,8 +241,7 @@
     <div id="lt1-p2" class="reveal-box sol-box">
       <h4>2. Điều kiện để lực tác dụng lên vật có thể làm vật quay:</h4>
       <ul>
-        <li>Lực tác dụng lên một vật có trục quay cố định có thể làm vật quay quanh trục khi <strong>giá của lực KHÔNG đi qua trục quay và KHÔNG song song với trục quay</strong>.</li>
-        <li><em>Lưu ý nhớ nhanh:</em> Nếu giá của lực đi qua trục quay hoặc song song với trục quay thì lực đó <strong>không</strong> làm vật quay được.</li>
+        <li><strong>Khi lực tác dụng vào vật có giá không song song hay không cắt trục quay thì có thể làm quay vật.</strong></li>
       </ul>
     </div>
   </article>
@@ -234,75 +273,47 @@
       <h4>1. Tác dụng của đòn bẩy:</h4>
       <ul>
         <li>Đòn bẩy là một thanh cứng có thể quay quanh một điểm cố định gọi là <strong>điểm tựa O</strong>.</li>
-        <li><strong>Tác dụng:</strong> Đòn bẩy có thể <strong>làm thay đổi hướng tác dụng của lực</strong> và có thể cho ta <strong>lợi về lực</strong> (dùng lực nhỏ để nâng/ép vật nặng) hoặc <strong>lợi về đường đi / tầm với</strong> tùy cách bố trí điểm tựa O.</li>
+        <li><strong>Tác dụng:</strong> Khi chịu tác dụng lực làm quay, đòn bẩy có thể <strong>làm thay đổi hướng tác dụng của lực</strong>. Ngoài ra đòn bẩy còn có thể cho ta <strong>lợi về lực</strong> (dùng lực nhỏ để nâng/ép vật nặng) hoặc <strong>lợi về đường đi / tầm với</strong> tùy cách bố trí điểm tựa O.</li>
       </ul>
     </div>
 
     <div id="lt2-p2" class="reveal-box sol-box">
-      <h4>2. Phân loại 3 loại đòn bẩy, lợi ích, ví dụ &amp; phân tích tác dụng:</h4>
-      <div class="lever-grid">
-        <!-- LOẠI 1 -->
-        <div class="lever-card">
-          <h5>🔹 Đòn bẩy Loại 1 (O nằm giữa)</h5>
-          <div class="svg-wrap">
-            <svg viewBox="0 0 240 85" width="230">
-              <line x1="20" y1="44" x2="220" y2="44" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round"/>
-              <polygon points="95,46 82,70 108,70" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
-              <text x="90" y="82" font-size="13" font-weight="bold" fill="#92400e">O</text>
-              <line x1="36" y1="12" x2="36" y2="39" stroke="#dc2626" stroke-width="3"/>
-              <polygon points="36,43 31,34 41,34" fill="#dc2626"/>
-              <text x="18" y="13" font-size="12" font-weight="bold" fill="#dc2626">Vật (O₁)</text>
-              <line x1="205" y1="12" x2="205" y2="39" stroke="#059669" stroke-width="3"/>
-              <polygon points="205,43 200,34 210,34" fill="#059669"/>
-              <text x="166" y="13" font-size="12" font-weight="bold" fill="#059669">Lực tay (O₂)</text>
-            </svg>
-          </div>
-          <p><strong>• Đặc điểm:</strong> Điểm tựa O nằm <strong>giữa</strong> vị trí vật (O<sub>1</sub>) và vị trí tác dụng lực (O<sub>2</sub>).</p>
-          <p><strong>• Lợi ích:</strong> Làm <strong>thay đổi hướng của lực</strong>; nếu OO<sub>2</sub> &gt; OO<sub>1</sub> thì được <strong>lợi về lực</strong>.</p>
-          <p><strong>• Ví dụ &amp; Phân tích:</strong> <em>Kéo cắt kim loại / xà beng bẩy đá / kìm</em>. Ở xà beng bẩy đá, ta ấn tay xuống ở đầu dài (OO<sub>2</sub> lớn) thì đầu ngắn (OO<sub>1</sub> nhỏ) nâng hòn đá nặng lên trên → vừa đổi hướng lực từ xuống sang lên, vừa tốn ít lực hơn trọng lượng đá.</p>
-        </div>
-
-        <!-- LOẠI 2 -->
-        <div class="lever-card">
-          <h5>🔹 Đòn bẩy Loại 2 (Vật nằm giữa)</h5>
-          <div class="svg-wrap">
-            <svg viewBox="0 0 240 85" width="230">
-              <line x1="20" y1="48" x2="220" y2="48" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round"/>
-              <polygon points="32,50 20,72 44,72" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
-              <text x="27" y="83" font-size="13" font-weight="bold" fill="#92400e">O</text>
-              <line x1="108" y1="14" x2="108" y2="43" stroke="#dc2626" stroke-width="3"/>
-              <polygon points="108,47 103,38 113,38" fill="#dc2626"/>
-              <text x="86" y="13" font-size="12" font-weight="bold" fill="#dc2626">Vật (O₁)</text>
-              <line x1="205" y1="45" x2="205" y2="16" stroke="#059669" stroke-width="3"/>
-              <polygon points="205,12 200,21 210,21" fill="#059669"/>
-              <text x="155" y="70" font-size="12" font-weight="bold" fill="#059669">Lực tay (O₂)</text>
-            </svg>
-          </div>
-          <p><strong>• Đặc điểm:</strong> Vật cần nâng/ép nằm <strong>giữa</strong> điểm tựa O và điểm đặt lực tác dụng (luôn có OO<sub>2</sub> &gt; OO<sub>1</sub>).</p>
-          <p><strong>• Lợi ích:</strong> Luôn cho <strong>lợi về lực</strong> (giữ nguyên hướng lực).</p>
-          <p><strong>• Ví dụ &amp; Phân tích:</strong> <em>Xe cút kít (xe rùa), kìm kẹp hạt óc chó, đồ mở nắp chai</em>. Ở xe cút kít: trục bánh xe là điểm tựa O, thùng hàng ở giữa (gần O), tay cầm ở cuối (xa O) → dùng lực nâng nhỏ hơn nhiều so với trọng lượng hàng hóa.</p>
-        </div>
-
-        <!-- LOẠI 3 -->
-        <div class="lever-card">
-          <h5>🔹 Đòn bẩy Loại 3 (Lực tay ở giữa)</h5>
-          <div class="svg-wrap">
-            <svg viewBox="0 0 240 85" width="230">
-              <line x1="20" y1="48" x2="220" y2="48" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round"/>
-              <polygon points="32,50 20,72 44,72" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
-              <text x="27" y="83" font-size="13" font-weight="bold" fill="#92400e">O</text>
-              <line x1="115" y1="45" x2="115" y2="16" stroke="#059669" stroke-width="3"/>
-              <polygon points="115,12 110,21 120,21" fill="#059669"/>
-              <text x="84" y="70" font-size="12" font-weight="bold" fill="#059669">Lực tay (O₂)</text>
-              <line x1="205" y1="14" x2="205" y2="43" stroke="#dc2626" stroke-width="3"/>
-              <polygon points="205,47 200,38 210,38" fill="#dc2626"/>
-              <text x="172" y="13" font-size="12" font-weight="bold" fill="#dc2626">Vật (O₁)</text>
-            </svg>
-          </div>
-          <p><strong>• Đặc điểm:</strong> Điểm đặt lực tác dụng nằm <strong>giữa</strong> điểm tựa O và vật (luôn có OO<sub>2</sub> &lt; OO<sub>1</sub>).</p>
-          <p><strong>• Lợi ích:</strong> Không cho lợi về lực nhưng cho <strong>lợi về đường đi / tốc độ / tầm với khéo léo</strong>.</p>
-          <p><strong>• Ví dụ &amp; Phân tích:</strong> <em>Cái nhíp, đôi đũa, cần câu cá, cẳng tay người</em>. Ở cái nhíp: khớp nối đuôi là điểm tựa O, ngón tay bóp ở giữa, đầu nhíp gắp vật ở xa O → chỉ cần bóp nhẹ quãng nhỏ là đầu nhíp kẹp gọn, chính xác vật nhỏ.</p>
-        </div>
+      <h4>2. Bảng tổng hợp các loại đòn bẩy, lợi ích, ví dụ &amp; phân tích:</h4>
+      <div class="lever-tbl-wrap">
+        <table class="lever-tbl">
+          <thead>
+            <tr>
+              <th style="width:12%;">Loại đòn bẩy</th>
+              <th style="width:22%;">Đặc điểm<br><small>(Điểm nào ở giữa 2 điểm nào)</small></th>
+              <th style="width:20%;">Lợi ích</th>
+              <th style="width:20%;">Ví dụ thực tế<br><small>(Ít nhất 3 ví dụ)</small></th>
+              <th style="width:26%;">Phân tích 1 ví dụ cụ thể<br><small>(Ngắn gọn)</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Đòn bẩy<br>Loại 1</td>
+              <td><strong>Điểm tựa O</strong> nằm <strong>giữa</strong> điểm đặt của vật (O<sub>1</sub>) và điểm đặt của lực tác dụng (O<sub>2</sub>).</td>
+              <td>Làm <strong>thay đổi hướng</strong> tác dụng của lực; nếu khoảng cách OO<sub>2</sub> &gt; OO<sub>1</sub> thì còn được <strong>lợi về lực</strong>.</td>
+              <td>Cái kéo, cái kìm, bập bênh, xà beng bẩy đá.</td>
+              <td><strong>Xà beng bẩy đá:</strong> Điểm tựa O nằm giữa (hòn đá kê); ấn tay xuống ở đầu dài thì đầu ngắn nâng đá lên &rarr; đổi hướng lực và đỡ tốn lực.</td>
+            </tr>
+            <tr>
+              <td>Đòn bẩy<br>Loại 2</td>
+              <td><strong>Điểm đặt của vật (O<sub>1</sub>)</strong> nằm <strong>giữa</strong> điểm tựa O và điểm đặt của lực tác dụng (O<sub>2</sub>).</td>
+              <td>Luôn cho <strong>lợi về lực</strong> (giữ nguyên hướng tác dụng của lực).</td>
+              <td>Xe cút kít (xe rùa), kìm kẹp hạt óc chó, dụng cụ mở nắp chai, bàn cắt giấy.</td>
+              <td><strong>Xe cút kít:</strong> Trục bánh xe là điểm tựa O, hàng đặt ở giữa, tay cầm nâng ở đầu ngoài (xa O) &rarr; nâng hàng nặng dễ dàng với lực nhỏ.</td>
+            </tr>
+            <tr>
+              <td>Đòn bẩy<br>Loại 3</td>
+              <td><strong>Điểm đặt của lực tác dụng (O<sub>2</sub>)</strong> nằm <strong>giữa</strong> điểm tựa O và điểm đặt của vật (O<sub>1</sub>).</td>
+              <td>Không lợi về lực nhưng cho <strong>lợi về đường đi / tầm với</strong> (thao tác nhanh, khéo léo).</td>
+              <td>Cái nhíp, đôi đũa gắp thức ăn, cần câu cá, cái chổi quét nhà.</td>
+              <td><strong>Cái nhíp:</strong> Khớp đuôi nhíp là điểm tựa O, ngón tay bóp ở giữa, vật ở đầu nhíp &rarr; bóp nhẹ một quãng nhỏ giúp kẹp gọn, chính xác vật nhỏ.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </article>
@@ -575,71 +586,55 @@
     </div>
     <div class="q-actions">
       <button type="button" class="btn btn-hint" onclick="toggleBox('bt4-hint', this)">💡 Xem gợi ý đổi đơn vị</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('bt4-tt', this)">📝 Hiện Tóm tắt chung</button>
       <button type="button" class="btn btn-step" onclick="toggleBox('bt4-a', this)">🅰️ Hiện lời giải câu a</button>
       <button type="button" class="btn btn-step" onclick="toggleBox('bt4-b', this)">🅱️ Hiện lời giải câu b</button>
-      <button type="button" class="btn btn-sol" onclick="toggleGroup(['bt4-a','bt4-b'], this)">✅ Hiện trọn bộ Bài 4</button>
+      <button type="button" class="btn btn-sol" onclick="toggleGroup(['bt4-tt','bt4-a','bt4-b'], this)">✅ Hiện trọn bộ Bài 4</button>
       <button type="button" class="btn btn-board" onclick="sendProblemToBoard('Bài 4: Miếng gỗ m₁ = 9,70 g ; V₁ = 10,0 cm³.\na) Tính khối lượng riêng D theo kg/m³.\nb) Tính thể tích V₂ của khối gỗ cùng loại có m₂ = 5 kg.')">📌 Đưa đề sang Bảng vẽ</button>
     </div>
 
     <div id="bt4-hint" class="reveal-box hint-box">
       <strong>💡 Gợi ý 2 mẹo siêu nhanh cho câu a và câu b:</strong><br>
-      • Câu a: Tính trước theo <strong>g/cm<sup>3</sup></strong> bằng <code>D = m / V</code>, sau đó nhớ <strong>1 g/cm<sup>3</sup> = 1 000 kg/m<sup>3</sup></strong> (chỉ việc nhân 1 000!).<br>
+      • Câu a: Tính trước theo <strong>g/cm<sup>3</sup></strong> bằng <code>D = m / V</code>, sau đó nhớ <strong>1 g/cm<sup>3</sup> = 1 000 kg/m<sup>3</sup></strong> (hoặc đổi sẵn sang kg và m<sup>3</sup> ngay ở phần Tóm tắt).<br>
       • Câu b: Vì là <em>khối gỗ khác cùng loại</em> nên có <strong>cùng khối lượng riêng D</strong> vừa tìm ở câu a. Từ <code>D = m / V</code> suy ra <strong>V = m / D</strong>!
     </div>
 
-    <div id="bt4-a" class="reveal-box sol-box">
-      <h4>Lời giải câu a): Tính khối lượng riêng theo đơn vị kg/m<sup>3</sup></h4>
+    <div id="bt4-tt" class="reveal-box sol-box">
+      <h4>Tóm tắt chung cả Bài 4:</h4>
       <table class="calc-table">
         <tr>
-          <th>Tóm tắt</th>
+          <th>Cho biết</th>
           <td>
             m<sub>1</sub> = 9,70 g = 0,0097 kg<br>
             V<sub>1</sub> = 10,0 cm<sup>3</sup> = 0,00001 m<sup>3</sup> (= 10&middot;10<sup>&minus;6</sup> m<sup>3</sup>)<br>
-            a) D = ? (kg/m<sup>3</sup>)
+            m<sub>2</sub> = 5 kg (khối gỗ cùng loại &rArr; D<sub>2</sub> = D<sub>1</sub> = D)
           </td>
         </tr>
         <tr>
-          <th>Cách 1<br><small>(Tính g/cm<sup>3</sup> rồi đổi — Rất gọn!)</small></th>
+          <th>Yêu cầu tính</th>
           <td>
-            Khối lượng riêng của miếng gỗ theo đơn vị g/cm<sup>3</sup> là:<br>
-            <strong>D = m<sub>1</sub> / V<sub>1</sub> = 9,70 / 10,0 = 0,97 (g/cm<sup>3</sup>)</strong><br>
-            Đổi sang đơn vị kg/m<sup>3</sup> (vì 1 g/cm<sup>3</sup> = 1 000 kg/m<sup>3</sup>):<br>
-            <strong>D = 0,97 &times; 1 000 = 970 (kg/m<sup>3</sup>)</strong>.
-          </td>
-        </tr>
-        <tr>
-          <th>Cách 2<br><small>(Đổi sang kg và m<sup>3</sup> ngay từ đầu)</small></th>
-          <td>
-            Đổi: m<sub>1</sub> = 9,70 g = 0,0097 kg ; &nbsp; V<sub>1</sub> = 10,0 cm<sup>3</sup> = 0,00001 m<sup>3</sup>.<br>
-            Khối lượng riêng của miếng gỗ là:<br>
-            <strong>D = m<sub>1</sub> / V<sub>1</sub> = 0,0097 / 0,00001 = 970 (kg/m<sup>3</sup>)</strong>.
+            a) D = ? (kg/m<sup>3</sup>)<br>
+            b) V<sub>2</sub> = ? (m<sup>3</sup>)
           </td>
         </tr>
       </table>
     </div>
 
+    <div id="bt4-a" class="reveal-box sol-box">
+      <h4>Bài giải — Câu a): Tính khối lượng riêng của miếng gỗ (kg/m<sup>3</sup>)</h4>
+      <p>• <strong>Cách 1 (tính theo g/cm<sup>3</sup> rồi đổi):</strong><br>
+      Khối lượng riêng của miếng gỗ là: <strong>D = m<sub>1</sub> / V<sub>1</sub> = 9,70 / 10,0 = 0,97 (g/cm<sup>3</sup>)</strong>.<br>
+      Đổi sang đơn vị kg/m<sup>3</sup>: <strong>D = 0,97 &times; 1 000 = 970 (kg/m<sup>3</sup>)</strong>.</p>
+      <p style="margin-top:6px;">• <strong>Cách 2 (dùng số liệu đã đổi sang kg và m<sup>3</sup>):</strong><br>
+      <strong>D = m<sub>1</sub> / V<sub>1</sub> = 0,0097 / 0,00001 = 970 (kg/m<sup>3</sup>)</strong>.</p>
+    </div>
+
     <div id="bt4-b" class="reveal-box sol-box">
-      <h4>Lời giải câu b): Tính thể tích khối gỗ cùng loại có khối lượng m<sub>2</sub> = 5 kg</h4>
-      <table class="calc-table">
-        <tr>
-          <th>Tóm tắt</th>
-          <td>
-            Cùng loại gỗ &rArr; D = 970 kg/m<sup>3</sup><br>
-            m<sub>2</sub> = 5 kg<br>
-            b) V<sub>2</sub> = ? (m<sup>3</sup>)
-          </td>
-        </tr>
-        <tr>
-          <th>Bài giải</th>
-          <td>
-            Vì khối gỗ khác cùng loại nên có cùng khối lượng riêng D = 970 kg/m<sup>3</sup>.<br>
-            Từ công thức <code>D = m / V</code>, thể tích của khối gỗ 5 kg là:<br>
-            <strong>V<sub>2</sub> = m<sub>2</sub> / D = 5 / 970 &approx; 0,00515 (m<sup>3</sup>)</strong><br>
-            <em>(Hoặc đổi ra: <strong>V<sub>2</sub> &approx; 5,15 dm<sup>3</sup> &approx; 5 155 cm<sup>3</sup></strong>; nếu giữ 4 chữ số thập phân: 0,0052 m<sup>3</sup>).</em><br>
-            <strong>Đáp số:</strong> a) 970 kg/m<sup>3</sup> ; &nbsp; b) &approx; 0,00515 m<sup>3</sup> (hay 5,15 dm<sup>3</sup>).
-          </td>
-        </tr>
-      </table>
+      <h4>Bài giải — Câu b): Tính thể tích khối gỗ cùng loại có khối lượng 5 kg</h4>
+      <p>Vì khối gỗ khác cùng loại nên có cùng khối lượng riêng D = 970 kg/m<sup>3</sup>.</p>
+      <p>Thể tích của khối gỗ có khối lượng 5 kg là:<br>
+      <strong>V<sub>2</sub> = m<sub>2</sub> / D = 5 / 970 &approx; 0,00515 (m<sup>3</sup>)</strong> <em>(hay &approx; 5,15 dm<sup>3</sup> &approx; 5 155 cm<sup>3</sup>)</em>.</p>
+      <p style="margin-top:6px;"><strong>Đáp số:</strong> a) 970 kg/m<sup>3</sup> ; &nbsp; b) &approx; 0,00515 m<sup>3</sup> (hay 5,15 dm<sup>3</sup>).</p>
     </div>
   </article>
 
@@ -820,6 +815,53 @@ function hideAllAnswers() {
   document.querySelectorAll('.btn-sol, .btn-step, .btn-hint').forEach(b => b.classList.remove('open'));
   resetQuiz();
   if (currentSpotCardId) syncSpotlightContent();
+}
+
+// =============================================================================
+// 2B. XUẤT FILE WORD (.DOCX / .DOC) & IN / XUẤT PDF PHÁT CHO HỌC SINH
+// =============================================================================
+function printPDFHandout() {
+  window.print();
+}
+
+function exportWordHandout() {
+  // Nếu đang mở trên mạng (GitHub Pages), tải ngay bản Word .docx chuẩn in A4 gốc!
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    const a = document.createElement('a');
+    a.href = 'https://manduong1502.github.io/khtn8-game/docs/DAP_AN_DE_CUONG_ON_TAP_CUOI_HKI_VAT_LI_KHTN8.docx';
+    a.download = 'DAP_AN_DE_CUONG_ON_TAP_CUOI_HKI_VAT_LI_KHTN8.docx';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    return;
+  }
+  // Dự phòng khi mở offline trực tiếp từ máy tính: tự động xuất file .doc mở bằng Word
+  const parts = ['tab-lythuyet', 'tab-dinhtinh', 'tab-tinhtoan'].map(pid => {
+    const clone = document.getElementById(pid).cloneNode(true);
+    clone.querySelectorAll('.q-actions, .btn-spot, .hint-box, .section-banner button, .section-banner p, .q-tag, .svg-wrap').forEach(n => n.remove());
+    clone.querySelectorAll('.sol-box').forEach(s => { s.style.display = 'block'; });
+    return clone.innerHTML;
+  }).join('');
+  const wordHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="utf-8"><style>
+  @page { size: A4; margin: 1.8cm 1.8cm; }
+  body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.4; color: #000; }
+  h2 { font-size: 13.5pt; text-transform: uppercase; margin: 12pt 0 6pt; }
+  h4 { font-size: 12pt; margin: 6pt 0 3pt; }
+  .q-prompt { font-weight: bold; margin: 8pt 0 4pt; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0; }
+  th, td { border: 1px solid #000; padding: 5pt 6pt; vertical-align: top; }
+  th { background: #eee; font-weight: bold; }
+  ul, ol { margin: 3pt 0 6pt 18pt; }
+</style></head><body>
+<p style="text-align:center;font-weight:bold;font-size:14pt;">HƯỚNG DẪN ÔN TẬP CUỐI HỌC KÌ I — MÔN KHOA HỌC TỰ NHIÊN 8</p>
+<p style="text-align:center;font-weight:bold;font-size:12.5pt;">NĂM HỌC 2026 – 2027 • I. PHẦN VẬT LÍ (ĐÁP ÁN CHI TIẾT)</p>
+${parts}</body></html>`;
+  const blob = new Blob(['\ufeff' + wordHtml], { type: 'application/msword;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'DAP_AN_DE_CUONG_ON_TAP_CUOI_HKI_VAT_LI_KHTN8.doc';
+  a.click();
 }
 
 // =============================================================================
