@@ -101,7 +101,7 @@
     @page { size: A4 portrait; margin: 1.4cm 1.5cm; }
     * { font-family: 'Times New Roman', Times, serif !important; color: #000 !important; }
     body { background: #fff !important; }
-    .sticky-top, .q-actions, .btn-spot, .hint-box, .section-banner button, #tab-quiz, #tab-board, .spot-overlay { display: none !important; }
+    .sticky-top, .q-actions, .btn-spot, .hint-box, .section-banner button, #tab-quiz, #tab-board, #tab-exams, .spot-overlay { display: none !important; }
     .print-only-hdr { display: block !important; text-align: center; margin-bottom: 14px; border-bottom: 2px solid #000; padding-bottom: 8px; }
     .print-only-hdr h2 { font-size: 15pt; font-weight: bold; }
     .print-only-hdr p { font-size: 12pt; margin-top: 3px; }
@@ -184,6 +184,8 @@
     <button class="tab-btn active" onclick="openTab('tab-lythuyet', this)">📖 A. Lý thuyết (Câu 1 – 4)</button>
     <button class="tab-btn" onclick="openTab('tab-dinhtinh', this)">💡 B. Bài tập Định tính (Bài 1 – 3)</button>
     <button class="tab-btn" onclick="openTab('tab-tinhtoan', this)">🧮 B. Bài tập Tính toán (Bài 4 – 5)</button>
+    <button class="tab-btn" onclick="openTab('tab-tlr', this)">⚖️ Trọng lượng riêng (d ↔ D)</button>
+    <button class="tab-btn" onclick="openTab('tab-exams', this)">📝 2 Đề kiểm tra giải cùng lớp</button>
     <button class="tab-btn" onclick="openTab('tab-quiz', this)">🎯 Kiểm tra nhanh Đề cương (12 câu)</button>
     <button class="tab-btn" onclick="openTab('tab-board', this)">🎨 Bảng vẽ trình chiếu</button>
   </nav>
@@ -688,6 +690,555 @@
 </section>
 
 <!-- ========================================================================= -->
+<!-- TAB MỚI: TRỌNG LƯỢNG RIÊNG — SO SÁNH D VÀ d                                -->
+<!-- ========================================================================= -->
+<section id="tab-tlr" class="pane">
+  <div class="section-banner">
+    <div>
+      <h2>⚖️ MỞ RỘNG: TRỌNG LƯỢNG RIÊNG (d) &amp; MỐI LIÊN HỆ VỚI KHỐI LƯỢNG RIÊNG (D)</h2>
+      <p>So sánh song song 2 đại lượng dễ nhầm lẫn: <strong>tên gọi – công thức – đơn vị – mối liên hệ d = 10D</strong>, sau đó luyện 5 bài tập cơ bản.</p>
+    </div>
+    <button type="button" class="btn btn-ghost" onclick="toggleAllInPane('tab-tlr', false)">🙈 Thu gọn tất cả</button>
+  </div>
+
+  <!-- LÝ THUYẾT TLR -->
+  <article class="q-card" id="card-tlr-lt">
+    <div class="q-head">
+      <div>
+        <span class="q-tag">📖 Lý thuyết mở rộng • Trọng lượng riêng</span>
+        <div class="q-prompt">Trọng lượng riêng là gì? So sánh Khối lượng riêng D và Trọng lượng riêng d về tên gọi, công thức, đơn vị. Nêu mối liên hệ giữa D và d.</div>
+      </div>
+      <button type="button" class="btn btn-spot" onclick="openSpotlight('card-tlr-lt')">🔍 Phóng to khung này</button>
+    </div>
+    <div class="q-actions">
+      <button type="button" class="btn btn-hint" onclick="toggleBox('tlr-hint', this)">💡 Xem gợi ý</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('tlr-p1', this)">1️⃣ Khái niệm Trọng lượng riêng</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('tlr-p2', this)">2️⃣ Bảng so sánh D và d</button>
+      <button type="button" class="btn btn-step" onclick="toggleBox('tlr-p3', this)">3️⃣ Mối liên hệ d = 10D</button>
+      <button type="button" class="btn btn-sol" onclick="toggleGroup(['tlr-p1','tlr-p2','tlr-p3'], this)">✅ Hiện đủ lý thuyết</button>
+    </div>
+    <div id="tlr-hint" class="reveal-box hint-box">
+      <strong>💡 Gợi ý so sánh:</strong> Khối lượng riêng là <em>khối lượng</em> của 1 m<sup>3</sup> chất. Vậy <em>trọng lượng</em> của 1 m<sup>3</sup> chất gọi là gì? Nhớ lại: trọng lượng P (N) và khối lượng m (kg) liên hệ bằng công thức <strong>P = 10 &times; m</strong>.
+    </div>
+    <div id="tlr-p1" class="reveal-box sol-box">
+      <h4>1. Khái niệm trọng lượng riêng:</h4>
+      <ul>
+        <li><strong>Trọng lượng riêng</strong> của một chất được xác định bằng <strong>trọng lượng của một đơn vị thể tích</strong> (1 m<sup>3</sup>) chất đó.</li>
+        <li><strong>Công thức:</strong> <span class="formula-pill">d = <span class="frac"><span class="num">P</span><span class="den">V</span></span></span> &nbsp; (suy ra P = d &times; V ; &nbsp; V = <span class="frac"><span class="num">P</span><span class="den">d</span></span>)</li>
+        <li>Trong đó: <strong>d</strong> là trọng lượng riêng (N/m<sup>3</sup>); <strong>P</strong> là trọng lượng của vật (N); <strong>V</strong> là thể tích của vật (m<sup>3</sup>).</li>
+      </ul>
+    </div>
+    <div id="tlr-p2" class="reveal-box sol-box">
+      <h4>2. Bảng so sánh Khối lượng riêng (D) và Trọng lượng riêng (d):</h4>
+      <table class="calc-table" style="text-align:center;">
+        <tr>
+          <th style="width:22%;">Tiêu chí</th>
+          <th style="width:39%; text-align:center;">Khối lượng riêng</th>
+          <th style="width:39%; text-align:center;">Trọng lượng riêng</th>
+        </tr>
+        <tr>
+          <th>Kí hiệu</th>
+          <td><strong>D</strong> (chữ D in hoa)</td>
+          <td><strong>d</strong> (chữ d in thường)</td>
+        </tr>
+        <tr>
+          <th>Định nghĩa</th>
+          <td><strong>Khối lượng</strong> của 1 đơn vị thể tích chất</td>
+          <td><strong>Trọng lượng</strong> của 1 đơn vị thể tích chất</td>
+        </tr>
+        <tr>
+          <th>Công thức</th>
+          <td><strong>D = <span class="frac"><span class="num">m</span><span class="den">V</span></span></strong></td>
+          <td><strong>d = <span class="frac"><span class="num">P</span><span class="den">V</span></span></strong></td>
+        </tr>
+        <tr>
+          <th>Đại lượng trên tử</th>
+          <td>m: khối lượng (kg)</td>
+          <td>P: trọng lượng (N)</td>
+        </tr>
+        <tr>
+          <th>Đơn vị</th>
+          <td><strong>kg/m<sup>3</sup></strong> (hoặc g/cm<sup>3</sup>)</td>
+          <td><strong>N/m<sup>3</sup></strong></td>
+        </tr>
+        <tr>
+          <th>Ví dụ: Nước</th>
+          <td>D = 1 000 kg/m<sup>3</sup></td>
+          <td>d = 10 000 N/m<sup>3</sup></td>
+        </tr>
+        <tr>
+          <th>Ví dụ: Sắt</th>
+          <td>D = 7 800 kg/m<sup>3</sup></td>
+          <td>d = 78 000 N/m<sup>3</sup></td>
+        </tr>
+      </table>
+    </div>
+    <div id="tlr-p3" class="reveal-box sol-box">
+      <h4>3. Mối liên hệ giữa D và d:</h4>
+      <ul>
+        <li>Vì P = 10 &times; m nên: d = <span class="frac"><span class="num">P</span><span class="den">V</span></span> = <span class="frac"><span class="num">10 &times; m</span><span class="den">V</span></span> = 10 &times; <span class="frac"><span class="num">m</span><span class="den">V</span></span></li>
+        <li><span class="formula-pill">d = 10 &times; D</span> &nbsp; hay &nbsp; <span class="formula-pill">D = <span class="frac"><span class="num">d</span><span class="den">10</span></span></span></li>
+        <li><strong>Mẹo nhớ:</strong> Đổi từ D sang d → <strong>nhân 10</strong> (thêm 1 chữ số 0); đổi từ d sang D → <strong>chia 10</strong> (bớt 1 chữ số 0).</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- BÀI TẬP TLR 1 -->
+  <article class="q-card" id="card-tlr-1">
+    <div class="q-head">
+      <div>
+        <span class="q-tag calc">🧮 Bài tập TLR • Bài 1 (Đổi D ↔ d)</span>
+        <div class="q-prompt">Bài 1. Điền vào chỗ trống:<br>a) Nhôm có D = 2 700 kg/m<sup>3</sup> thì d = ........ N/m<sup>3</sup>.<br>b) Dầu ăn có D = 800 kg/m<sup>3</sup> thì d = ........ N/m<sup>3</sup>.<br>c) Đồng có d = 89 000 N/m<sup>3</sup> thì D = ........ kg/m<sup>3</sup>.<br>d) Nước có d = 10 000 N/m<sup>3</sup> thì D = ........ kg/m<sup>3</sup>.</div>
+      </div>
+      <button type="button" class="btn btn-spot" onclick="openSpotlight('card-tlr-1')">🔍 Phóng to khung này</button>
+    </div>
+    <div class="q-actions">
+      <button type="button" class="btn btn-hint" onclick="toggleBox('tlr1-hint', this)">💡 Gợi ý</button>
+      <button type="button" class="btn btn-sol" onclick="toggleBox('tlr1-sol', this)">✅ Hiện đáp án</button>
+    </div>
+    <div id="tlr1-hint" class="reveal-box hint-box">D → d: nhân 10; d → D: chia 10.</div>
+    <div id="tlr1-sol" class="reveal-box sol-box">
+      a) d = 10 &times; 2 700 = <strong>27 000 N/m<sup>3</sup></strong> &nbsp;|&nbsp; b) d = 10 &times; 800 = <strong>8 000 N/m<sup>3</sup></strong><br>
+      c) D = <span class="frac"><span class="num">89 000</span><span class="den">10</span></span> = <strong>8 900 kg/m<sup>3</sup></strong> &nbsp;|&nbsp; d) D = <span class="frac"><span class="num">10 000</span><span class="den">10</span></span> = <strong>1 000 kg/m<sup>3</sup></strong>
+    </div>
+  </article>
+
+  <!-- BÀI TẬP TLR 2 -->
+  <article class="q-card" id="card-tlr-2">
+    <div class="q-head">
+      <div>
+        <span class="q-tag calc">🧮 Bài tập TLR • Bài 2 (Tính trọng lượng P = d · V)</span>
+        <div class="q-prompt">Bài 2. Một khối sắt có thể tích 2 dm<sup>3</sup>. Biết trọng lượng riêng của sắt là 78 000 N/m<sup>3</sup>. Tính trọng lượng và khối lượng của khối sắt.</div>
+      </div>
+      <button type="button" class="btn btn-spot" onclick="openSpotlight('card-tlr-2')">🔍 Phóng to khung này</button>
+    </div>
+    <div class="q-actions">
+      <button type="button" class="btn btn-hint" onclick="toggleBox('tlr2-hint', this)">💡 Gợi ý</button>
+      <button type="button" class="btn btn-sol" onclick="toggleBox('tlr2-sol', this)">✅ Hiện lời giải</button>
+    </div>
+    <div id="tlr2-hint" class="reveal-box hint-box">Đổi 2 dm<sup>3</sup> = 0,002 m<sup>3</sup>. Dùng P = d &times; V, sau đó m = <span class="frac"><span class="num">P</span><span class="den">10</span></span>.</div>
+    <div id="tlr2-sol" class="reveal-box sol-box">
+      <table class="calc-table">
+        <tr><th>Tóm tắt</th><td>V = 2 dm<sup>3</sup> = 0,002 m<sup>3</sup> ; d = 78 000 N/m<sup>3</sup> ; P = ? ; m = ?</td></tr>
+        <tr><th>Bài giải</th><td>Trọng lượng khối sắt: <strong>P = d &times; V = 78 000 &times; 0,002 = 156 (N)</strong>.<br>Khối lượng khối sắt: <strong>m = <span class="frac"><span class="num">P</span><span class="den">10</span></span> = <span class="frac"><span class="num">156</span><span class="den">10</span></span> = 15,6 (kg)</strong>.</td></tr>
+      </table>
+    </div>
+  </article>
+
+  <!-- BÀI TẬP TLR 3 -->
+  <article class="q-card" id="card-tlr-3">
+    <div class="q-head">
+      <div>
+        <span class="q-tag calc">🧮 Bài tập TLR • Bài 3 (Tính d rồi nhận biết chất)</span>
+        <div class="q-prompt">Bài 3. Một vật đặc có khối lượng 5,4 kg và thể tích 2 dm<sup>3</sup>.<br>a) Tính trọng lượng riêng của vật.<br>b) Vật làm bằng chất gì? (Biết d<sub>nhôm</sub> = 27 000 N/m<sup>3</sup>; d<sub>sắt</sub> = 78 000 N/m<sup>3</sup>; d<sub>đồng</sub> = 89 000 N/m<sup>3</sup>).</div>
+      </div>
+      <button type="button" class="btn btn-spot" onclick="openSpotlight('card-tlr-3')">🔍 Phóng to khung này</button>
+    </div>
+    <div class="q-actions">
+      <button type="button" class="btn btn-hint" onclick="toggleBox('tlr3-hint', this)">💡 Gợi ý</button>
+      <button type="button" class="btn btn-sol" onclick="toggleBox('tlr3-sol', this)">✅ Hiện lời giải</button>
+    </div>
+    <div id="tlr3-hint" class="reveal-box hint-box">Tính P = 10 &times; m trước, rồi d = <span class="frac"><span class="num">P</span><span class="den">V</span></span>. Có thể kiểm tra lại bằng cách tính D = <span class="frac"><span class="num">m</span><span class="den">V</span></span> rồi nhân 10.</div>
+    <div id="tlr3-sol" class="reveal-box sol-box">
+      <table class="calc-table">
+        <tr><th>Tóm tắt</th><td>m = 5,4 kg ; V = 2 dm<sup>3</sup> = 0,002 m<sup>3</sup> ; a) d = ? ; b) Chất gì?</td></tr>
+        <tr><th>Bài giải</th><td>a) Trọng lượng vật: P = 10 &times; m = 10 &times; 5,4 = 54 (N).<br>Trọng lượng riêng: <strong>d = <span class="frac"><span class="num">P</span><span class="den">V</span></span> = <span class="frac"><span class="num">54</span><span class="den">0,002</span></span> = 27 000 (N/m<sup>3</sup>)</strong>.<br><em>(Cách 2: D = <span class="frac"><span class="num">5,4</span><span class="den">0,002</span></span> = 2 700 kg/m<sup>3</sup> ⇒ d = 10D = 27 000 N/m<sup>3</sup>)</em>.<br>b) So sánh với bảng ⇒ vật làm bằng <strong>nhôm</strong>.</td></tr>
+      </table>
+    </div>
+  </article>
+
+  <!-- BÀI TẬP TLR 4 -->
+  <article class="q-card" id="card-tlr-4">
+    <div class="q-head">
+      <div>
+        <span class="q-tag calc">🧮 Bài tập TLR • Bài 4 (Tính thể tích V = P / d)</span>
+        <div class="q-prompt">Bài 4. Một hòn đá có trọng lượng 520 N. Biết trọng lượng riêng của đá là 26 000 N/m<sup>3</sup>. Tính thể tích hòn đá (theo m<sup>3</sup> và dm<sup>3</sup>).</div>
+      </div>
+      <button type="button" class="btn btn-spot" onclick="openSpotlight('card-tlr-4')">🔍 Phóng to khung này</button>
+    </div>
+    <div class="q-actions">
+      <button type="button" class="btn btn-sol" onclick="toggleBox('tlr4-sol', this)">✅ Hiện lời giải</button>
+    </div>
+    <div id="tlr4-sol" class="reveal-box sol-box">
+      <table class="calc-table">
+        <tr><th>Tóm tắt</th><td>P = 520 N ; d = 26 000 N/m<sup>3</sup> ; V = ?</td></tr>
+        <tr><th>Bài giải</th><td>Thể tích hòn đá: <strong>V = <span class="frac"><span class="num">P</span><span class="den">d</span></span> = <span class="frac"><span class="num">520</span><span class="den">26 000</span></span> = 0,02 (m<sup>3</sup>) = 20 dm<sup>3</sup></strong>.</td></tr>
+      </table>
+    </div>
+  </article>
+
+  <!-- BÀI TẬP TLR 5 -->
+  <article class="q-card" id="card-tlr-5">
+    <div class="q-head">
+      <div>
+        <span class="q-tag calc">🧮 Bài tập TLR • Bài 5 (Bể nước thực tế)</span>
+        <div class="q-prompt">Bài 5. Một bể chứa 1,5 m<sup>3</sup> nước. Biết khối lượng riêng của nước là 1 000 kg/m<sup>3</sup>.<br>a) Tính trọng lượng riêng của nước.<br>b) Tính trọng lượng của lượng nước trong bể.</div>
+      </div>
+      <button type="button" class="btn btn-spot" onclick="openSpotlight('card-tlr-5')">🔍 Phóng to khung này</button>
+    </div>
+    <div class="q-actions">
+      <button type="button" class="btn btn-sol" onclick="toggleBox('tlr5-sol', this)">✅ Hiện lời giải</button>
+    </div>
+    <div id="tlr5-sol" class="reveal-box sol-box">
+      <table class="calc-table">
+        <tr><th>Tóm tắt</th><td>V = 1,5 m<sup>3</sup> ; D = 1 000 kg/m<sup>3</sup> ; a) d = ? ; b) P = ?</td></tr>
+        <tr><th>Bài giải</th><td>a) Trọng lượng riêng của nước: <strong>d = 10 &times; D = 10 &times; 1 000 = 10 000 (N/m<sup>3</sup>)</strong>.<br>b) Trọng lượng nước trong bể: <strong>P = d &times; V = 10 000 &times; 1,5 = 15 000 (N)</strong>.</td></tr>
+      </table>
+    </div>
+  </article>
+</section>
+
+<!-- ========================================================================= -->
+<!-- TAB MỚI: 2 ĐỀ KIỂM TRA GIẢI CÙNG LỚP TRÊN WEB                             -->
+<!-- ========================================================================= -->
+<section id="tab-exams" class="pane">
+  <div class="section-banner">
+    <div>
+      <h2>📝 2 ĐỀ KIỂM TRA ÁP SUẤT – KHỐI LƯỢNG RIÊNG (GIẢI CÙNG LỚP TRÊN TV)</h2>
+      <p>Mỗi đề gồm: <strong>I. Trắc nghiệm đơn vị áp suất</strong> (bấm chọn chấm ngay) • <strong>II. Giải thích ví dụ thực tế</strong> • <strong>III. Bài tập kết hợp Khối lượng riêng &amp; Áp suất</strong>.</p>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-step exam-switch open" onclick="switchExam('exam1', this)">📄 Đề số 1</button>
+      <button type="button" class="btn btn-step exam-switch" onclick="switchExam('exam2', this)">📄 Đề số 2</button>
+      <button type="button" class="btn btn-ghost" onclick="toggleAllInPane('tab-exams', false); resetExamMCQ();">🔄 Làm lại</button>
+    </div>
+  </div>
+
+  <!-- ======================= ĐỀ SỐ 1 ======================= -->
+  <div id="exam1" class="exam-block">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <h3 style="font-size:calc(19px * var(--z, 1)); color:#1e3a8a; font-weight:900;">ĐỀ SỐ 1</h3>
+      <span id="exam1-score" style="background:#fff; border:2px solid #2563eb; color:#1e3a8a; font-weight:900; padding:5px 13px; border-radius:999px;">Trắc nghiệm: 0 / 6</span>
+    </div>
+
+    <h4 style="margin:6px 0 10px; color:#0f172a;">PHẦN I. TRẮC NGHIỆM — ĐƠN VỊ &amp; CÔNG THỨC ÁP SUẤT</h4>
+
+    <div class="ex-card" id="e1-q1">
+      <div class="ex-title">Câu 1. Theo SGK KHTN 8, 1 atm có giá trị bằng:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" onclick="examPick(this)">A. 133,3 Pa</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">B. 10<sup>5</sup> Pa</button>
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">C. 1,013&middot;10<sup>5</sup> Pa</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">D. 1 000 Pa</button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> 1 atm = 1,013&middot;10<sup>5</sup> Pa; còn 1 Bar = 10<sup>5</sup> Pa và 1 mmHg = 133,3 Pa.</div>
+    </div>
+
+    <div class="ex-card" id="e1-q2">
+      <div class="ex-title">Câu 2. Áp suất 2 Bar bằng bao nhiêu Pa?</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" onclick="examPick(this)">A. 2 000 Pa</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">B. 20 000 Pa</button>
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">C. 200 000 Pa</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">D. 266,6 Pa</button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> 2 Bar = 2 &times; 10<sup>5</sup> Pa = 200 000 Pa.</div>
+    </div>
+
+    <div class="ex-card" id="e1-q3">
+      <div class="ex-title">Câu 3. Áp suất 760 mmHg đổi ra Pa xấp xỉ bằng:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">A. 101 308 Pa (≈ 1 atm)</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">B. 7 600 Pa</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">C. 76 000 000 Pa</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">D. 5,7 Pa</button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> 760 &times; 133,3 = 101 308 Pa ≈ 1,013&middot;10<sup>5</sup> Pa = 1 atm.</div>
+    </div>
+
+    <div class="ex-card" id="e1-q4">
+      <div class="ex-title">Câu 4. Một người tác dụng áp lực 600 N lên sàn, diện tích tiếp xúc 0,03 m<sup>2</sup>. Áp suất người đó gây ra là:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" onclick="examPick(this)">A. 18 Pa</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">B. 2 000 Pa</button>
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">C. 20 000 Pa</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">D. 200 000 Pa</button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> p = <span class="frac"><span class="num">F</span><span class="den">S</span></span> = <span class="frac"><span class="num">600</span><span class="den">0,03</span></span> = 20 000 Pa.</div>
+    </div>
+
+    <div class="ex-card" id="e1-q5">
+      <div class="ex-title">Câu 5. Mối liên hệ đúng giữa trọng lượng riêng d và khối lượng riêng D là:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">A. d = 10D</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">B. D = 10d</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">C. d = D</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">D. d = D + 10</button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Vì P = 10m nên d = <span class="frac"><span class="num">P</span><span class="den">V</span></span> = 10 &times; <span class="frac"><span class="num">m</span><span class="den">V</span></span> = 10D.</div>
+    </div>
+
+    <div class="ex-card" id="e1-q6">
+      <div class="ex-title">Câu 6. Việc làm nào sau đây nhằm GIẢM áp suất?</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" onclick="examPick(this)">A. Mài sắc lưỡi dao</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">B. Làm nhọn mũi khoan</button>
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">C. Làm móng nhà rộng hơn tường nhà</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">D. Đóng đinh bằng búa nặng hơn</button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Móng nhà rộng làm tăng diện tích bị ép S nên giảm áp suất lên nền đất.</div>
+    </div>
+
+    <h4 style="margin:18px 0 10px; color:#0f172a;">PHẦN II. GIẢI THÍCH VÍ DỤ THỰC TẾ</h4>
+
+    <article class="q-card" id="e1-tl1">
+      <div class="q-head">
+        <div><div class="q-prompt">Câu 7. Vì sao lưỡi dao, lưỡi kéo dùng lâu bị cùn thì phải mài lại cho sắc? Vì sao quai ba lô học sinh thường được làm to bản?</div></div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('e1-tl1')">🔍 Phóng to</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn btn-hint" onclick="toggleBox('e1-tl1-h', this)">💡 Gợi ý</button>
+        <button type="button" class="btn btn-sol" onclick="toggleBox('e1-tl1-s', this)">✅ Hiện đáp án</button>
+      </div>
+      <div id="e1-tl1-h" class="reveal-box hint-box">Dùng công thức p = <span class="frac"><span class="num">F</span><span class="den">S</span></span>: mỗi trường hợp, S tăng hay giảm? p tăng hay giảm?</div>
+      <div id="e1-tl1-s" class="reveal-box sol-box">
+        <ul>
+          <li><strong>Mài sắc dao, kéo:</strong> làm <strong>giảm diện tích bị ép S</strong> của lưỡi dao. Theo p = <span class="frac"><span class="num">F</span><span class="den">S</span></span>, với cùng lực ấn F thì áp suất p <strong>tăng lên</strong> ⇒ cắt dễ dàng hơn.</li>
+          <li><strong>Quai ba lô to bản:</strong> làm <strong>tăng diện tích tiếp xúc S</strong> với vai. Với cùng trọng lượng ba lô F thì áp suất lên vai <strong>giảm đi</strong> ⇒ đeo đỡ đau vai.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="q-card" id="e1-tl2">
+      <div class="q-head">
+        <div><div class="q-prompt">Câu 8. Vì sao khi hút hết sữa trong hộp giấy bằng ống hút, vỏ hộp bị bẹp lại theo nhiều phía?</div></div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('e1-tl2')">🔍 Phóng to</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn btn-hint" onclick="toggleBox('e1-tl2-h', this)">💡 Gợi ý</button>
+        <button type="button" class="btn btn-sol" onclick="toggleBox('e1-tl2-s', this)">✅ Hiện đáp án</button>
+      </div>
+      <div id="e1-tl2-h" class="reveal-box hint-box">So sánh áp suất không khí bên trong hộp (sau khi hút) và áp suất khí quyển bên ngoài.</div>
+      <div id="e1-tl2-s" class="reveal-box sol-box">
+        Khi hút hết sữa và không khí trong hộp, <strong>áp suất bên trong hộp giảm mạnh</strong>, nhỏ hơn <strong>áp suất khí quyển bên ngoài</strong>. Áp suất khí quyển tác dụng lên vỏ hộp <strong>theo mọi phương</strong> nên ép vỏ hộp bẹp lại theo nhiều phía.
+      </div>
+    </article>
+
+    <h4 style="margin:18px 0 10px; color:#0f172a;">PHẦN III. BÀI TẬP KẾT HỢP KHỐI LƯỢNG RIÊNG &amp; ÁP SUẤT</h4>
+
+    <article class="q-card" id="e1-bt1">
+      <div class="q-head">
+        <div><div class="q-prompt">Câu 9. Một khối bê tông đặc hình hộp chữ nhật có kích thước 0,5 m &times; 0,4 m &times; 0,2 m. Biết khối lượng riêng của bê tông là 2 400 kg/m<sup>3</sup>.<br>a) Tính khối lượng và trọng lượng của khối bê tông.<br>b) Đặt khối bê tông trên mặt sàn nằm ngang. Tính áp suất lớn nhất và nhỏ nhất mà khối bê tông tác dụng lên sàn.<br>c) Đổi áp suất lớn nhất vừa tìm được ra đơn vị Bar.</div></div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('e1-bt1')">🔍 Phóng to</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn btn-hint" onclick="toggleBox('e1-bt1-h', this)">💡 Gợi ý</button>
+        <button type="button" class="btn btn-step" onclick="toggleBox('e1-bt1-tt', this)">📝 Tóm tắt</button>
+        <button type="button" class="btn btn-step" onclick="toggleBox('e1-bt1-a', this)">🅰️ Câu a</button>
+        <button type="button" class="btn btn-step" onclick="toggleBox('e1-bt1-b', this)">🅱️ Câu b</button>
+        <button type="button" class="btn btn-step" onclick="toggleBox('e1-bt1-c', this)">©️ Câu c</button>
+        <button type="button" class="btn btn-sol" onclick="toggleGroup(['e1-bt1-tt','e1-bt1-a','e1-bt1-b','e1-bt1-c'], this)">✅ Hiện trọn bộ</button>
+        <button type="button" class="btn btn-board" onclick="sendProblemToBoard('Đề 1 – Câu 9: Khối bê tông 0,5 m × 0,4 m × 0,2 m ; D = 2 400 kg/m³.\na) m, P = ?   b) p_max, p_min = ?   c) Đổi p_max ra Bar.')">📌 Đưa đề sang Bảng vẽ</button>
+      </div>
+      <div id="e1-bt1-h" class="reveal-box hint-box">V = a &times; b &times; c ⇒ m = D &times; V ⇒ F = P = 10m. Áp suất lớn nhất khi đặt mặt <strong>nhỏ nhất</strong>, nhỏ nhất khi đặt mặt <strong>lớn nhất</strong>.</div>
+      <div id="e1-bt1-tt" class="reveal-box sol-box">
+        <table class="calc-table">
+          <tr><th>Cho biết</th><td>a = 0,5 m ; b = 0,4 m ; c = 0,2 m ; D = 2 400 kg/m<sup>3</sup></td></tr>
+          <tr><th>Yêu cầu</th><td>a) m = ? ; P = ? &nbsp; b) p<sub>max</sub> = ? ; p<sub>min</sub> = ? &nbsp; c) p<sub>max</sub> = ? Bar</td></tr>
+        </table>
+      </div>
+      <div id="e1-bt1-a" class="reveal-box sol-box">
+        a) Thể tích: V = 0,5 &times; 0,4 &times; 0,2 = 0,04 (m<sup>3</sup>).<br>
+        Khối lượng: <strong>m = D &times; V = 2 400 &times; 0,04 = 96 (kg)</strong>.<br>
+        Trọng lượng: <strong>P = 10 &times; m = 960 (N)</strong>.
+      </div>
+      <div id="e1-bt1-b" class="reveal-box sol-box">
+        b) Áp lực lên sàn: F = P = 960 N.<br>
+        • Mặt nhỏ nhất: S<sub>min</sub> = 0,4 &times; 0,2 = 0,08 (m<sup>2</sup>) ⇒ <strong>p<sub>max</sub> = <span class="frac"><span class="num">F</span><span class="den">S<sub>min</sub></span></span> = <span class="frac"><span class="num">960</span><span class="den">0,08</span></span> = 12 000 (Pa)</strong>.<br>
+        • Mặt lớn nhất: S<sub>max</sub> = 0,5 &times; 0,4 = 0,2 (m<sup>2</sup>) ⇒ <strong>p<sub>min</sub> = <span class="frac"><span class="num">F</span><span class="den">S<sub>max</sub></span></span> = <span class="frac"><span class="num">960</span><span class="den">0,2</span></span> = 4 800 (Pa)</strong>.
+      </div>
+      <div id="e1-bt1-c" class="reveal-box sol-box">
+        c) Vì 1 Bar = 10<sup>5</sup> Pa nên: <strong>p<sub>max</sub> = <span class="frac"><span class="num">12 000</span><span class="den">100 000</span></span> = 0,12 (Bar)</strong>.
+      </div>
+    </article>
+
+    <article class="q-card" id="e1-bt2">
+      <div class="q-head">
+        <div><div class="q-prompt">Câu 10. Một thùng phuy rỗng nặng 10 kg chứa 200 lít dầu ăn đặt trên nền nhà nằm ngang. Biết khối lượng riêng của dầu ăn là 800 kg/m<sup>3</sup>, diện tích đáy thùng tiếp xúc với nền là 0,25 m<sup>2</sup>. Tính áp suất thùng dầu tác dụng lên nền nhà.</div></div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('e1-bt2')">🔍 Phóng to</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn btn-hint" onclick="toggleBox('e1-bt2-h', this)">💡 Gợi ý</button>
+        <button type="button" class="btn btn-sol" onclick="toggleBox('e1-bt2-s', this)">✅ Hiện lời giải</button>
+      </div>
+      <div id="e1-bt2-h" class="reveal-box hint-box">Đổi 200 lít = 0,2 m<sup>3</sup>. Tính khối lượng dầu, cộng thêm khối lượng vỏ thùng rồi mới tính áp lực.</div>
+      <div id="e1-bt2-s" class="reveal-box sol-box">
+        <table class="calc-table">
+          <tr><th>Tóm tắt</th><td>m<sub>vỏ</sub> = 10 kg ; V = 200 lít = 0,2 m<sup>3</sup> ; D = 800 kg/m<sup>3</sup> ; S = 0,25 m<sup>2</sup> ; p = ?</td></tr>
+          <tr><th>Bài giải</th><td>Khối lượng dầu: m<sub>dầu</sub> = D &times; V = 800 &times; 0,2 = 160 (kg).<br>Tổng khối lượng: m = 160 + 10 = 170 (kg) ⇒ F = P = 10 &times; 170 = 1 700 (N).<br>Áp suất lên nền: <strong>p = <span class="frac"><span class="num">F</span><span class="den">S</span></span> = <span class="frac"><span class="num">1 700</span><span class="den">0,25</span></span> = 6 800 (Pa)</strong>.</td></tr>
+        </table>
+      </div>
+    </article>
+  </div>
+
+  <!-- ======================= ĐỀ SỐ 2 ======================= -->
+  <div id="exam2" class="exam-block" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <h3 style="font-size:calc(19px * var(--z, 1)); color:#1e3a8a; font-weight:900;">ĐỀ SỐ 2</h3>
+      <span id="exam2-score" style="background:#fff; border:2px solid #2563eb; color:#1e3a8a; font-weight:900; padding:5px 13px; border-radius:999px;">Trắc nghiệm: 0 / 6</span>
+    </div>
+
+    <h4 style="margin:6px 0 10px; color:#0f172a;">PHẦN I. TRẮC NGHIỆM — ĐƠN VỊ &amp; CÔNG THỨC ÁP SUẤT</h4>
+
+    <div class="ex-card" id="e2-q1">
+      <div class="ex-title">Câu 1. Theo SGK KHTN 8, 1 mmHg có giá trị bằng:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">A. 133,3 Pa</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">B. 10<sup>5</sup> Pa</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">C. 1,013&middot;10<sup>5</sup> Pa</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">D. 13,6 Pa</button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> 1 mmHg = 133,3 Pa.</div>
+    </div>
+
+    <div class="ex-card" id="e2-q2">
+      <div class="ex-title">Câu 2. Áp suất 3 atm bằng bao nhiêu Pa?</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" onclick="examPick(this)">A. 3&middot;10<sup>5</sup> Pa</button>
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">B. 3,039&middot;10<sup>5</sup> Pa</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">C. 399,9 Pa</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">D. 3 039 Pa</button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> 3 &times; 1,013&middot;10<sup>5</sup> = 3,039&middot;10<sup>5</sup> Pa (= 303 900 Pa).</div>
+    </div>
+
+    <div class="ex-card" id="e2-q3">
+      <div class="ex-title">Câu 3. Áp suất trong lốp xe máy là 150 000 Pa. Giá trị này bằng:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" onclick="examPick(this)">A. 15 Bar</button>
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">B. 1,5 Bar</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">C. 0,15 Bar</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">D. 150 Bar</button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> <span class="frac"><span class="num">150 000</span><span class="den">100 000</span></span> = 1,5 Bar.</div>
+    </div>
+
+    <div class="ex-card" id="e2-q4">
+      <div class="ex-title">Câu 4. Trọng lượng riêng của nước là 10 000 N/m<sup>3</sup>. Khối lượng riêng của nước là:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" onclick="examPick(this)">A. 100 000 kg/m<sup>3</sup></button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">B. 10 000 kg/m<sup>3</sup></button>
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">C. 1 000 kg/m<sup>3</sup></button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">D. 100 kg/m<sup>3</sup></button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> D = <span class="frac"><span class="num">d</span><span class="den">10</span></span> = <span class="frac"><span class="num">10 000</span><span class="den">10</span></span> = 1 000 kg/m<sup>3</sup>.</div>
+    </div>
+
+    <div class="ex-card" id="e2-q5">
+      <div class="ex-title">Câu 5. Một vật gây áp suất 25 000 Pa lên mặt sàn có diện tích tiếp xúc 0,02 m<sup>2</sup>. Áp lực của vật là:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" onclick="examPick(this)">A. 50 N</button>
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">B. 500 N</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">C. 1 250 000 N</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">D. 5 000 N</button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> F = p &times; S = 25 000 &times; 0,02 = 500 N.</div>
+    </div>
+
+    <div class="ex-card" id="e2-q6">
+      <div class="ex-title">Câu 6. Hiện tượng nào sau đây do áp suất khí quyển gây ra?</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" onclick="examPick(this)">A. Quả bóng lăn xuống dốc</button>
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">B. Hút nước từ cốc vào miệng bằng ống hút</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">C. Lưỡi dao sắc cắt dễ dàng</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">D. Xe tăng đi được trên đất mềm</button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Khi hút, áp suất trong ống giảm, áp suất khí quyển trên mặt nước trong cốc đẩy nước lên ống.</div>
+    </div>
+
+    <h4 style="margin:18px 0 10px; color:#0f172a;">PHẦN II. GIẢI THÍCH VÍ DỤ THỰC TẾ</h4>
+
+    <article class="q-card" id="e2-tl1">
+      <div class="q-head">
+        <div><div class="q-prompt">Câu 7. Vì sao xe tải chở hàng nặng thường có nhiều bánh xe to? Vì sao đầu đinh lại được làm nhọn?</div></div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('e2-tl1')">🔍 Phóng to</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn btn-hint" onclick="toggleBox('e2-tl1-h', this)">💡 Gợi ý</button>
+        <button type="button" class="btn btn-sol" onclick="toggleBox('e2-tl1-s', this)">✅ Hiện đáp án</button>
+      </div>
+      <div id="e2-tl1-h" class="reveal-box hint-box">Mỗi trường hợp muốn tăng hay giảm áp suất? Thay đổi S như thế nào?</div>
+      <div id="e2-tl1-s" class="reveal-box sol-box">
+        <ul>
+          <li><strong>Xe tải nhiều bánh to:</strong> làm <strong>tăng tổng diện tích tiếp xúc S</strong> với mặt đường. Theo p = <span class="frac"><span class="num">F</span><span class="den">S</span></span>, với trọng lượng xe F rất lớn thì áp suất lên mặt đường <strong>giảm</strong> ⇒ xe không bị lún, đường không bị hỏng.</li>
+          <li><strong>Đầu đinh nhọn:</strong> diện tích bị ép S <strong>rất nhỏ</strong> nên với cùng lực búa F, áp suất p <strong>rất lớn</strong> ⇒ đinh dễ cắm sâu vào gỗ.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="q-card" id="e2-tl2">
+      <div class="q-head">
+        <div><div class="q-prompt">Câu 8. Vì sao khi rót nước từ ấm trà, nếu bịt kín lỗ nhỏ trên nắp ấm thì nước khó chảy ra?</div></div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('e2-tl2')">🔍 Phóng to</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn btn-hint" onclick="toggleBox('e2-tl2-h', this)">💡 Gợi ý</button>
+        <button type="button" class="btn btn-sol" onclick="toggleBox('e2-tl2-s', this)">✅ Hiện đáp án</button>
+      </div>
+      <div id="e2-tl2-h" class="reveal-box hint-box">Lỗ nhỏ trên nắp giúp không khí bên ngoài đi vào trong ấm. Nếu bịt lỗ thì áp suất trong ấm thay đổi thế nào?</div>
+      <div id="e2-tl2-s" class="reveal-box sol-box">
+        Nếu bịt kín lỗ trên nắp, khi nước chảy ra thì không khí bên ngoài không vào được, <strong>áp suất khí trong ấm giảm</strong> và nhỏ hơn <strong>áp suất khí quyển bên ngoài</strong> tác dụng ở miệng vòi. Áp suất khí quyển cản nước nên nước khó chảy ra. Khi mở lỗ, không khí tràn vào làm áp suất trong và ngoài cân bằng, nước chảy ra dễ dàng.
+      </div>
+    </article>
+
+    <h4 style="margin:18px 0 10px; color:#0f172a;">PHẦN III. BÀI TẬP KẾT HỢP KHỐI LƯỢNG RIÊNG &amp; ÁP SUẤT</h4>
+
+    <article class="q-card" id="e2-bt1">
+      <div class="q-head">
+        <div><div class="q-prompt">Câu 9. Một khối sắt đặc hình lập phương có cạnh 20 cm đặt trên mặt bàn nằm ngang. Biết khối lượng riêng của sắt là 7 800 kg/m<sup>3</sup>.<br>a) Tính trọng lượng riêng của sắt.<br>b) Tính khối lượng và trọng lượng của khối sắt.<br>c) Tính áp suất khối sắt tác dụng lên mặt bàn.</div></div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('e2-bt1')">🔍 Phóng to</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn btn-hint" onclick="toggleBox('e2-bt1-h', this)">💡 Gợi ý</button>
+        <button type="button" class="btn btn-step" onclick="toggleBox('e2-bt1-tt', this)">📝 Tóm tắt</button>
+        <button type="button" class="btn btn-step" onclick="toggleBox('e2-bt1-a', this)">🅰️ Câu a</button>
+        <button type="button" class="btn btn-step" onclick="toggleBox('e2-bt1-b', this)">🅱️ Câu b</button>
+        <button type="button" class="btn btn-step" onclick="toggleBox('e2-bt1-c', this)">©️ Câu c</button>
+        <button type="button" class="btn btn-sol" onclick="toggleGroup(['e2-bt1-tt','e2-bt1-a','e2-bt1-b','e2-bt1-c'], this)">✅ Hiện trọn bộ</button>
+        <button type="button" class="btn btn-board" onclick="sendProblemToBoard('Đề 2 – Câu 9: Khối sắt lập phương cạnh a = 20 cm ; D = 7 800 kg/m³.\na) d = ?   b) m, P = ?   c) p = ?')">📌 Đưa đề sang Bảng vẽ</button>
+      </div>
+      <div id="e2-bt1-h" class="reveal-box hint-box">Đổi a = 20 cm = 0,2 m. Thể tích lập phương V = a &times; a &times; a; diện tích mặt đáy S = a &times; a.</div>
+      <div id="e2-bt1-tt" class="reveal-box sol-box">
+        <table class="calc-table">
+          <tr><th>Cho biết</th><td>a = 20 cm = 0,2 m ; D = 7 800 kg/m<sup>3</sup></td></tr>
+          <tr><th>Yêu cầu</th><td>a) d = ? &nbsp; b) m = ? ; P = ? &nbsp; c) p = ?</td></tr>
+        </table>
+      </div>
+      <div id="e2-bt1-a" class="reveal-box sol-box">
+        a) Trọng lượng riêng của sắt: <strong>d = 10 &times; D = 10 &times; 7 800 = 78 000 (N/m<sup>3</sup>)</strong>.
+      </div>
+      <div id="e2-bt1-b" class="reveal-box sol-box">
+        b) Thể tích: V = 0,2 &times; 0,2 &times; 0,2 = 0,008 (m<sup>3</sup>).<br>
+        Khối lượng: <strong>m = D &times; V = 7 800 &times; 0,008 = 62,4 (kg)</strong>.<br>
+        Trọng lượng: <strong>P = 10 &times; m = 624 (N)</strong> <em>(hoặc P = d &times; V = 78 000 &times; 0,008 = 624 N)</em>.
+      </div>
+      <div id="e2-bt1-c" class="reveal-box sol-box">
+        c) Diện tích mặt đáy: S = 0,2 &times; 0,2 = 0,04 (m<sup>2</sup>) ; F = P = 624 N.<br>
+        Áp suất lên mặt bàn: <strong>p = <span class="frac"><span class="num">F</span><span class="den">S</span></span> = <span class="frac"><span class="num">624</span><span class="den">0,04</span></span> = 15 600 (Pa)</strong>.
+      </div>
+    </article>
+
+    <article class="q-card" id="e2-bt2">
+      <div class="q-head">
+        <div><div class="q-prompt">Câu 10. Một bức tượng bằng đồng có thể tích 0,05 m<sup>3</sup> được đặt trên bệ đá, diện tích tiếp xúc giữa tượng và bệ là 0,5 m<sup>2</sup>. Biết khối lượng riêng của đồng là 8 900 kg/m<sup>3</sup>. Tính áp suất bức tượng tác dụng lên bệ đá theo đơn vị Pa và Bar.</div></div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('e2-bt2')">🔍 Phóng to</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn btn-hint" onclick="toggleBox('e2-bt2-h', this)">💡 Gợi ý</button>
+        <button type="button" class="btn btn-sol" onclick="toggleBox('e2-bt2-s', this)">✅ Hiện lời giải</button>
+      </div>
+      <div id="e2-bt2-h" class="reveal-box hint-box">m = D &times; V ⇒ F = 10m ⇒ p = <span class="frac"><span class="num">F</span><span class="den">S</span></span>; đổi ra Bar: chia cho 100 000.</div>
+      <div id="e2-bt2-s" class="reveal-box sol-box">
+        <table class="calc-table">
+          <tr><th>Tóm tắt</th><td>V = 0,05 m<sup>3</sup> ; S = 0,5 m<sup>2</sup> ; D = 8 900 kg/m<sup>3</sup> ; p = ? (Pa, Bar)</td></tr>
+          <tr><th>Bài giải</th><td>Khối lượng tượng: m = D &times; V = 8 900 &times; 0,05 = 445 (kg) ⇒ F = P = 10 &times; 445 = 4 450 (N).<br>Áp suất lên bệ: <strong>p = <span class="frac"><span class="num">F</span><span class="den">S</span></span> = <span class="frac"><span class="num">4 450</span><span class="den">0,5</span></span> = 8 900 (Pa)</strong>.<br>Đổi ra Bar: <strong>p = <span class="frac"><span class="num">8 900</span><span class="den">100 000</span></span> = 0,089 (Bar)</strong>.</td></tr>
+        </table>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ========================================================================= -->
 <!-- TAB 4: KIỂM TRA NHANH 12 CÂU BÁM SÁT ĐỀ CƯƠNG (ẨN SẴN ĐÁP ÁN)             -->
 <!-- ========================================================================= -->
 <section id="tab-quiz" class="pane">
@@ -816,8 +1367,57 @@ function toggleAllInPane(paneId, show) {
 function hideAllAnswers() {
   document.querySelectorAll('.reveal-box').forEach(b => b.classList.remove('show'));
   document.querySelectorAll('.btn-sol, .btn-step, .btn-hint').forEach(b => b.classList.remove('open'));
+  resetExamMCQ();
   resetQuiz();
   if (currentSpotCardId) syncSpotlightContent();
+}
+
+// =============================================================================
+// 2A. TRẮC NGHIỆM TƯƠNG TÁC TRONG 2 ĐỀ KIỂM TRA (GIẢI CÙNG LỚP TRÊN TV)
+// =============================================================================
+function examPick(btn) {
+  const group = btn.closest('.quiz-opts');
+  if (!group || group.dataset.done === '1') return;
+  group.dataset.done = '1';
+  const ok = btn.dataset.ok === '1';
+  btn.classList.add(ok ? 'correct' : 'wrong');
+  group.querySelectorAll('.quiz-opt').forEach(b => { if (b.dataset.ok === '1') b.classList.add('correct'); });
+  const exp = group.parentElement.querySelector('.quiz-exp-box');
+  if (exp) {
+    exp.querySelector('.exp-verdict').innerText = ok ? '✅ Chính xác!' : '❌ Chưa đúng!';
+    exp.classList.add('show');
+  }
+  updateExamScores();
+  if (currentSpotCardId) syncSpotlightContent();
+}
+
+function updateExamScores() {
+  ['exam1', 'exam2'].forEach(id => {
+    const box = document.getElementById(id);
+    const pill = document.getElementById(id + '-score');
+    if (!box || !pill) return;
+    const total = box.querySelectorAll('.quiz-opts').length;
+    const right = box.querySelectorAll('.quiz-opt.correct[data-picked], .quiz-opts[data-done="1"] .quiz-opt[data-ok="1"]:not(.wrong-mark)').length;
+    let score = 0;
+    box.querySelectorAll('.quiz-opts[data-done="1"]').forEach(g => { if (!g.querySelector('.quiz-opt.wrong')) score++; });
+    pill.innerText = `Trắc nghiệm: ${score} / ${total}`;
+  });
+}
+
+function resetExamMCQ() {
+  document.querySelectorAll('#tab-exams .quiz-opts').forEach(g => {
+    g.dataset.done = '0';
+    g.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+  });
+  document.querySelectorAll('#tab-exams .quiz-exp-box').forEach(e => e.classList.remove('show'));
+  updateExamScores();
+}
+
+function switchExam(id, btn) {
+  document.querySelectorAll('.exam-block').forEach(b => b.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+  document.querySelectorAll('.exam-switch').forEach(b => b.classList.remove('open'));
+  if (btn) btn.classList.add('open');
 }
 
 // =============================================================================
@@ -1097,7 +1697,7 @@ function wbClear() {
 }
 
 function sendProblemToBoard(text) {
-  const boardTabBtn = document.querySelectorAll('.tab-btn')[4];
+  const boardTabBtn = document.querySelector('.tab-btn[onclick*="tab-board"]');
   openTab('tab-board', boardTabBtn);
   setTimeout(() => {
     resizeWbCanvas();
