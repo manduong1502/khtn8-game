@@ -112,7 +112,13 @@
   .wb-tool.active { background: #0f766e; color: #fff; border-color: #0f766e; }
   .wb-color { width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 0 0 1.5px #94a3b8; cursor: pointer; }
   .wb-color.active { box-shadow: 0 0 0 3px #0f766e; transform: scale(1.1); }
-  #wb-canvas { width: 100%; height: 480px; border: 1.5px solid #cbd5e1; border-radius: 12px; background: #fff; cursor: crosshair; touch-action: none; display: block; }
+  #wb-canvas { width: 100%; height: 480px; border: 1.5px solid #cbd5e1; border-radius: 12px; background-color: #ffffff; cursor: crosshair; touch-action: none; display: block; }
+  #wb-canvas.grid-on {
+    background-image:
+      linear-gradient(to right, rgba(148,163,184,0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148,163,184,0.45) 1px, transparent 1px);
+    background-size: var(--wb-grid, 28px) var(--wb-grid, 28px);
+  }
 
   /* SPOTLIGHT MODAL */
   .spot-overlay { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(15,23,42,0.82); backdrop-filter: blur(4px); padding: 12px; flex-direction: column; }
@@ -1401,11 +1407,17 @@
       <label style="font-size:13px; font-weight:700; color:#334155;">Cỡ nét:
         <input type="range" id="wb-size" min="2" max="12" value="3" style="vertical-align:middle; width:75px;">
       </label>
-      <button type="button" class="wb-tool active" onclick="toggleWbGrid()" id="btn-wb-grid">▦ Lưới ô ly</button>
+      <button type="button" class="wb-tool active" onclick="toggleWbGrid()" id="btn-wb-grid">▦ Lưới ô ly: Bật</button>
+      <div style="display:inline-flex; align-items:center; gap:4px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:9px; padding:3px 7px;" title="Phóng to / thu nhỏ kích thước ô lưới">
+        <span style="font-size:12px; font-weight:800; color:#334155;">Cỡ ô:</span>
+        <button type="button" class="wb-tool" style="padding:3px 8px;" onclick="stepWbGrid(-1)">&minus;</button>
+        <span id="wb-grid-lbl" style="font-size:12.5px; font-weight:800; color:#0f766e; min-width:38px; text-align:center;">28px</span>
+        <button type="button" class="wb-tool" style="padding:3px 8px;" onclick="stepWbGrid(1)">+</button>
+      </div>
       <button type="button" class="wb-tool" onclick="wbUndo()">↩️ Hoàn tác</button>
       <button type="button" class="wb-tool" style="background:#fff1f2; color:#be123c; border-color:#fda4af;" onclick="wbClear()">🗑️ Xóa bảng</button>
     </div>
-    <canvas id="wb-canvas"></canvas>
+    <canvas id="wb-canvas" class="grid-on"></canvas>
   </div>
 </section>
 
@@ -1692,11 +1704,32 @@ function pickQuiz(idx, oi) {
 }
 function resetQuiz() { quizAnswered = {}; renderQuiz(); }
 
-// SMART WHITEBOARD (GRID ON BY DEFAULT FOR GRAPHING!)
+// SMART WHITEBOARD (TRANSPARENT INK LAYER + LIVE TOGGLE & ZOOMABLE CSS GRID!)
 const wbCanvas = document.getElementById('wb-canvas');
 const wbCtx = wbCanvas.getContext('2d');
+const WB_GRID_SIZES = [16, 22, 28, 36, 46, 58, 72];
+let wbGridIdx = 2; // 28px default
 let wbTool = 'pen', wbColor = '#0f172a', wbDrawing = false, wbGrid = true;
 let wbStartX = 0, wbStartY = 0, wbSnapshot = null, wbHistory = [];
+
+function applyWbGridStyle() {
+  const px = WB_GRID_SIZES[wbGridIdx];
+  wbCanvas.style.setProperty('--wb-grid', px + 'px');
+  wbCanvas.classList.toggle('grid-on', wbGrid);
+  const btn = document.getElementById('btn-wb-grid');
+  if (btn) {
+    btn.classList.toggle('active', wbGrid);
+    btn.innerText = wbGrid ? '▦ Lưới ô ly: Bật' : '▦ Lưới ô ly: Tắt';
+  }
+  const lbl = document.getElementById('wb-grid-lbl');
+  if (lbl) lbl.innerText = px + 'px';
+}
+
+function stepWbGrid(d) {
+  wbGridIdx = Math.max(0, Math.min(WB_GRID_SIZES.length - 1, wbGridIdx + d));
+  if (!wbGrid) wbGrid = true;
+  applyWbGridStyle();
+}
 
 function resizeWbCanvas() {
   const rect = wbCanvas.getBoundingClientRect();
@@ -1704,36 +1737,25 @@ function resizeWbCanvas() {
   const saved = wbCanvas.width > 0 ? wbCanvas.toDataURL() : null;
   wbCanvas.width = Math.round(rect.width);
   wbCanvas.height = Math.max(460, Math.round(rect.height));
-  drawWbBackground();
+  wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height);
   if (saved) { const img = new Image(); img.onload = () => wbCtx.drawImage(img, 0, 0); img.src = saved; }
-}
-function drawWbBackground() {
-  wbCtx.fillStyle = '#ffffff';
-  wbCtx.fillRect(0, 0, wbCanvas.width, wbCanvas.height);
-  if (wbGrid) {
-    wbCtx.save(); wbCtx.strokeStyle = '#e2e8f0'; wbCtx.lineWidth = 1;
-    for (let x = 0; x < wbCanvas.width; x += 28) { wbCtx.beginPath(); wbCtx.moveTo(x, 0); wbCtx.lineTo(x, wbCanvas.height); wbCtx.stroke(); }
-    for (let y = 0; y < wbCanvas.height; y += 28) { wbCtx.beginPath(); wbCtx.moveTo(0, y); wbCtx.lineTo(wbCanvas.width, y); wbCtx.stroke(); }
-    wbCtx.restore();
-  }
+  applyWbGridStyle();
 }
 function pushWbHistory() { if (wbHistory.length > 20) wbHistory.shift(); wbHistory.push(wbCtx.getImageData(0, 0, wbCanvas.width, wbCanvas.height)); }
 function setWbTool(t, btn) { wbTool = t; document.querySelectorAll('#tool-pen,#tool-line,#tool-dash,#tool-eraser').forEach(b => b.classList.remove('active')); if (btn) btn.classList.add('active'); }
 function setWbColor(c, btn) { wbColor = c; document.querySelectorAll('.wb-color').forEach(b => b.classList.remove('active')); if (btn) btn.classList.add('active'); if (wbTool === 'eraser') setWbTool('pen', document.getElementById('tool-pen')); }
 function toggleWbGrid() {
   wbGrid = !wbGrid;
-  document.getElementById('btn-wb-grid').classList.toggle('active', wbGrid);
-  const cur = wbCanvas.toDataURL(); drawWbBackground();
-  const img = new Image(); img.onload = () => wbCtx.drawImage(img, 0, 0); img.src = cur;
+  applyWbGridStyle();
 }
 function wbUndo() { if (wbHistory.length > 0) wbCtx.putImageData(wbHistory.pop(), 0, 0); }
-function wbClear() { pushWbHistory(); drawWbBackground(); }
+function wbClear() { pushWbHistory(); wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height); }
 function sendProblemToBoard(text) {
   openTab('tab-board', document.querySelector('.tab-btn[onclick*="tab-board"]'));
   setTimeout(() => {
-    resizeWbCanvas(); pushWbHistory(); drawWbBackground();
+    resizeWbCanvas(); pushWbHistory(); wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height);
     wbCtx.save();
-    wbCtx.fillStyle = '#f0fdfa'; wbCtx.strokeStyle = '#0f766e'; wbCtx.lineWidth = 2;
+    wbCtx.fillStyle = 'rgba(240,253,250,0.95)'; wbCtx.strokeStyle = '#0f766e'; wbCtx.lineWidth = 2;
     wbCtx.fillRect(14, 14, wbCanvas.width - 28, 72); wbCtx.strokeRect(14, 14, wbCanvas.width - 28, 72);
     wbCtx.fillStyle = '#115e59'; wbCtx.font = 'bold 16.5px Segoe UI, Arial, sans-serif';
     text.split('\n').forEach((line, i) => wbCtx.fillText(line, 26, 40 + i * 24));
@@ -1753,19 +1775,26 @@ wbCanvas.addEventListener('pointermove', e => {
   wbCtx.lineCap = 'round'; wbCtx.lineJoin = 'round';
   if (wbTool === 'line' || wbTool === 'dash') {
     wbCtx.putImageData(wbSnapshot, 0, 0); wbCtx.save();
+    wbCtx.globalCompositeOperation = 'source-over';
     wbCtx.strokeStyle = wbColor; wbCtx.lineWidth = sz;
     if (wbTool === 'dash') wbCtx.setLineDash([10, 7]);
     wbCtx.beginPath(); wbCtx.moveTo(wbStartX, wbStartY); wbCtx.lineTo(p.x, p.y); wbCtx.stroke(); wbCtx.restore();
+  } else if (wbTool === 'eraser') {
+    wbCtx.save();
+    wbCtx.globalCompositeOperation = 'destination-out';
+    wbCtx.lineWidth = sz * 5;
+    wbCtx.lineTo(p.x, p.y); wbCtx.stroke();
+    wbCtx.restore();
   } else {
-    wbCtx.strokeStyle = wbTool === 'eraser' ? '#ffffff' : wbColor;
-    wbCtx.lineWidth = wbTool === 'eraser' ? sz * 5 : sz;
+    wbCtx.globalCompositeOperation = 'source-over';
+    wbCtx.strokeStyle = wbColor; wbCtx.lineWidth = sz;
     wbCtx.lineTo(p.x, p.y); wbCtx.stroke();
   }
 });
 wbCanvas.addEventListener('pointerup', () => { wbDrawing = false; wbSnapshot = null; });
 wbCanvas.addEventListener('pointercancel', () => { wbDrawing = false; wbSnapshot = null; });
 
-window.addEventListener('DOMContentLoaded', () => { renderQuiz(); applyZoom(); });
+window.addEventListener('DOMContentLoaded', () => { renderQuiz(); applyZoom(); applyWbGridStyle(); });
 </script>
 </body>
 </html>
