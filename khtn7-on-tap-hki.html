@@ -126,7 +126,7 @@
     @page { size: A4 portrait; margin: 1.4cm 1.5cm; }
     * { font-family: 'Times New Roman', Times, serif !important; color: #000 !important; }
     body { background: #fff !important; }
-    .sticky-top, .q-actions, .btn-spot, .hint-box, .section-banner button, #tab-quiz, #tab-board, .spot-overlay { display: none !important; }
+    .sticky-top, .q-actions, .btn-spot, .hint-box, .section-banner button, #tab-quiz, #tab-board, #tab-exams, .spot-overlay { display: none !important; }
     .print-only-hdr { display: block !important; text-align: center; margin-bottom: 12px; border-bottom: 2px solid #000; padding-bottom: 6px; }
     .print-only-hdr h2 { font-size: 14.5pt; font-weight: bold; }
     .print-only-hdr p { font-size: 12pt; margin-top: 3px; }
@@ -175,6 +175,7 @@
     <button class="tab-btn active" onclick="openTab('tab-lythuyet', this)">📖 A. Lý thuyết (Câu 1 – 7)</button>
     <button class="tab-btn" onclick="openTab('tab-amthanh', this)">🔊 C. Bài tập Âm thanh (Câu 1 – 3)</button>
     <button class="tab-btn" onclick="openTab('tab-dothi', this)">📈 C. Bài tập Tốc độ &amp; Đồ thị (Câu 4 – 7)</button>
+    <button class="tab-btn" onclick="openTab('tab-exams', this)">📝 Chữa 3 Đề kiểm tra</button>
     <button class="tab-btn" onclick="openTab('tab-quiz', this)">🎯 Kiểm tra nhanh Đề cương (12 câu)</button>
     <button class="tab-btn" onclick="openTab('tab-board', this)">🎨 Bảng vẽ trình chiếu</button>
   </nav>
@@ -946,6 +947,419 @@
 </section>
 
 <!-- ========================================================================= -->
+<!-- TAB MỚI: CHỮA 3 ĐỀ KIỂM TRA (ĐỒNG BỘ 100% BẢN IN A4 CHO HS)               -->
+<!-- ========================================================================= -->
+<section id="tab-exams" class="pane">
+  <div class="section-banner">
+    <div>
+      <h2>📝 CHỮA 3 ĐỀ KIỂM TRA CUỐI HK I — VẬT LÍ KHTN 7 (ĐỒNG BỘ BẢN IN A4)</h2>
+      <p>Chọn Đề 1, Đề 2 hoặc Đề 3 để cùng chữa trực tiếp trên TV sau khi HS làm giấy: bấm chọn Trắc nghiệm / Đúng–Sai và mở lời giải + Đồ thị SVG chuẩn từng bước!</p>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-step exam-switch open" onclick="switchExam('g7-ex1', this)">📄 Đề số 1</button>
+      <button type="button" class="btn btn-step exam-switch" onclick="switchExam('g7-ex2', this)">📄 Đề số 2</button>
+      <button type="button" class="btn btn-step exam-switch" onclick="switchExam('g7-ex3', this)">📄 Đề số 3</button>
+      <button type="button" class="btn btn-ghost" onclick="toggleAllInPane('tab-exams', false); resetExamInteractive();">🔄 Ẩn hết &amp; Làm lại</button>
+    </div>
+  </div>
+
+  <!-- ======================= ĐỀ SỐ 1 ======================= -->
+  <div id="g7-ex1" class="exam-block">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <h3 style="font-size:calc(19px * var(--z, 1)); color:#115e59; font-weight:900;">ĐỀ KIỂM TRA SỐ 1 (35 PHÚT)</h3>
+      <span id="g7-ex1-score" style="background:#fff; border:2px solid #0f766e; color:#115e59; font-weight:900; padding:5px 13px; border-radius:999px;">Trắc nghiệm &amp; Đ/S: 0 / 10</span>
+    </div>
+
+    <h4 style="margin:6px 0 10px; color:#0f172a;">PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN (3,0 điểm)</h4>
+
+    <div class="ex-card"><div class="ex-title">Câu 1. Công thức tính tốc độ chuyển động của một vật là:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" onclick="examPick(this)">A. v = s &middot; t</button>
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">B. v = <span class="frac"><span class="num">s</span><span class="den">t</span></span></button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">C. v = <span class="frac"><span class="num">t</span><span class="den">s</span></span></button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">D. v = s + t</button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Công thức tốc độ: v = <span class="frac"><span class="num">s</span><span class="den">t</span></span>.</div>
+    </div>
+
+    <div class="ex-card"><div class="ex-title">Câu 2. Đổi đơn vị tốc độ: 15 m/s bằng bao nhiêu km/h?</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" onclick="examPick(this)">A. 45 km/h</button>
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">B. 54 km/h</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">C. 60 km/h</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">D. 36 km/h</button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> 15 &times; 3,6 = 54 km/h.</div>
+    </div>
+
+    <div class="ex-card"><div class="ex-title">Câu 3. Trên đồ thị quãng đường – thời gian, đoạn thẳng nằm ngang biểu thị vật đang:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" onclick="examPick(this)">A. Chuyển động rất nhanh</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">B. Chuyển động đều</button>
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">C. Đứng yên (dừng nghỉ)</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">D. Đi ngược chiều</button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Đoạn nằm ngang: thời gian tăng nhưng quãng đường không đổi &rArr; vật đứng yên.</div>
+    </div>
+
+    <div class="ex-card"><div class="ex-title">Câu 4. Sóng âm KHÔNG truyền được trong môi trường nào dưới đây?</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" onclick="examPick(this)">A. Chất rắn</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">B. Chất lỏng</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">C. Chất khí</button>
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">D. Chân không</button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Âm truyền trong rắn, lỏng, khí và không truyền được trong chân không.</div>
+    </div>
+
+    <div class="ex-card"><div class="ex-title">Câu 5. Khi nguồn âm dao động càng MẠNH (biên độ dao động càng lớn) thì âm phát ra:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">A. Càng to</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">B. Càng nhỏ</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">C. Càng cao (bổng)</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">D. Càng thấp (trầm)</button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Mẹo nhớ: BIỂN TO – CAO TẦNG (Biên độ lớn &rArr; âm to).</div>
+    </div>
+
+    <div class="ex-card"><div class="ex-title">Câu 6. Chùm sáng có các tia sáng giao nhau tại một điểm trên đường truyền gọi là:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" onclick="examPick(this)">A. Chùm sáng song song</button>
+        <button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">B. Chùm sáng hội tụ</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">C. Chùm sáng phân kì</button>
+        <button type="button" class="quiz-opt" onclick="examPick(this)">D. Tia sáng thẳng</button>
+      </div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Chùm hội tụ gồm các tia sáng giao nhau tại 1 điểm trên đường truyền.</div>
+    </div>
+
+    <h4 style="margin:16px 0 10px; color:#0f172a;">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI (2,0 điểm)</h4>
+    <div class="ex-card"><div class="ex-title">a) Trong phòng thí nghiệm, có thể đo tốc độ bằng thước và đồng hồ bấm giây, hoặc thước và cổng quang điện nối đồng hồ đo thời gian hiện số.</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">✅ ĐÚNG</button><button type="button" class="quiz-opt" onclick="examPick(this)">❌ SAI</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Chính xác theo đề cương Câu 1!</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">b) Tần số dao động là số dao động thực hiện trong 1 phút, đơn vị là Hz.</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" onclick="examPick(this)">✅ ĐÚNG</button><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">❌ SAI</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> SAI — Tần số là số dao động trong <strong>1 giây</strong> (không phải 1 phút).</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">c) Vật phản xạ âm tốt là những vật cứng, có bề mặt nhẵn như tường gạch phẳng, tấm kính, mặt đá hoa cương.</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">✅ ĐÚNG</button><button type="button" class="quiz-opt" onclick="examPick(this)">❌ SAI</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Chính xác!</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">d) Đường truyền của ánh sáng được biểu diễn bằng một đường thẳng có mũi tên chỉ chiều truyền gọi là tia sáng.</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">✅ ĐÚNG</button><button type="button" class="quiz-opt" onclick="examPick(this)">❌ SAI</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Chính xác!</div>
+    </div>
+
+    <h4 style="margin:16px 0 10px; color:#0f172a;">PHẦN III. TỰ LUẬN (5,0 điểm)</h4>
+
+    <article class="q-card" id="g7e1-tl1">
+      <div class="q-head">
+        <div><div class="q-prompt">Câu 1 (1,5 điểm). a) Giải thích sự truyền sóng âm phát ra khi gõ trống đến tai ta. b) Khi vặn dây đàn ghi ta căng nhiều hoặc căng ít thì tần số dao động và độ cao của âm thay đổi như thế nào?</div></div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('g7e1-tl1')">🔍 Phóng to</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn btn-sol" onclick="toggleBox('g7e1-tl1-s', this)">✅ Hiện lời giải Câu 1</button>
+      </div>
+      <div id="g7e1-tl1-s" class="reveal-box sol-box">
+        <ul>
+          <li><strong>a) (0,75đ):</strong> Khi ta gõ trống, <strong>mặt trống dao động</strong> làm lớp không khí tiếp xúc với nó dao động (nén, dãn). Lớp không khí dao động này lại làm cho lớp không khí kế tiếp dao động,... Cứ thế các dao động này được không khí truyền đến tai ta, làm cho <strong>màng nhĩ dao động</strong>, do đó ta nghe thấy tiếng trống.</li>
+          <li><strong>b) (0,75đ):</strong> Vặn dây đàn <strong>căng nhiều</strong> &rarr; dây dao động nhanh &rArr; <strong>tần số lớn</strong> &rArr; âm phát ra <strong>cao (bổng)</strong>. Vặn dây đàn <strong>căng ít</strong> &rarr; dây dao động chậm &rArr; <strong>tần số nhỏ</strong> &rArr; âm phát ra <strong>thấp (trầm)</strong>.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="q-card" id="g7e1-tl2">
+      <div class="q-head">
+        <div><div class="q-prompt">Câu 2 (1,5 điểm). Bảng sau mô tả chuyển động của một ô tô trong 3 giờ: a) Vẽ đồ thị quãng đường – thời gian. b) Tính tốc độ của ô tô trong cả hành trình.</div></div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('g7e1-tl2')">🔍 Phóng to</button>
+      </div>
+      <div class="tbl-wrap"><table class="std-tbl"><tr><th>Thời gian t (h)</th><td>0</td><td>1</td><td>1,5</td><td>2</td><td>3</td></tr><tr><th>Quãng đường s (km)</th><td>0</td><td>50</td><td>75</td><td>100</td><td>150</td></tr></table></div>
+      <div class="q-actions">
+        <button type="button" class="btn btn-sol" onclick="toggleBox('g7e1-tl2-s', this)">✅ Hiện lời giải &amp; Đồ thị chuẩn</button>
+        <button type="button" class="btn btn-board" onclick="sendProblemToBoard('Đề 1 – Câu 2: t (h) = 0; 1; 1,5; 2; 3 — s (km) = 0; 50; 75; 100; 150.\na) Vẽ đồ thị s – t   b) Tính tốc độ cả hành trình.')">📌 Đưa đề sang Bảng vẽ</button>
+      </div>
+      <div id="g7e1-tl2-s" class="reveal-box sol-box">
+        <div class="svg-wrap">
+          <svg viewBox="0 0 430 220" width="400">
+            <g stroke="#e2e8f0" stroke-width="1">
+              <line x1="160" y1="35" x2="160" y2="185"/><line x1="255" y1="35" x2="255" y2="185"/><line x1="350" y1="35" x2="350" y2="185"/>
+              <line x1="65" y1="135" x2="350" y2="135"/><line x1="65" y1="85" x2="350" y2="85"/><line x1="65" y1="35" x2="350" y2="35"/>
+            </g>
+            <line x1="65" y1="185" x2="395" y2="185" stroke="#0f172a" stroke-width="2.2"/><polygon points="400,185 391,180 391,190" fill="#0f172a"/><text x="385" y="206" font-size="13" font-weight="bold">t (h)</text>
+            <line x1="65" y1="185" x2="65" y2="18" stroke="#0f172a" stroke-width="2.2"/><polygon points="65,12 60,21 70,21" fill="#0f172a"/><text x="15" y="22" font-size="13" font-weight="bold">s (km)</text>
+            <g font-size="12.5" font-weight="bold" fill="#334155" text-anchor="end"><text x="57" y="189">O</text><text x="57" y="139">50</text><text x="57" y="89">100</text><text x="57" y="39">150</text></g>
+            <g font-size="12.5" font-weight="bold" fill="#334155" text-anchor="middle"><text x="160" y="203">1</text><text x="207.5" y="203">1,5</text><text x="255" y="203">2</text><text x="350" y="203">3</text></g>
+            <polyline points="65,185 160,135 207.5,110 255,85 350,35" fill="none" stroke="#0f766e" stroke-width="3.2"/>
+            <circle cx="160" cy="135" r="4" fill="#0f766e"/><circle cx="207.5" cy="110" r="4" fill="#0f766e"/><circle cx="255" cy="85" r="4" fill="#0f766e"/><circle cx="350" cy="35" r="4.5" fill="#0f766e"/>
+          </svg>
+        </div>
+        <p><strong>b) (0,5đ):</strong> Tốc độ của ô tô trong cả hành trình: <strong>v = <span class="frac"><span class="num">s</span><span class="den">t</span></span> = <span class="frac"><span class="num">150</span><span class="den">3</span></span> = 50 (km/h)</strong>.</p>
+      </div>
+    </article>
+
+    <article class="q-card" id="g7e1-tl3">
+      <div class="q-head">
+        <div><div class="q-prompt">Câu 3 (2,0 điểm). Bạn Minh đạp xe từ nhà đến trường dài 4,5 km. Ở đoạn đường đầu Minh đi 6 phút được 1,2 km, sau đó dừng mua bánh mì mất 4 phút, rồi đi tiếp 10 phút nữa thì tới trường.<br>a) Lập bảng mốc thời gian – quãng đường và vẽ đồ thị s – t. &nbsp; b) Tính tốc độ trên quãng đường đầu (km/h). &nbsp; c) Tính tốc độ từ nhà đến trường (km/h).</div></div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('g7e1-tl3')">🔍 Phóng to</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn btn-step" onclick="toggleBox('g7e1-tl3-a', this)">🅰️ Bảng &amp; Đồ thị a</button>
+        <button type="button" class="btn btn-step" onclick="toggleBox('g7e1-tl3-bc', this)">🅱️©️ Bài giải b, c</button>
+        <button type="button" class="btn btn-sol" onclick="toggleGroup(['g7e1-tl3-a','g7e1-tl3-bc'], this)">✅ Hiện đủ Câu 3</button>
+        <button type="button" class="btn btn-board" onclick="sendProblemToBoard('Đề 1 – Câu 3 (Minh): 6p đi 1,2 km | nghỉ 4p | đi tiếp 10p tới trường (tổng 4,5 km).\na) Bảng & đồ thị s–t   b) v₁ = ?   c) v cả quãng đường = ?')">📌 Đưa đề sang Bảng vẽ</button>
+      </div>
+      <div id="g7e1-tl3-a" class="reveal-box sol-box">
+        <div class="tbl-wrap"><table class="std-tbl"><tr><th>t (phút)</th><td>0</td><td>6</td><td>10 (6 + 4)</td><td>20 (10 + 10)</td></tr><tr><th>s (km)</th><td>0</td><td>1,2</td><td>1,2 (nghỉ)</td><td>4,5</td></tr></table></div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 440 225" width="410">
+            <g stroke="#e2e8f0" stroke-width="1">
+              <line x1="145" y1="35" x2="145" y2="185"/><line x1="225" y1="35" x2="225" y2="185"/><line x1="305" y1="35" x2="305" y2="185"/><line x1="385" y1="35" x2="385" y2="185"/>
+              <line x1="65" y1="135" x2="385" y2="135"/><line x1="65" y1="85" x2="385" y2="85"/><line x1="65" y1="35" x2="385" y2="35"/>
+            </g>
+            <line x1="65" y1="185" x2="415" y2="185" stroke="#0f172a" stroke-width="2.2"/><polygon points="420,185 411,180 411,190" fill="#0f172a"/><text x="385" y="208" font-size="13" font-weight="bold">t (phút)</text>
+            <line x1="65" y1="185" x2="65" y2="18" stroke="#0f172a" stroke-width="2.2"/><polygon points="65,12 60,21 70,21" fill="#0f172a"/><text x="14" y="22" font-size="13" font-weight="bold">s (km)</text>
+            <g font-size="12.5" font-weight="bold" fill="#334155" text-anchor="end"><text x="57" y="189">O</text><text x="57" y="148" fill="#1d4ed8">1,2</text><text x="57" y="139" fill="#94a3b8" font-size="11">1,5</text><text x="57" y="89">3,0</text><text x="57" y="39">4,5</text></g>
+            <g font-size="12.5" font-weight="bold" fill="#334155" text-anchor="middle"><text x="161" y="203" fill="#1d4ed8">6</text><text x="225" y="203" fill="#1d4ed8">10</text><text x="305" y="203" fill="#94a3b8">15</text><text x="385" y="203" fill="#1d4ed8">20</text></g>
+            <g stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"><line x1="65" y1="145" x2="225" y2="145"/><line x1="161" y1="145" x2="161" y2="185"/><line x1="225" y1="145" x2="225" y2="185"/><line x1="65" y1="35" x2="385" y2="35"/><line x1="385" y1="35" x2="385" y2="185"/></g>
+            <polyline points="65,185 161,145 225,145 385,35" fill="none" stroke="#1d4ed8" stroke-width="3.2"/>
+            <circle cx="161" cy="145" r="4.5" fill="#1d4ed8"/><circle cx="225" cy="145" r="4.5" fill="#1d4ed8"/><circle cx="385" cy="35" r="4.5" fill="#1d4ed8"/>
+            <text x="193" y="137" font-size="11" font-weight="bold" fill="#d97706" text-anchor="middle">Nghỉ 4p</text>
+          </svg>
+        </div>
+      </div>
+      <div id="g7e1-tl3-bc" class="reveal-box sol-box">
+        <p><strong>b) (0,5đ):</strong> Đổi t<sub>1</sub> = 6 phút = <span class="frac"><span class="num">6</span><span class="den">60</span></span> = 0,1 h &rArr; <strong>v<sub>1</sub> = <span class="frac"><span class="num">1,2</span><span class="den">0,1</span></span> = 12 (km/h)</strong>.</p>
+        <p style="margin-top:6px;"><strong>c) (0,5đ):</strong> Tổng thời gian t = 6 + 4 + 10 = 20 phút = <span class="frac"><span class="num">1</span><span class="den">3</span></span> h &rArr; <strong>v = <span class="frac"><span class="num">4,5</span><span class="den">1/3</span></span> = 13,5 (km/h)</strong>.</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- ======================= ĐỀ SỐ 2 ======================= -->
+  <div id="g7-ex2" class="exam-block" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <h3 style="font-size:calc(19px * var(--z, 1)); color:#115e59; font-weight:900;">ĐỀ KIỂM TRA SỐ 2 (35 PHÚT)</h3>
+      <span id="g7-ex2-score" style="background:#fff; border:2px solid #0f766e; color:#115e59; font-weight:900; padding:5px 13px; border-radius:999px;">Trắc nghiệm &amp; Đ/S: 0 / 10</span>
+    </div>
+
+    <h4 style="margin:6px 0 10px; color:#0f172a;">PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN (3,0 điểm)</h4>
+    <div class="ex-card"><div class="ex-title">Câu 1. Đổi đơn vị tốc độ: 72 km/h bằng bao nhiêu m/s?</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" onclick="examPick(this)">A. 10 m/s</button><button type="button" class="quiz-opt" onclick="examPick(this)">B. 15 m/s</button><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">C. 20 m/s</button><button type="button" class="quiz-opt" onclick="examPick(this)">D. 25 m/s</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> 72 : 3,6 = 20 m/s.</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">Câu 2. Ngoài thực tế giao thông, dụng cụ nào sau đây dùng để đo trực tiếp tốc độ xe?</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">A. Tốc kế trên xe hoặc camera bắn tốc độ</button><button type="button" class="quiz-opt" onclick="examPick(this)">B. Cân điện tử và thước kẻ</button><button type="button" class="quiz-opt" onclick="examPick(this)">C. Lực kế lò xo</button><button type="button" class="quiz-opt" onclick="examPick(this)">D. Bình chia độ</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Tốc kế (gắn trên xe) hoặc thiết bị (camera) bắn tốc độ.</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">Câu 3. Âm phát ra càng CAO (bổng) khi vật dao động:</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" onclick="examPick(this)">A. Càng mạnh (biên độ càng lớn)</button><button type="button" class="quiz-opt" onclick="examPick(this)">B. Càng yếu (biên độ càng nhỏ)</button><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">C. Càng nhanh (tần số càng lớn)</button><button type="button" class="quiz-opt" onclick="examPick(this)">D. Càng chậm (tần số càng nhỏ)</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Mẹo nhớ: BIỂN TO – CAO TẦNG (Dao động càng nhanh &rArr; tần số lớn &rArr; âm cao).</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">Câu 4. Nhóm vật nào dưới đây đều là vật phản xạ âm KÉM?</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" onclick="examPick(this)">A. Tường gạch phẳng, mặt gương, tấm thép</button><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">B. Rèm vải dày, miếng xốp, ghế nệm vải</button><button type="button" class="quiz-opt" onclick="examPick(this)">C. Mặt đá hoa cương, tấm kính</button><button type="button" class="quiz-opt" onclick="examPick(this)">D. Cửa gỗ nhẵn, bảng kính</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Vật mềm, xốp, bề mặt sần sùi phản xạ âm kém.</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">Câu 5. Biện pháp "trồng nhiều cây xanh quanh trường học, bệnh viện" thuộc nhóm giải pháp chống ồn nào?</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" onclick="examPick(this)">A. Hạn chế nguồn gây ra tiếng ồn</button><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">B. Phân tán tiếng ồn trên đường truyền</button><button type="button" class="quiz-opt" onclick="examPick(this)">C. Tạo ra môi trường chân không</button><button type="button" class="quiz-opt" onclick="examPick(this)">D. Tăng độ phản xạ âm</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Trồng cây xanh giúp phân tán tiếng ồn trên đường truyền.</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">Câu 6. Chùm sáng có các tia sáng loe rộng ra trên đường truyền là:</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" onclick="examPick(this)">A. Chùm song song</button><button type="button" class="quiz-opt" onclick="examPick(this)">B. Chùm hội tụ</button><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">C. Chùm phân kì</button><button type="button" class="quiz-opt" onclick="examPick(this)">D. Chùm thẳng đứng</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Chùm phân kì có các tia sáng loe rộng ra trên đường truyền.</div>
+    </div>
+
+    <h4 style="margin:16px 0 10px; color:#0f172a;">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI (2,0 điểm)</h4>
+    <div class="ex-card"><div class="ex-title">a) Khi vẽ đồ thị quãng đường – thời gian, trục nằm ngang Ot biểu diễn quãng đường, trục thẳng đứng Os biểu diễn thời gian.</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" onclick="examPick(this)">✅ ĐÚNG</button><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">❌ SAI</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> SAI — Ngược trục! Trục ngang Ot là thời gian, trục đứng Os là quãng đường.</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">b) Sóng âm là sự lan truyền dao động của nguồn âm trong môi trường rắn, lỏng, khí.</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">✅ ĐÚNG</button><button type="button" class="quiz-opt" onclick="examPick(this)">❌ SAI</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Chính xác!</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">c) Biên độ dao động là khoảng cách từ vị trí cân bằng đến vị trí xa nhất của dao động.</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">✅ ĐÚNG</button><button type="button" class="quiz-opt" onclick="examPick(this)">❌ SAI</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Chính xác!</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">d) Tiếng ồn là những âm thanh to, kéo dài có thể gây hại đến sức khỏe và hoạt động bình thường của con người.</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">✅ ĐÚNG</button><button type="button" class="quiz-opt" onclick="examPick(this)">❌ SAI</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Chính xác!</div>
+    </div>
+
+    <h4 style="margin:16px 0 10px; color:#0f172a;">PHẦN III. TỰ LUẬN (5,0 điểm)</h4>
+
+    <article class="q-card" id="g7e2-tl1">
+      <div class="q-head">
+        <div><div class="q-prompt">Câu 1 (1,5 điểm). a) Thế nào là vật phản xạ âm tốt, vật phản xạ âm kém? Cho 3 ví dụ cho mỗi loại. b) Nêu 3 nhóm giải pháp chống ô nhiễm tiếng ồn tại khu vực em sống và học tập.</div></div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('g7e2-tl1')">🔍 Phóng to</button>
+      </div>
+      <div class="q-actions"><button type="button" class="btn btn-sol" onclick="toggleBox('g7e2-tl1-s', this)">✅ Hiện lời giải Câu 1</button></div>
+      <div id="g7e2-tl1-s" class="reveal-box sol-box">
+        <ul>
+          <li><strong>a) (0,75đ):</strong> Vật phản xạ âm tốt: cứng, bề mặt nhẵn (VD: tường gạch phẳng, tấm gương/kính, mặt đá hoa cương). Vật phản xạ âm kém: mềm, xốp, bề mặt sần sùi (VD: rèm vải dày, miếng xốp, ghế nệm vải).</li>
+          <li><strong>b) (0,75đ):</strong> (1) Hạn chế nguồn gây ồn (biển "Cấm sử dụng còi", "Đi nhẹ nói khẽ"); (2) Phân tán trên đường truyền (trồng nhiều cây xanh); (3) Ngăn cản bớt sự lan truyền đến tai (hàng rào tấm cách âm, đóng cửa, treo rèm dày).</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="q-card" id="g7e2-tl2">
+      <div class="q-head">
+        <div><div class="q-prompt">Câu 2 (1,5 điểm). Một người đi xe đạp có chuyển động qua 3 giai đoạn trên đồ thị s – t: từ 0 h đến 1 h đi đều được 20 km; từ 1 h đến 1,5 h là đoạn nằm ngang ở mức 20 km; từ 1,5 h đến 2,5 h đi đều thêm 10 km đến mức 30 km.<br>a) Xác định quãng đường sau 1 h và sau 2 h. &nbsp; b) Tính tốc độ trên cả quãng đường 30 km. &nbsp; c) Xe dừng nghỉ bao lâu?</div></div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('g7e2-tl2')">🔍 Phóng to</button>
+      </div>
+      <div class="q-actions"><button type="button" class="btn btn-sol" onclick="toggleBox('g7e2-tl2-s', this)">✅ Hiện lời giải Câu 2</button></div>
+      <div id="g7e2-tl2-s" class="reveal-box sol-box">
+        <ul>
+          <li><strong>a) (0,5đ):</strong> Sau 1 h đi được <strong>20 km</strong>; sau 2 h (chính giữa 1,5 h và 2,5 h) đi được <strong>25 km</strong>.</li>
+          <li><strong>b) (0,5đ):</strong> Tốc độ trên cả quãng đường 30 km: <strong>v = <span class="frac"><span class="num">30</span><span class="den">2,5</span></span> = 12 (km/h)</strong>.</li>
+          <li><strong>c) (0,5đ):</strong> Thời gian nghỉ: <strong>t<sub>nghỉ</sub> = 1,5 &minus; 1 = 0,5 h = 30 phút</strong>.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="q-card" id="g7e2-tl3">
+      <div class="q-head">
+        <div><div class="q-prompt">Câu 3 (2,0 điểm). Một người đi xe đạp sau khi đi được 6 km với tốc độ 12 km/h thì dừng lại sửa xe trong 30 phút, sau đó đi tiếp 9 km với tốc độ 9 km/h. Tính thời gian mỗi chặng, lập bảng số liệu và tự vẽ hệ trục, đồ thị s – t.</div></div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('g7e2-tl3')">🔍 Phóng to</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn btn-sol" onclick="toggleBox('g7e2-tl3-s', this)">✅ Hiện lời giải &amp; Đồ thị chuẩn</button>
+        <button type="button" class="btn btn-board" onclick="sendProblemToBoard('Đề 2 – Câu 3: 6 km (12 km/h) | sửa xe 30p | 9 km (9 km/h).\nTính thời gian mỗi chặng, lập bảng & vẽ đồ thị s – t!')">📌 Đưa đề sang Bảng vẽ</button>
+      </div>
+      <div id="g7e2-tl3-s" class="reveal-box sol-box">
+        <p>• Chặng 1: t<sub>1</sub> = <span class="frac"><span class="num">6</span><span class="den">12</span></span> = 0,5 h = <strong>30 phút</strong>. &nbsp; • Nghỉ: 30 phút (mốc <strong>60 phút</strong>, s = 6 km). &nbsp; • Chặng 3: t<sub>3</sub> = <span class="frac"><span class="num">9</span><span class="den">9</span></span> = 1 h = <strong>60 phút</strong> (mốc <strong>120 phút</strong>, s = 15 km).</p>
+        <div class="tbl-wrap"><table class="std-tbl"><tr><th>t (phút)</th><td>0</td><td>30</td><td>60 (nghỉ)</td><td>120</td></tr><tr><th>s (km)</th><td>0</td><td>6</td><td>6</td><td>15</td></tr></table></div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 440 230" width="410">
+            <g stroke="#e2e8f0" stroke-width="1">
+              <line x1="145" y1="35" x2="145" y2="185"/><line x1="225" y1="35" x2="225" y2="185"/><line x1="305" y1="35" x2="305" y2="185"/><line x1="385" y1="35" x2="385" y2="185"/>
+              <line x1="65" y1="155" x2="385" y2="155"/><line x1="65" y1="125" x2="385" y2="125"/><line x1="65" y1="95" x2="385" y2="95"/><line x1="65" y1="65" x2="385" y2="65"/><line x1="65" y1="35" x2="385" y2="35"/>
+            </g>
+            <line x1="65" y1="185" x2="415" y2="185" stroke="#0f172a" stroke-width="2.2"/><polygon points="420,185 411,180 411,190" fill="#0f172a"/><text x="385" y="210" font-size="13" font-weight="bold">t (phút)</text>
+            <line x1="65" y1="185" x2="65" y2="18" stroke="#0f172a" stroke-width="2.2"/><polygon points="65,12 60,21 70,21" fill="#0f172a"/><text x="14" y="22" font-size="13" font-weight="bold">s (km)</text>
+            <g font-size="12.5" font-weight="bold" fill="#334155" text-anchor="end"><text x="57" y="189">O</text><text x="57" y="159">3</text><text x="57" y="129">6</text><text x="57" y="99">9</text><text x="57" y="69">12</text><text x="57" y="39">15</text></g>
+            <g font-size="12.5" font-weight="bold" fill="#334155" text-anchor="middle"><text x="145" y="203">30</text><text x="225" y="203">60</text><text x="305" y="203">90</text><text x="385" y="203">120</text></g>
+            <polyline points="65,185 145,125 225,125 385,35" fill="none" stroke="#0f766e" stroke-width="3.2"/>
+            <circle cx="145" cy="125" r="4.5" fill="#0f766e"/><circle cx="225" cy="125" r="4.5" fill="#0f766e"/><circle cx="385" cy="35" r="4.5" fill="#0f766e"/>
+            <text x="185" y="116" font-size="11.5" font-weight="bold" fill="#d97706" text-anchor="middle">Sửa xe 30p</text>
+          </svg>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- ======================= ĐỀ SỐ 3 ======================= -->
+  <div id="g7-ex3" class="exam-block" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <h3 style="font-size:calc(19px * var(--z, 1)); color:#115e59; font-weight:900;">ĐỀ KIỂM TRA SỐ 3 (35 PHÚT)</h3>
+      <span id="g7-ex3-score" style="background:#fff; border:2px solid #0f766e; color:#115e59; font-weight:900; padding:5px 13px; border-radius:999px;">Trắc nghiệm &amp; Đ/S: 0 / 10</span>
+    </div>
+
+    <h4 style="margin:6px 0 10px; color:#0f172a;">PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN (3,0 điểm)</h4>
+    <div class="ex-card"><div class="ex-title">Câu 1. Biết tốc độ v và quãng đường s, công thức tính thời gian t là:</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" onclick="examPick(this)">A. t = s &middot; v</button><button type="button" class="quiz-opt" onclick="examPick(this)">B. t = <span class="frac"><span class="num">v</span><span class="den">s</span></span></button><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">C. t = <span class="frac"><span class="num">s</span><span class="den">v</span></span></button><button type="button" class="quiz-opt" onclick="examPick(this)">D. t = s &minus; v</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> t = <span class="frac"><span class="num">s</span><span class="den">v</span></span>.</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">Câu 2. Thời gian 40 phút đổi ra đơn vị giờ (h) bằng:</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" onclick="examPick(this)">A. 0,4 h</button><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">B. <span class="frac"><span class="num">2</span><span class="den">3</span></span> h</button><button type="button" class="quiz-opt" onclick="examPick(this)">C. 0,40 h</button><button type="button" class="quiz-opt" onclick="examPick(this)">D. <span class="frac"><span class="num">3</span><span class="den">2</span></span> h</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> 40 : 60 = <span class="frac"><span class="num">2</span><span class="den">3</span></span> h (không được viết 0,4 h!).</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">Câu 3. Khi ta thổi sáo, bộ phận nào dao động phát ra âm thanh?</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" onclick="examPick(this)">A. Thân ống sáo</button><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">B. Cột không khí bên trong ống sáo</button><button type="button" class="quiz-opt" onclick="examPick(this)">C. Ngón tay người thổi</button><button type="button" class="quiz-opt" onclick="examPick(this)">D. Dây sáo</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Cột không khí trong ống sáo dao động phát ra âm.</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">Câu 4. Khi vặn cho dây đàn ghi ta căng ÍT (chùng hơn) rồi gảy thì âm phát ra:</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" onclick="examPick(this)">A. Tần số lớn, âm cao (bổng)</button><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">B. Tần số nhỏ, âm thấp (trầm)</button><button type="button" class="quiz-opt" onclick="examPick(this)">C. Tần số không đổi</button><button type="button" class="quiz-opt" onclick="examPick(this)">D. Không phát ra âm</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Dây căng ít &rarr; dao động chậm &rArr; tần số nhỏ &rArr; âm thấp (trầm).</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">Câu 5. Âm phản xạ là:</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" onclick="examPick(this)">A. Âm truyền đi trong chân không</button><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">B. Âm được dội lại khi gặp một mặt chắn</button><button type="button" class="quiz-opt" onclick="examPick(this)">C. Âm có tần số rất nhỏ</button><button type="button" class="quiz-opt" onclick="examPick(this)">D. Âm đi xuyên qua tường</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Chính xác theo đề cương Câu 5!</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">Câu 6. Chùm sáng có các tia sáng KHÔNG giao nhau trên đường truyền gọi là:</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">A. Chùm song song</button><button type="button" class="quiz-opt" onclick="examPick(this)">B. Chùm hội tụ</button><button type="button" class="quiz-opt" onclick="examPick(this)">C. Chùm phân kì</button><button type="button" class="quiz-opt" onclick="examPick(this)">D. Tia phản xạ</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Chùm song song gồm các tia sáng không giao nhau trên đường truyền.</div>
+    </div>
+
+    <h4 style="margin:16px 0 10px; color:#0f172a;">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI (2,0 điểm)</h4>
+    <div class="ex-card"><div class="ex-title">a) Quy đổi tốc độ: muốn đổi từ m/s sang km/h ta nhân với 3,6; đổi từ km/h sang m/s ta chia cho 3,6.</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">✅ ĐÚNG</button><button type="button" class="quiz-opt" onclick="examPick(this)">❌ SAI</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Chính xác!</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">b) Đóng cửa kính, treo rèm vải dày, xây hàng rào bằng tấm cách âm là biện pháp ngăn cản bớt sự lan truyền của tiếng ồn đến tai.</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">✅ ĐÚNG</button><button type="button" class="quiz-opt" onclick="examPick(this)">❌ SAI</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Chính xác!</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">c) Vật dao động càng chậm thì tần số càng nhỏ và âm phát ra càng cao (bổng).</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" onclick="examPick(this)">✅ ĐÚNG</button><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">❌ SAI</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> SAI — Tần số nhỏ thì âm phát ra càng THẤP (trầm).</div>
+    </div>
+    <div class="ex-card"><div class="ex-title">d) Trên đồ thị s – t, để tìm quãng đường s khi biết thời gian t, ta gióng thẳng đứng từ t lên đồ thị rồi gióng ngang sang trục Os.</div>
+      <div class="quiz-opts"><button type="button" class="quiz-opt" data-ok="1" onclick="examPick(this)">✅ ĐÚNG</button><button type="button" class="quiz-opt" onclick="examPick(this)">❌ SAI</button></div>
+      <div class="quiz-exp-box"><strong class="exp-verdict"></strong> Chính xác!</div>
+    </div>
+
+    <h4 style="margin:16px 0 10px; color:#0f172a;">PHẦN III. TỰ LUẬN (5,0 điểm)</h4>
+
+    <article class="q-card" id="g7e3-tl1">
+      <div class="q-head">
+        <div><div class="q-prompt">Câu 1 (1,5 điểm). a) Giải thích sự truyền sóng âm phát ra khi thổi sáo đến tai ta. b) Nêu cách biểu diễn tia sáng và đặc điểm của 3 loại chùm sáng.</div></div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('g7e3-tl1')">🔍 Phóng to</button>
+      </div>
+      <div class="q-actions"><button type="button" class="btn btn-sol" onclick="toggleBox('g7e3-tl1-s', this)">✅ Hiện lời giải Câu 1</button></div>
+      <div id="g7e3-tl1-s" class="reveal-box sol-box">
+        <ul>
+          <li><strong>a) (0,75đ):</strong> Khi ta thổi sáo, <strong>cột không khí trong ống sáo dao động</strong> làm lớp không khí tiếp xúc với nó dao động (nén, dãn), truyền tiếp cho các lớp không khí kế tiếp đến tai làm màng nhĩ dao động, do đó ta nghe thấy tiếng sáo.</li>
+          <li><strong>b) (0,75đ):</strong> Tia sáng biểu diễn bằng đường thẳng có mũi tên chỉ chiều truyền. 3 loại chùm sáng: <strong>song song</strong> (không giao nhau), <strong>hội tụ</strong> (giao nhau tại 1 điểm), <strong>phân kì</strong> (loe rộng ra trên đường truyền).</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="q-card" id="g7e3-tl2">
+      <div class="q-head">
+        <div><div class="q-prompt">Câu 2 (1,5 điểm). Bạn Lan đi bộ từ nhà đến thư viện dài 2 km. Đoạn đường đầu Lan đi 10 phút được 0,8 km, dừng nghỉ 5 phút rồi đi tiếp 15 phút nữa tới thư viện.<br>a) Lập bảng mốc thời gian – quãng đường. &nbsp; b) Tính tốc độ trên đoạn đầu (km/h). &nbsp; c) Tính tốc độ từ nhà đến thư viện (km/h).</div></div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('g7e3-tl2')">🔍 Phóng to</button>
+      </div>
+      <div class="q-actions"><button type="button" class="btn btn-sol" onclick="toggleBox('g7e3-tl2-s', this)">✅ Hiện lời giải Câu 2</button></div>
+      <div id="g7e3-tl2-s" class="reveal-box sol-box">
+        <div class="tbl-wrap"><table class="std-tbl"><tr><th>t (phút)</th><td>0</td><td>10</td><td>15 (nghỉ)</td><td>30</td></tr><tr><th>s (km)</th><td>0</td><td>0,8</td><td>0,8</td><td>2</td></tr></table></div>
+        <p><strong>b) (0,5đ):</strong> Đổi t<sub>1</sub> = 10 phút = <span class="frac"><span class="num">1</span><span class="den">6</span></span> h &rArr; <strong>v<sub>1</sub> = <span class="frac"><span class="num">0,8</span><span class="den">1/6</span></span> = 4,8 (km/h)</strong>.</p>
+        <p style="margin-top:6px;"><strong>c) (0,5đ):</strong> Tổng thời gian t = 10 + 5 + 15 = 30 phút = 0,5 h &rArr; <strong>v = <span class="frac"><span class="num">2</span><span class="den">0,5</span></span> = 4 (km/h)</strong>.</p>
+      </div>
+    </article>
+
+    <article class="q-card" id="g7e3-tl3">
+      <div class="q-head">
+        <div><div class="q-prompt">Câu 3 (2,0 điểm). Một người đi xe máy đi được 20 km với tốc độ 40 km/h thì dừng lại đổ xăng và nghỉ trong 15 phút, sau đó đi tiếp 15 km với tốc độ 30 km/h. Tính thời gian mỗi chặng, lập bảng tọa độ và tự vẽ hệ trục, đồ thị s – t.</div></div>
+        <button type="button" class="btn btn-spot" onclick="openSpotlight('g7e3-tl3')">🔍 Phóng to</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn btn-sol" onclick="toggleBox('g7e3-tl3-s', this)">✅ Hiện lời giải &amp; Đồ thị chuẩn</button>
+        <button type="button" class="btn btn-board" onclick="sendProblemToBoard('Đề 3 – Câu 3: 20 km (40 km/h) | đổ xăng 15p | 15 km (30 km/h).\nTính thời gian mỗi chặng, lập bảng & vẽ đồ thị s – t!')">📌 Đưa đề sang Bảng vẽ</button>
+      </div>
+      <div id="g7e3-tl3-s" class="reveal-box sol-box">
+        <p>• Chặng 1: t<sub>1</sub> = <span class="frac"><span class="num">20</span><span class="den">40</span></span> = 0,5 h = <strong>30 phút</strong>. &nbsp; • Nghỉ: 15 phút (mốc <strong>45 phút</strong>, s = 20 km). &nbsp; • Chặng 3: t<sub>3</sub> = <span class="frac"><span class="num">15</span><span class="den">30</span></span> = 0,5 h = <strong>30 phút</strong> (mốc <strong>75 phút</strong>, s = 35 km).</p>
+        <div class="tbl-wrap"><table class="std-tbl"><tr><th>t (phút)</th><td>0</td><td>30</td><td>45 (nghỉ)</td><td>75</td></tr><tr><th>s (km)</th><td>0</td><td>20</td><td>20</td><td>35</td></tr></table></div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 450 245" width="420">
+            <g stroke="#e2e8f0" stroke-width="1">
+              <line x1="129" y1="25" x2="129" y2="200"/><line x1="193" y1="25" x2="193" y2="200"/><line x1="257" y1="25" x2="257" y2="200"/><line x1="321" y1="25" x2="321" y2="200"/><line x1="385" y1="25" x2="385" y2="200"/>
+              <line x1="65" y1="175" x2="385" y2="175"/><line x1="65" y1="150" x2="385" y2="150"/><line x1="65" y1="125" x2="385" y2="125"/><line x1="65" y1="100" x2="385" y2="100"/><line x1="65" y1="75" x2="385" y2="75"/><line x1="65" y1="50" x2="385" y2="50"/><line x1="65" y1="25" x2="385" y2="25"/>
+            </g>
+            <line x1="65" y1="200" x2="418" y2="200" stroke="#0f172a" stroke-width="2.2"/><polygon points="423,200 414,195 414,205" fill="#0f172a"/><text x="388" y="224" font-size="13" font-weight="bold">t (phút)</text>
+            <line x1="65" y1="200" x2="65" y2="14" stroke="#0f172a" stroke-width="2.2"/><polygon points="65,8 60,17 70,17" fill="#0f172a"/><text x="14" y="18" font-size="13" font-weight="bold">s (km)</text>
+            <g font-size="12" font-weight="bold" fill="#334155" text-anchor="end"><text x="57" y="204">O</text><text x="57" y="179">5</text><text x="57" y="154">10</text><text x="57" y="129">15</text><text x="57" y="104">20</text><text x="57" y="79">25</text><text x="57" y="54">30</text><text x="57" y="29">35</text></g>
+            <g font-size="12" font-weight="bold" fill="#334155" text-anchor="middle"><text x="129" y="218">15</text><text x="193" y="218">30</text><text x="257" y="218">45</text><text x="321" y="218">60</text><text x="385" y="218">75</text></g>
+            <polyline points="65,200 193,100 257,100 385,25" fill="none" stroke="#1d4ed8" stroke-width="3.2"/>
+            <circle cx="193" cy="100" r="4.5" fill="#1d4ed8"/><circle cx="257" cy="100" r="4.5" fill="#1d4ed8"/><circle cx="385" cy="25" r="4.5" fill="#1d4ed8"/>
+            <text x="225" y="92" font-size="11" font-weight="bold" fill="#d97706" text-anchor="middle">Nghỉ 15p</text>
+          </svg>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ========================================================================= -->
 <!-- TAB 4: KIỂM TRA NHANH 12 CÂU BÁM SÁT ĐỀ CƯƠNG KHTN 7                      -->
 <!-- ========================================================================= -->
 <section id="tab-quiz" class="pane">
@@ -1057,8 +1471,53 @@ function toggleAllInPane(paneId, show) {
 function hideAllAnswers() {
   document.querySelectorAll('.reveal-box').forEach(b => b.classList.remove('show'));
   document.querySelectorAll('.btn-sol, .btn-step, .btn-hint').forEach(b => b.classList.remove('open'));
+  resetExamInteractive();
   resetQuiz();
   if (currentSpotCardId) syncSpotlightContent();
+}
+
+function examPick(btn) {
+  const group = btn.closest('.quiz-opts');
+  if (!group || group.dataset.done === '1') return;
+  group.dataset.done = '1';
+  const ok = btn.dataset.ok === '1';
+  btn.classList.add(ok ? 'correct' : 'wrong');
+  group.querySelectorAll('.quiz-opt').forEach(b => { if (b.dataset.ok === '1') b.classList.add('correct'); });
+  const exp = group.parentElement.querySelector('.quiz-exp-box');
+  if (exp) {
+    exp.querySelector('.exp-verdict').innerText = ok ? '✅ Chính xác!' : '❌ Chưa đúng!';
+    exp.classList.add('show');
+  }
+  updateExamScores();
+  if (currentSpotCardId) syncSpotlightContent();
+}
+
+function updateExamScores() {
+  ['g7-ex1', 'g7-ex2', 'g7-ex3'].forEach(id => {
+    const box = document.getElementById(id);
+    const pill = document.getElementById(id + '-score');
+    if (!box || !pill) return;
+    const total = box.querySelectorAll('.quiz-opts').length;
+    let score = 0;
+    box.querySelectorAll('.quiz-opts[data-done="1"]').forEach(g => { if (!g.querySelector('.quiz-opt.wrong')) score++; });
+    pill.innerText = `Trắc nghiệm & Đ/S: ${score} / ${total}`;
+  });
+}
+
+function resetExamInteractive() {
+  document.querySelectorAll('#tab-exams .quiz-opts').forEach(g => {
+    g.dataset.done = '0';
+    g.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+  });
+  document.querySelectorAll('#tab-exams .quiz-exp-box').forEach(e => e.classList.remove('show'));
+  updateExamScores();
+}
+
+function switchExam(id, btn) {
+  document.querySelectorAll('.exam-block').forEach(b => b.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+  document.querySelectorAll('.exam-switch').forEach(b => b.classList.remove('open'));
+  if (btn) btn.classList.add('open');
 }
 
 function exportWordHandout() {
@@ -1270,7 +1729,7 @@ function toggleWbGrid() {
 function wbUndo() { if (wbHistory.length > 0) wbCtx.putImageData(wbHistory.pop(), 0, 0); }
 function wbClear() { pushWbHistory(); drawWbBackground(); }
 function sendProblemToBoard(text) {
-  openTab('tab-board', document.querySelectorAll('.tab-btn')[4]);
+  openTab('tab-board', document.querySelector('.tab-btn[onclick*="tab-board"]'));
   setTimeout(() => {
     resizeWbCanvas(); pushWbHistory(); drawWbBackground();
     wbCtx.save();
