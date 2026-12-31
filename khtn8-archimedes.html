@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHTN 8 — Bài 17: Lực Đẩy Archimedes (Bám sát SGK Hiện Hành)</title>
+<style>
+  :root {
+    --primary: #0f4c81;
+    --primary-light: #0284c7;
+    --secondary: #7c3aed;
+    --accent: #f59e0b;
+    --success: #059669;
+    --danger: #dc2626;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --z: 1;
+    --spot-z: 1.32;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
+  body { background: #f1f5f9; color: var(--text); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; line-height: 1.6; }
+  sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+  sup { top: -0.45em; }
+  sub { bottom: -0.26em; }
+
+  /* PHÂN SỐ DỌC */
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.15; font-weight: 700; }
+  .frac .num { border-bottom: 1.8px solid currentColor; padding: 0 5px 1px; text-align: center; }
+  .frac .den { padding: 1px 5px 0; text-align: center; }
+
+  /* STICKY TOP HEADER & TABS */
+  .sticky-top-shell { position: sticky; top: 0; z-index: 900; background: #fff; box-shadow: 0 4px 16px rgba(15,23,42,0.1); }
+  header { background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 60%, #0ea5e9 100%); color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .logo-title h1 { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .logo-title p { font-size: 12.5px; opacity: 0.94; margin-top: 2px; }
+
+  .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .zoom-bar { display: inline-flex; align-items: center; gap: 6px; background: rgba(15,23,42,0.32); border: 1.5px solid rgba(255,255,255,0.35); padding: 5px 10px; border-radius: 999px; }
+  .zoom-label { font-size: 12.5px; font-weight: 700; color: #e0f2fe; white-space: nowrap; }
+  .zoom-btn { background: #fff; color: #0c4a6e; border: none; border-radius: 8px; padding: 5px 11px; font-size: 13.5px; font-weight: 900; cursor: pointer; touch-action: manipulation; }
+  .zoom-btn:active { transform: scale(0.95); }
+  .zoom-val { background: transparent; color: #fde047; border: 1px dashed rgba(253,224,71,0.6); border-radius: 8px; padding: 4px 9px; font-size: 13px; font-weight: 800; cursor: pointer; min-width: 52px; text-align: center; }
+  .btn-wb-open { background: #fde047; color: #0f172a; border: none; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 800; cursor: pointer; }
+
+  nav.tab-bar { background: #fff; border-bottom: 2px solid var(--border); display: flex; overflow-x: auto; padding: 0 14px; }
+  .nav-tab { padding: 12px 15px; font-size: 14px; font-weight: 700; color: var(--muted); border: none; background: transparent; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
+  .nav-tab:hover { color: var(--primary); background: #f8fafc; }
+  .nav-tab.active { color: var(--primary); border-bottom-color: var(--primary); background: #f0f9ff; }
+
+  main { flex: 1; max-width: min(100%, calc(1220px * var(--z, 1))); width: 100%; margin: 0 auto; padding: 22px 18px 80px; }
+  .section-view { display: none; animation: fadeIn 0.25s ease; }
+  .section-view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card { background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); border: 1px solid var(--border); margin-bottom: 22px; overflow-wrap: break-word; }
+  .section-header { margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+  .section-header h2 { font-size: calc(22px * var(--z, 1)); font-weight: 800; color: #0c4a6e; display: flex; align-items: center; gap: 8px; line-height: 1.35; }
+  .section-header p { font-size: calc(14.5px * var(--z, 1)); color: var(--muted); margin-top: 4px; }
+  .sub-title { font-size: calc(18px * var(--z, 1)); color: #0c4a6e; font-weight: 800; margin: 14px 0 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  p, li { font-size: calc(15.5px * var(--z, 1)); }
+
+  /* SPOTLIGHT BUTTON & MODAL */
+  .btn-spotlight { background: #eef2ff; color: #3730a3; border: 1.5px solid #c7d2fe; padding: 5px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; touch-action: manipulation; }
+  .btn-spotlight:hover { background: #e0e7ff; }
+  .block-top-actions { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+
+  #spotlight-modal { display: none; position: fixed; inset: 0; z-index: 9600; background: rgba(15,23,42,0.84); backdrop-filter: blur(4px); padding: 14px; align-items: center; justify-content: center; }
+  #spotlight-modal.open { display: flex; }
+  .spotlight-sheet { background: #fff; width: 96vw; max-width: 1360px; max-height: 93vh; border-radius: 22px; box-shadow: 0 25px 60px rgba(0,0,0,0.45); display: flex; flex-direction: column; overflow: hidden; border: 2px solid #7dd3fc; }
+  .spotlight-bar { background: linear-gradient(135deg, #0c4a6e, #0284c7); color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .spotlight-bar-title { font-size: 15.5px; font-weight: 800; }
+  .spotlight-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .spot-btn { background: rgba(255,255,255,0.18); color: #fff; border: 1.5px solid rgba(255,255,255,0.4); padding: 6px 13px; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+  .spot-btn.primary { background: #fde047; color: #0f172a; border-color: #facc15; }
+  .spot-btn.close { background: #ef4444; color: #fff; border-color: #f87171; }
+  .spotlight-body { padding: 26px 28px; overflow-y: auto; flex: 1; --z: var(--spot-z, 1.32); }
+
+  /* BOXES */
+  .theory-box { background: #f0f9ff; border: 2px solid #7dd3fc; border-radius: 16px; padding: 18px 20px; margin: 14px 0; }
+  .theory-box h3 { font-size: calc(17.5px * var(--z, 1)); color: #0369a1; font-weight: 800; margin-bottom: 10px; }
+  .theory-box ul { padding-left: 22px; }
+  .theory-box li { margin-bottom: 7px; }
+
+  .formula-hero { background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%); color: #fff; border-radius: 18px; padding: 20px 24px; margin: 16px 0; text-align: center; }
+  .formula-hero .big-eq { font-size: calc(32px * var(--z, 1)); font-weight: 900; letter-spacing: 0.5px; color: #fde047; margin: 8px 0; }
+  .formula-hero .sub-eq { font-size: calc(15px * var(--z, 1)); color: #e0f2fe; margin-top: 6px; }
+  .formula-tags { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+  .formula-tag { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35); border-radius: 12px; padding: 8px 14px; font-size: calc(14.5px * var(--z, 1)); font-weight: 700; }
+
+  .golden-box { background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%); border: 2px solid #f59e0b; border-radius: 16px; padding: 18px 20px; margin: 16px 0; }
+  .golden-box h3, .golden-box h4 { font-size: calc(17px * var(--z, 1)); color: #92400e; font-weight: 800; margin-bottom: 10px; }
+
+  .danger-box { background: #fef2f2; border: 2px solid #fca5a5; border-radius: 16px; padding: 16px 20px; margin: 14px 0; }
+  .danger-box h4 { font-size: calc(16.5px * var(--z, 1)); color: #991b1b; font-weight: 800; margin-bottom: 8px; }
+
+  /* COMPARE TABLE P = d.V vs F_A = d.V */
+  .compare-wrap { overflow-x: auto; margin: 14px 0; }
+  table.cmp-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; border: 2px solid #cbd5e1; }
+  table.cmp-table th, table.cmp-table td { border: 1.5px solid #cbd5e1; padding: 12px 14px; font-size: calc(15px * var(--z, 1)); vertical-align: top; }
+  table.cmp-table thead th { font-weight: 800; text-align: center; }
+  table.cmp-table th.col-crit { background: #f1f5f9; color: #334155; width: 20%; }
+  table.cmp-table th.col-p { background: #fef3c7; color: #92400e; width: 40%; }
+  table.cmp-table th.col-fa { background: #dbeafe; color: #1e40af; width: 40%; }
+  .hl-p { background: #fef9c3; color: #854d0e; font-weight: 800; padding: 1px 6px; border-radius: 6px; }
+  .hl-fa { background: #dbeafe; color: #1e40af; font-weight: 800; padding: 1px 6px; border-radius: 6px; }
+  .hl-same { background: #dcfce7; color: #166534; font-weight: 800; padding: 1px 6px; border-radius: 6px; }
+  .hl-diff { background: #fee2e2; color: #991b1b; font-weight: 800; padding: 1px 6px; border-radius: 6px; }
+
+  /* INTERACTIVE SIMULATIONS */
+  .sim-panel { background: #f8fafc; border: 2px solid #bae6fd; border-radius: 18px; padding: 18px; margin: 16px 0; }
+  .sim-grid { display: grid; grid-template-columns: minmax(260px, 1.05fr) minmax(260px, 1fr); gap: 18px; align-items: center; }
+  @media (max-width: 780px) { .sim-grid { grid-template-columns: 1fr; } }
+  .sim-canvas-wrap { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px; display: flex; justify-content: center; }
+  .sim-controls { display: flex; flex-direction: column; gap: 12px; }
+  .sim-control-row label { display: block; font-size: calc(14.5px * var(--z, 1)); font-weight: 800; color: #0c4a6e; margin-bottom: 5px; }
+  .sim-control-row input[type=range] { width: 100%; accent-color: #0284c7; height: 8px; }
+  .sim-control-row select { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #94a3b8; font-size: calc(14.5px * var(--z, 1)); font-weight: 700; background: #fff; }
+  .sim-readout { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; font-size: calc(14.5px * var(--z, 1)); }
+  .sim-readout .r-line { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #e2e8f0; gap: 8px; }
+  .sim-readout .r-line:last-child { border-bottom: none; }
+  .sim-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-weight: 800; font-size: calc(13.5px * var(--z, 1)); margin-top: 6px; }
+  .badge-sink { background: #fee2e2; color: #b91c1c; }
+  .badge-float { background: #dcfce7; color: #15803d; }
+  .badge-hover { background: #fef3c7; color: #92400e; }
+
+  /* REVEAL / EXERCISE CARDS */
+  .ex-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; }
+  .ex-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .ex-tag { background: #e0f2fe; color: #0369a1; font-size: calc(13px * var(--z, 1)); font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+  .ex-prompt { font-size: calc(16px * var(--z, 1)); font-weight: 700; color: #0f172a; margin-bottom: 12px; line-height: 1.6; }
+  .btn-reveal { background: #0284c7; color: #fff; border: none; padding: 8px 15px; border-radius: 10px; font-size: calc(14px * var(--z, 1)); font-weight: 700; cursor: pointer; margin-right: 8px; margin-bottom: 6px; touch-action: manipulation; }
+  .btn-reveal.alt { background: #7c3aed; }
+  .btn-reveal:hover { opacity: 0.92; }
+  .answer-box { display: none; background: #f8fafc; border-left: 4px solid #0284c7; border-radius: 10px; padding: 14px 16px; margin-top: 10px; font-size: calc(15px * var(--z, 1)); line-height: 1.7; }
+  .answer-box.show { display: block; }
+  .answer-box.hint { border-left-color: #7c3aed; background: #faf5ff; }
+
+  /* TRAP CHECKER (BẪY HAY NHẦM) */
+  .trap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; margin-top: 12px; }
+  .trap-card { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; }
+  .trap-q { font-size: calc(15px * var(--z, 1)); font-weight: 700; color: #0f172a; margin-bottom: 10px; }
+  .trap-opts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .trap-btn { flex: 1; min-width: 110px; padding: 8px 10px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #f8fafc; font-size: calc(14px * var(--z, 1)); font-weight: 700; cursor: pointer; }
+  .trap-btn.ok { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .trap-btn.bad { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  .trap-fb { margin-top: 8px; font-size: calc(14px * var(--z, 1)); font-weight: 600; display: none; }
+  .trap-fb.show { display: block; }
+
+  /* QUIZ */
+  .quiz-item { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 16px 18px; margin-bottom: 14px; }
+  .quiz-q { font-size: calc(16px * var(--z, 1)); font-weight: 800; color: #0f172a; margin-bottom: 10px; line-height: 1.55; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 8px; }
+  .quiz-opt { text-align: left; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #f8fafc; font-size: calc(15px * var(--z, 1)); font-weight: 600; cursor: pointer; transition: 0.15s; color: #1e293b; }
+  .quiz-opt:hover { border-color: #0284c7; background: #f0f9ff; }
+  .quiz-opt.selected { border-color: #0284c7; background: #e0f2fe; font-weight: 800; }
+  .quiz-opt.correct { border-color: #16a34a; background: #dcfce7; color: #166534; font-weight: 800; }
+  .quiz-opt.wrong { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+  .quiz-explain { display: none; margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: #f0fdf4; border-left: 4px solid #16a34a; font-size: calc(14.5px * var(--z, 1)); }
+  .quiz-explain.show { display: block; }
+
+  /* WHITEBOARD MODAL (2-LAYER GRID + LIVE GRID ZOOM) */
+  #wb-modal { display: none; position: fixed; inset: 0; z-index: 9500; background: rgba(15,23,42,0.88); flex-direction: column; }
+  #wb-modal.open { display: flex; }
+  .wb-toolbar { background: #0f172a; color: #fff; padding: 8px 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .wb-btn { background: #1e293b; color: #fff; border: 1px solid #475569; padding: 6px 11px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .wb-btn.active { background: #0284c7; border-color: #38bdf8; }
+  .wb-btn.danger { background: #dc2626; border-color: #f87171; }
+  .wb-grid-zoom { display: inline-flex; align-items: center; gap: 4px; background: #1e293b; border: 1px solid #475569; border-radius: 8px; padding: 3px 6px; font-size: 12.5px; font-weight: 700; }
+  .wb-grid-zoom button { background: #334155; color: #fff; border: none; border-radius: 6px; width: 26px; height: 24px; font-weight: 900; cursor: pointer; }
+  .wb-stage { flex: 1; position: relative; overflow: hidden; background: #ffffff; }
+  #wb-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; background-color: #ffffff; --wb-grid: 28px; }
+  #wb-canvas.grid-on {
+    background-image:
+      linear-gradient(to right, rgba(148,163,184,0.38) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148,163,184,0.38) 1px, transparent 1px);
+    background-size: var(--wb-grid) var(--wb-grid);
+  }
+</style>
+</head>
+<body>
+
+<div class="sticky-top-shell">
+  <header>
+    <div class="logo-title">
+      <h1>⚓ KHTN 8 — Bài 17: Lực Đẩy Archimedes</h1>
+      <p>Bám sát SGK KHTN 8 (Kết nối tri thức) • Có bảng đối chiếu P = d·V &amp; F<sub>A</sub> = d·V + Mô phỏng trực quan</p>
+    </div>
+    <div class="header-right">
+      <div class="zoom-bar" title="Phóng to / Thu nhỏ chữ chuẩn cho máy tính bảng">
+        <span class="zoom-label">Cỡ chữ:</span>
+        <button class="zoom-btn" onclick="stepZoom(-0.12)">A−</button>
+        <button class="zoom-val" id="zoom-val" onclick="resetZoom()">100%</button>
+        <button class="zoom-btn" onclick="stepZoom(0.12)">A+</button>
+      </div>
+      <button class="btn-wb-open" onclick="openWb()">✏️ Bảng vẽ</button>
+    </div>
+  </header>
+
+  <nav class="tab-bar">
+    <button class="nav-tab active" onclick="switchTab('tab1', this)">1. Khái niệm &amp; Thí nghiệm</button>
+    <button class="nav-tab" onclick="switchTab('tab2', this)">2. Công thức &amp; So sánh P vs F<sub>A</sub> ⭐</button>
+    <button class="nav-tab" onclick="switchTab('tab3', this)">3. Vật nổi – Vật chìm</button>
+    <button class="nav-tab" onclick="switchTab('tab4', this)">4. Bài tập Phân dạng</button>
+    <button class="nav-tab" onclick="switchTab('tab5', this)">5. Trắc nghiệm Củng cố</button>
+  </nav>
+</div>
+
+<main>
+  <!-- ==================== TAB 1: KHÁI NIỆM & THÍ NGHIỆM ==================== -->
+  <section id="tab1" class="section-view active">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2>🌊 I. Lực Đẩy Tác Dụng Lên Vật Đặt Trong Chất Lỏng</h2>
+          <p>Khám phá hiện tượng thực tế và thí nghiệm đo lực đẩy Archimedes bằng lực kế</p>
+        </div>
+        <button class="btn-spotlight" onclick="openSpotlight(this.closest('.card'), 'Khái niệm Lực đẩy Archimedes')">🔍 Chiếu lớn</button>
+      </div>
+
+      <div class="golden-box">
+        <h4>💡 Tình huống khởi động (Hỏi nhanh học sinh)</h4>
+        <p>1. Khi ta nhấn một quả bóng bàn (hoặc miếng xốp) chìm xuống nước rồi buông tay ra, hiện tượng gì xảy ra? Vì sao?</p>
+        <p style="margin-top:6px;">2. Khi kéo một gàu nước từ dưới giếng lên, ta thấy lúc gàu nước còn ngập trong nước <strong>nhẹ hơn</strong> hay <strong>nặng hơn</strong> khi đã kéo lên khỏi mặt nước?</p>
+        <div style="margin-top:10px;">
+          <button class="btn-reveal" onclick="toggleAns('ans-khoidong', this)">👁 Hiện giải thích</button>
+        </div>
+        <div id="ans-khoidong" class="answer-box">
+          <p>• Quả bóng bàn bị <strong>đẩy bật nổi lên mặt nước</strong> vì nước tác dụng lên quả bóng một lực đẩy hướng từ dưới lên.</p>
+          <p>• Gàu nước còn ngập trong nước thấy <strong>nhẹ hơn</strong> vì ngoài lực kéo của tay, nước cũng đỡ phụ một lực đẩy hướng từ dưới lên trên.</p>
+        </div>
+      </div>
+
+      <div class="sub-title">🔬 Mô phỏng Thí nghiệm SGK: Nhúng quả nặng treo trên lực kế vào nước</div>
+      <div class="sim-panel">
+        <div class="sim-grid">
+          <div class="sim-canvas-wrap">
+            <canvas id="expCanvas" width="380" height="330" style="max-width:100%;height:auto;"></canvas>
+          </div>
+          <div class="sim-controls">
+            <div class="sim-control-row">
+              <label>Kéo thanh trượt để hạ vật chìm dần vào nước: <span id="depth-pct-lbl" style="color:#0284c7;">0%</span></label>
+              <input type="range" id="depthSlider" min="0" max="100" value="0" oninput="renderExpSim()">
+            </div>
+            <div class="sim-control-row">
+              <label>Chọn chất lỏng trong bình:</label>
+              <select id="expLiquid" onchange="renderExpSim()">
+                <option value="10000">Nước tinh khiết (d = 10 000 N/m³)</option>
+                <option value="8000">Dầu hỏa (d = 8 000 N/m³)</option>
+                <option value="10300">Nước biển (d = 10 300 N/m³)</option>
+              </select>
+            </div>
+            <div class="sim-readout">
+              <div class="r-line"><span>Trọng lượng vật ngoài không khí (P):</span><strong style="color:#b45309;">10,00 N</strong></div>
+              <div class="r-line"><span>Thể tích toàn bộ vật (V<sub>vật</sub>):</span><strong>400 cm³ (0,0004 m³)</strong></div>
+              <div class="r-line"><span>Thể tích phần chìm (V<sub>chìm</sub>):</span><strong id="exp-vchim" style="color:#0284c7;">0 cm³</strong></div>
+              <div class="r-line"><span>Số chỉ lực kế hiện tại (P'):</span><strong id="exp-p2" style="color:#7c3aed;">10,00 N</strong></div>
+              <div class="r-line"><span>Độ lớn lực đẩy Archimedes (F<sub>A</sub> = P − P'):</span><strong id="exp-fa" style="color:#059669;">0,00 N</strong></div>
+            </div>
+            <p style="font-size:calc(13.5px * var(--z,1));color:#475569;"><em>👉 Nhận xét:</em> Khi vật chìm càng sâu (V<sub>chìm</sub> càng tăng) thì số chỉ lực kế P' càng giảm và F<sub>A</sub> càng tăng. Khi vật đã chìm hoàn toàn (100%), dù nhúng sâu thêm thì V<sub>chìm</sub> không đổi nên F<sub>A</sub> không đổi!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="theory-box">
+        <div class="block-top-actions">
+          <button class="btn-spotlight" onclick="openSpotlight(this.closest('.theory-box'), 'Kết luận Khái niệm Lực đẩy Archimedes')">🔍 Chiếu lớn cho HS chép</button>
+        </div>
+        <h3>📌 Kiến thức trọng tâm (SGK KHTN 8 — Bài 17)</h3>
+        <ul>
+          <li>Một vật đặt trong chất lỏng chịu tác dụng một lực đẩy hướng thẳng đứng từ dưới lên trên, gọi là <strong>lực đẩy Archimedes</strong> (kí hiệu: <strong>F<sub>A</sub></strong>).</li>
+          <li><strong>Đặc điểm của lực đẩy Archimedes:</strong>
+            <br>– Phương: <strong>thẳng đứng</strong>.
+            <br>– Chiều: <strong>từ dưới lên trên</strong> (ngược chiều với trọng lực P).
+          </li>
+          <li><strong>Cách xác định độ lớn bằng lực kế:</strong> Treo vật ngoài không khí lực kế chỉ <strong>P</strong>, nhúng vật vào chất lỏng lực kế chỉ <strong>P'</strong> (nhỏ hơn P) ⇒
+            <strong>F<sub>A</sub> = P − P'</strong>.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: CÔNG THỨC & SO SÁNH P = d.V vs F_A = d.V ==================== -->
+  <section id="tab2" class="section-view">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2>⚖️ II. Độ Lớn Lực Đẩy Archimedes &amp; So Sánh Tương Quan P = d·V với F<sub>A</sub> = d·V</h2>
+          <p>Trọng tâm quan trọng nhất của Bài 17 — Phân biệt rạch ròi từng thành phần để không bao giờ thay nhầm số!</p>
+        </div>
+        <button class="btn-spotlight" onclick="openSpotlight(this.closest('.card'), 'Công thức & So sánh P vs FA')">🔍 Chiếu lớn</button>
+      </div>
+
+      <div class="formula-hero">
+        <div style="font-size:calc(15px * var(--z,1));font-weight:700;text-transform:uppercase;letter-spacing:1px;opacity:0.9;">Định luật Archimedes (SGK KHTN 8)</div>
+        <div class="big-eq">F<sub>A</sub> = d · V</div>
+        <div class="sub-eq">Độ lớn lực đẩy Archimedes bằng <strong>trọng lượng của phần chất lỏng bị vật chiếm chỗ</strong> (F<sub>A</sub> = P<sub>lỏng bị chiếm chỗ</sub>).</div>
+        <div class="formula-tags">
+          <div class="formula-tag">F<sub>A</sub>: Lực đẩy Archimedes (N)</div>
+          <div class="formula-tag">d: Trọng lượng riêng của CHẤT LỎNG (N/m³)</div>
+          <div class="formula-tag">V: Thể tích phần chất lỏng bị vật chiếm chỗ = phần vật CHÌM (m³)</div>
+        </div>
+        <div class="sub-eq" style="margin-top:10px;">
+          Công thức suy ra:
+          &nbsp;<strong>d = <span class="frac"><span class="num">F<sub>A</sub></span><span class="den">V</span></span></strong>
+          &nbsp;&nbsp;|&nbsp;&nbsp;
+          <strong>V = <span class="frac"><span class="num">F<sub>A</sub></span><span class="den">d</span></span></strong>
+          &nbsp;&nbsp;|&nbsp;&nbsp;
+          Nhắc lại: <strong>d = 10 · D</strong> (1 000 kg/m³ → 10 000 N/m³)
+        </div>
+      </div>
+
+      <div class="sub-title">⭐ BẢNG ĐỐI CHIẾU VÀNG: Sự Tương Quan &amp; Khác Biệt Giữa P = d · V và F<sub>A</sub> = d · V</div>
+      <p style="margin-bottom:10px;color:#334155;">Hai công thức viết trông <strong>y hệt nhau</strong> (đều có dạng <code>= d · V</code>), nhưng <strong>ý nghĩa của chữ d và chữ V hoàn toàn khác nhau</strong>! Hãy ghi nhớ thật kĩ bảng sau:</p>
+
+      <div class="compare-wrap" id="cmp-table-block">
+        <div class="block-top-actions">
+          <button class="btn-spotlight" onclick="openSpotlight(document.getElementById('cmp-table-block'), 'Bảng so sánh P = d.V và FA = d.V')">🔍 Chiếu lớn bảng so sánh cho HS chép</button>
+        </div>
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th class="col-crit">Tiêu chí so sánh</th>
+              <th class="col-p">⬇️ TRỌNG LỰC (TRỌNG LƯỢNG CỦA VẬT)<br><span style="font-size:1.2em;">P = d<sub>vật</sub> · V<sub>vật</sub></span></th>
+              <th class="col-fa">⬆️ LỰC ĐẨY ARCHIMEDES<br><span style="font-size:1.2em;">F<sub>A</sub> = d<sub>lỏng</sub> · V<sub>chìm</sub></span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Điểm GIỐNG NHAU<br>(Tương quan)</strong></td>
+              <td colspan="2" style="background:#f0fdf4;">
+                <span class="hl-same">Giống nhau hoàn toàn về cấu trúc toán học và đơn vị:</span>
+                <br>• Đều có dạng <strong>Lực (N) = Trọng lượng riêng (N/m³) × Thể tích (m³)</strong>.
+                <br>• Bản chất đều là <strong>trọng lượng của một khối vật chất</strong>: P là trọng lượng của <em>bản thân vật</em>, còn F<sub>A</sub> chính là trọng lượng của <em>khối chất lỏng bị vật đẩy ra (chiếm chỗ)</em>!
+                <br>• Đều có phương <strong>thẳng đứng</strong> và đo bằng đơn vị <strong>Niutơn (N)</strong>.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>2. Chiều tác dụng</strong><br><span class="hl-diff">KHÁC 1</span></td>
+              <td>Hướng thẳng đứng <strong>từ TRÊN xuống DƯỚI (↓)</strong> — kéo vật xuống.</td>
+              <td>Hướng thẳng đứng <strong>từ DƯỚI lên TRÊN (↑)</strong> — nâng đỡ vật lên.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Thành phần <code>d</code></strong><br><span class="hl-diff">KHÁC 2 (Rất hay nhầm!)</span></td>
+              <td><span class="hl-p">d<sub>vật</sub></span> là trọng lượng riêng của <strong>chất làm nên VẬT</strong> (VD: sắt, nhôm, gỗ, đồng...).<br><em>(Với vật đặc đồng chất: d<sub>vật</sub> = 10 · D<sub>vật</sub>)</em></td>
+              <td><span class="hl-fa">d<sub>lỏng</sub></span> là trọng lượng riêng của <strong>CHẤT LỎNG</strong> (VD: nước 10 000 N/m³, dầu 8 000 N/m³...).<br><em>⚠️ Không phụ thuộc vật làm bằng chất gì!</em></td>
+            </tr>
+            <tr>
+              <td><strong>4. Thành phần <code>V</code></strong><br><span class="hl-diff">KHÁC 3 (Cực dễ mất điểm!)</span></td>
+              <td><span class="hl-p">V<sub>vật</sub></span> là <strong>TOÀN BỘ thể tích</strong> phần chất tạo nên vật (kể cả phần nhô lên khỏi mặt nước).</td>
+              <td><span class="hl-fa">V<sub>chìm</sub></span> là <strong>CHỈ thể tích phần vật CHÌM</strong> trong chất lỏng (bằng thể tích chất lỏng bị vật chiếm chỗ).</td>
+            </tr>
+            <tr>
+              <td><strong>5. Hai trường hợp của <code>V</code></strong></td>
+              <td colspan="2">
+                • <strong>TH1 — Vật nhúng CHÌM HOÀN TOÀN:</strong> <code>V<sub>chìm</sub> = V<sub>vật</sub></code> ⇒ Hai công thức dùng <strong>cùng 1 giá trị V</strong>, chỉ khác nhau ở <span class="hl-p">d<sub>vật</sub></span> và <span class="hl-fa">d<sub>lỏng</sub></span>!<br>
+                • <strong>TH2 — Vật NỔI một phần trên mặt thoáng:</strong> <code>V<sub>chìm</sub> &lt; V<sub>vật</sub></code> (VD: vật chìm 3/4 thể tích thì chỉ thay <code>V<sub>chìm</sub> = 3/4 · V<sub>vật</sub></code> vào F<sub>A</sub>, còn P vẫn dùng cả <code>V<sub>vật</sub></code>!).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="danger-box">
+        <h4>🚨 Mẹo ghi nhớ nhanh 1 dòng của Cô:</h4>
+        <p style="font-size:calc(16.5px * var(--z,1));font-weight:800;color:#991b1b;">
+          • Tính trọng lượng VẬT (P) → lấy của VẬT: &nbsp;<span class="hl-p">P = d<sub>vật</sub> · V<sub>vật</sub></span><br>
+          • Tính lực đẩy của NƯỚC/CHẤT LỎNG (F<sub>A</sub>) → lấy của LỎNG &amp; phần CHÌM: &nbsp;<span class="hl-fa">F<sub>A</sub> = d<sub>lỏng</sub> · V<sub>chìm</sub></span>
+        </p>
+      </div>
+
+      <div class="sub-title">🎯 Luyện nhanh "Bẫy hay nhầm" (Học sinh chọn trực tiếp trên lớp)</div>
+      <div class="trap-grid">
+        <div class="trap-card">
+          <div class="trap-q">Tình huống 1: Một khối sắt (d<sub>sắt</sub> = 78 000 N/m³) nhúng chìm hoàn toàn vào nước (d<sub>nước</sub> = 10 000 N/m³). Để tính F<sub>A</sub>, ta thay giá trị d nào?</div>
+          <div class="trap-opts">
+            <button class="trap-btn" onclick="checkTrap(this, false, 'fb-t1', 'Sai rồi! 78 000 N/m³ là d_vật (sắt), chỉ dùng để tính trọng lượng P của khối sắt thôi!')">d = 78 000 N/m³</button>
+            <button class="trap-btn" onclick="checkTrap(this, true, 'fb-t1', 'Chuẩn xác! Tính F_A luôn phải lấy trọng lượng riêng của CHẤT LỎNG: d_nước = 10 000 N/m³.')">d = 10 000 N/m³</button>
+          </div>
+          <div id="fb-t1" class="trap-fb"></div>
+        </div>
+
+        <div class="trap-card">
+          <div class="trap-q">Tình huống 2: Khối gỗ có thể tích V = 0,04 m³ thả vào nước thì nổi một nửa, chỉ có 1/2 thể tích chìm trong nước. Tính F<sub>A</sub> phải thay V bằng bao nhiêu?</div>
+          <div class="trap-opts">
+            <button class="trap-btn" onclick="checkTrap(this, false, 'fb-t2', 'Cẩn thận bẫy! 0,04 m³ là toàn bộ V_vật. Nửa trên ở ngoài không khí đâu có bị nước đẩy!')">V = 0,04 m³</button>
+            <button class="trap-btn" onclick="checkTrap(this, true, 'fb-t2', 'Tuyệt vời! Chỉ tính phần chìm: V_chìm = 1/2 × 0,04 = 0,02 m³ ⇒ F_A = 10 000 × 0,02 = 200 N.')">V<sub>chìm</sub> = 0,02 m³</button>
+          </div>
+          <div id="fb-t2" class="trap-fb"></div>
+        </div>
+
+        <div class="trap-card">
+          <div class="trap-q">Tình huống 3: Hai quả cầu bằng sắt và nhôm có <strong>cùng thể tích</strong>, cùng nhúng chìm hoàn toàn trong nước. Quả cầu nào chịu lực đẩy F<sub>A</sub> lớn hơn?</div>
+          <div class="trap-opts">
+            <button class="trap-btn" onclick="checkTrap(this, false, 'fb-t3', 'Bẫy kinh điển! Quả sắt nặng hơn (P lớn hơn), nhưng F_A = d_nước · V_chìm chỉ phụ thuộc nước và thể tích chìm!')">Quả cầu sắt</button>
+            <button class="trap-btn" onclick="checkTrap(this, true, 'fb-t3', 'Chính xác! Cùng nhúng chìm hoàn toàn trong nước và cùng V ⇒ F_A bằng nhau (chỉ có trọng lượng P của sắt lớn hơn).')">Bằng nhau</button>
+          </div>
+          <div id="fb-t3" class="trap-fb"></div>
+        </div>
+
+        <div class="trap-card">
+          <div class="trap-q">Tình huống 4: Một vật chìm hoàn toàn ở độ sâu 2 m rồi tiếp tục chìm xuống độ sâu 5 m trong cùng hồ nước. Lực đẩy F<sub>A</sub> thay đổi thế nào?</div>
+          <div class="trap-opts">
+            <button class="trap-btn" onclick="checkTrap(this, false, 'fb-t4', 'Đừng nhầm với áp suất chất lỏng! Áp suất tăng theo độ sâu, nhưng F_A = d_lỏng · V_chìm không đổi khi đã chìm hoàn toàn.')">Tăng lên</button>
+            <button class="trap-btn" onclick="checkTrap(this, true, 'fb-t4', 'Chuẩn 100%! Khi vật đã chìm hoàn toàn, cả d_nước và V_chìm đều không đổi ⇒ F_A không đổi!')">Không đổi</button>
+          </div>
+          <div id="fb-t4" class="trap-fb"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: ĐIỀU KIỆN VẬT NỔI – VẬT CHÌM ==================== -->
+  <section id="tab3" class="section-view">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2>🚢 III. Điều Kiện Định Tính Để Vật Nổi, Vật Chìm, Vật Lơ Lửng</h2>
+          <p>Xét vật đặc đồng chất nhúng ngập hoàn toàn trong chất lỏng (V<sub>chìm</sub> = V<sub>vật</sub> = V)</p>
+        </div>
+        <button class="btn-spotlight" onclick="openSpotlight(this.closest('.card'), 'Điều kiện vật nổi - vật chìm')">🔍 Chiếu lớn</button>
+      </div>
+
+      <div class="compare-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th class="col-crit">Trạng thái của vật</th>
+              <th class="col-p">So sánh Lực (P và F<sub>A</sub>)</th>
+              <th class="col-fa">So sánh Trọng lượng riêng / Khối lượng riêng<br>(vì P = d<sub>vật</sub>·V và F<sub>A</sub> = d<sub>lỏng</sub>·V)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:#b91c1c;">⬇️ Vật CHÌM xuống đáy</strong></td>
+              <td><strong>P &gt; F<sub>A</sub></strong> (trọng lực thắng lực đẩy)</td>
+              <td><strong>d<sub>vật</sub> &gt; d<sub>lỏng</sub></strong> &nbsp;(hay <strong>D<sub>vật</sub> &gt; D<sub>lỏng</sub></strong>)</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#b45309;">↔️ Vật LƠ LỬNG trong chất lỏng</strong></td>
+              <td><strong>P = F<sub>A</sub></strong> (hai lực cân bằng)</td>
+              <td><strong>d<sub>vật</sub> = d<sub>lỏng</sub></strong> &nbsp;(hay <strong>D<sub>vật</sub> = D<sub>lỏng</sub></strong>)</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#15803d;">⬆️ Vật NỔI lên mặt thoáng</strong></td>
+              <td>Lúc đang đi lên: <strong>P &lt; F<sub>A</sub></strong><br><em>Khi đã đứng yên trên mặt thoáng:</em> <strong>F<sub>A</sub> = P</strong> (vì phần chìm V<sub>chìm</sub> giảm lại cho vừa cân bằng!)</td>
+              <td><strong>d<sub>vật</sub> &lt; d<sub>lỏng</sub></strong> &nbsp;(hay <strong>D<sub>vật</sub> &lt; D<sub>lỏng</sub></strong>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-title">🧪 Mô phỏng Tương tác: Thả vật vào chất lỏng (So sánh trực tiếp P = d<sub>vật</sub>·V và F<sub>A</sub> = d<sub>lỏng</sub>·V<sub>chìm</sub>)</div>
+      <div class="sim-panel">
+        <div class="sim-grid">
+          <div class="sim-canvas-wrap">
+            <canvas id="floatCanvas" width="380" height="330" style="max-width:100%;height:auto;"></canvas>
+          </div>
+          <div class="sim-controls">
+            <div class="sim-control-row">
+              <label>1. Chọn chất làm VẬT (Thể tích V<sub>vật</sub> = 0,001 m³ = 1 dm³):</label>
+              <select id="matObj" onchange="renderFloatSim()">
+                <option value="6000|Gỗ thông|#b45309">Gỗ thông (d_vật = 6 000 N/m³ • D = 600 kg/m³)</option>
+                <option value="9000|Nước đá|#38bdf8">Nước đá (d_vật = 9 000 N/m³ • D = 900 kg/m³)</option>
+                <option value="10000|Nhựa đặc|#8b5cf6">Nhựa đặc (d_vật = 10 000 N/m³ • D = 1 000 kg/m³)</option>
+                <option value="27000|Nhôm|#94a3b8">Nhôm (d_vật = 27 000 N/m³ • D = 2 700 kg/m³)</option>
+                <option value="78000|Sắt|#475569">Sắt (d_vật = 78 000 N/m³ • D = 7 800 kg/m³)</option>
+              </select>
+            </div>
+            <div class="sim-control-row">
+              <label>2. Chọn CHẤT LỎNG trong bể:</label>
+              <select id="matLiq" onchange="renderFloatSim()">
+                <option value="10000|Nước|#38bdf8">Nước (d_lỏng = 10 000 N/m³)</option>
+                <option value="8000|Dầu ăn|#facc15">Dầu ăn (d_lỏng = 8 000 N/m³)</option>
+                <option value="10300|Nước biển|#0284c7">Nước biển (d_lỏng = 10 300 N/m³)</option>
+                <option value="136000|Thủy ngân|#9ca3af">Thủy ngân (d_lỏng = 136 000 N/m³)</option>
+              </select>
+            </div>
+            <div class="sim-readout" id="float-readout"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theory-box">
+        <h3>🌍 Giải thích hiện tượng thực tế (Thường gặp trong đề kiểm tra)</h3>
+        <ul>
+          <li><strong>Vì sao hòn bi thép nhỏ thì chìm, còn con tàu bằng thép nặng hàng nghìn tấn lại nổi trên biển?</strong>
+            <br>→ Do thân tàu được chế tạo <strong>rỗng bên trong</strong> (chứa nhiều không khí), nên thể tích chiếm chỗ nước rất lớn ⇒ khối lượng riêng trung bình của cả con tàu nhỏ hơn khối lượng riêng của nước (hay lực đẩy F<sub>A</sub> lớn đủ cân bằng với trọng lượng P của tàu).</li>
+          <li><strong>Vì sao quả trứng chìm trong nước ngọt nhưng nổi trong nước muối đậm đặc?</strong>
+            <br>→ Hòa thêm muối làm tăng khối lượng riêng (và trọng lượng riêng d<sub>lỏng</sub>) của nước lớn hơn quả trứng ⇒ lực đẩy F<sub>A</sub> tăng lên đẩy trứng nổi lên.</li>
+          <li><strong>Tàu ngầm lặn xuống hay nổi lên bằng cách nào?</strong>
+            <br>→ Bơm nước vào các khoang chứa để tăng trọng lượng P &gt; F<sub>A</sub> (lặn xuống); dùng khí nén đẩy nước ra khỏi khoang để giảm P &lt; F<sub>A</sub> (nổi lên).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: BÀI TẬP PHÂN DẠNG ==================== -->
+  <section id="tab4" class="section-view">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2>📝 IV. Hệ Thống Bài Tập Phân Dạng (Ẩn Đáp Án Để Giảng Trên Lớp)</h2>
+          <p>4 dạng bài bám sát SGK &amp; đề kiểm tra — Nhấn nút để mở từng bước Tóm tắt / Lời giải</p>
+        </div>
+      </div>
+
+      <!-- DẠNG 1 -->
+      <div class="ex-card">
+        <div class="ex-head">
+          <span class="ex-tag">Dạng 1: Dùng lực kế tìm F<sub>A</sub> &amp; Thể tích V</span>
+          <button class="btn-spotlight" onclick="openSpotlight(this.closest('.ex-card'), 'Bài tập Dạng 1')">🔍 Chiếu lớn</button>
+        </div>
+        <div class="ex-prompt">
+          <strong>Bài 1.</strong> Treo một vật đặc vào lực kế ngoài không khí, lực kế chỉ 15 N. Khi nhúng chìm hoàn toàn vật đó vào trong nước (có trọng lượng riêng d<sub>nước</sub> = 10 000 N/m³), lực kế chỉ 11 N.<br>
+          a) Tính độ lớn lực đẩy Archimedes tác dụng lên vật.<br>
+          b) Tính thể tích của vật theo đơn vị m³ và cm³.
+        </div>
+        <button class="btn-reveal alt" onclick="toggleAns('hint-b1', this)">💡 Hiện gợi ý</button>
+        <button class="btn-reveal" onclick="toggleAns('sol-b1', this)">👁 Hiện bài giải</button>
+        <div id="hint-b1" class="answer-box hint">
+          • Bước 1: F<sub>A</sub> = P − P' (số chỉ ngoài không khí trừ số chỉ trong nước).<br>
+          • Bước 2: Vì vật chìm hoàn toàn nên V<sub>vật</sub> = V<sub>chìm</sub> = <span class="frac"><span class="num">F<sub>A</sub></span><span class="den">d<sub>nước</sub></span></span>. Đổi 1 m³ = 1 000 000 cm³.
+        </div>
+        <div id="sol-b1" class="answer-box">
+          <strong>Tóm tắt:</strong> P = 15 N; P' = 11 N; d<sub>nước</sub> = 10 000 N/m³. Tính a) F<sub>A</sub> = ?; b) V = ? (m³, cm³).<br>
+          <strong>Bài giải:</strong><br>
+          a) Độ lớn lực đẩy Archimedes tác dụng lên vật là:<br>
+          F<sub>A</sub> = P − P' = 15 − 11 = <strong>4 (N)</strong>.<br>
+          b) Vì vật nhúng chìm hoàn toàn trong nước nên thể tích của vật bằng thể tích phần nước bị chiếm chỗ:<br>
+          V = <span class="frac"><span class="num">F<sub>A</sub></span><span class="den">d<sub>nước</sub></span></span> = <span class="frac"><span class="num">4</span><span class="den">10 000</span></span> = <strong>0,0004 (m³)</strong> = <strong>400 (cm³)</strong>.<br>
+          <strong>Đáp số:</strong> a) 4 N; b) 0,0004 m³ (hay 400 cm³).
+        </div>
+      </div>
+
+      <!-- DẠNG 2 -->
+      <div class="ex-card">
+        <div class="ex-head">
+          <span class="ex-tag">Dạng 2: Phân biệt V<sub>vật</sub> và V<sub>chìm</sub> khi tính F<sub>A</sub></span>
+          <button class="btn-spotlight" onclick="openSpotlight(this.closest('.ex-card'), 'Bài tập Dạng 2')">🔍 Chiếu lớn</button>
+        </div>
+        <div class="ex-prompt">
+          <strong>Bài 2.</strong> Một khối gỗ hình hộp chữ nhật có thể tích 600 cm³. Thả khối gỗ vào chậu nước (d<sub>nước</sub> = 10 000 N/m³) thì thấy phần gỗ chìm trong nước chiếm <span class="frac"><span class="num">2</span><span class="den">3</span></span> thể tích của cả khối gỗ.<br>
+          a) Tính thể tích phần gỗ chìm trong nước (ra m³).<br>
+          b) Tính độ lớn lực đẩy Archimedes tác dụng lên khối gỗ.<br>
+          c) Khi khối gỗ nằm cân bằng trên mặt nước, trọng lượng P của khối gỗ bằng bao nhiêu?
+        </div>
+        <button class="btn-reveal alt" onclick="toggleAns('hint-b2', this)">💡 Hiện gợi ý</button>
+        <button class="btn-reveal" onclick="toggleAns('sol-b2', this)">👁 Hiện bài giải</button>
+        <div id="hint-b2" class="answer-box hint">
+          • Cẩn thận: 600 cm³ = 0,0006 m³ là <strong>V<sub>vật</sub></strong>. Phần chìm chỉ có V<sub>chìm</sub> = <span class="frac"><span class="num">2</span><span class="den">3</span></span> · V<sub>vật</sub>.<br>
+          • Dùng F<sub>A</sub> = d<sub>nước</sub> · V<sub>chìm</sub>. Khi vật nổi nằm yên cân bằng trên mặt nước thì P = F<sub>A</sub>!
+        </div>
+        <div id="sol-b2" class="answer-box">
+          <strong>Tóm tắt:</strong> V<sub>vật</sub> = 600 cm³ = 0,0006 m³; V<sub>chìm</sub> = <span class="frac"><span class="num">2</span><span class="den">3</span></span> V<sub>vật</sub>; d<sub>nước</sub> = 10 000 N/m³.<br>
+          <strong>Bài giải:</strong><br>
+          a) Thể tích phần gỗ chìm trong nước là:<br>
+          V<sub>chìm</sub> = <span class="frac"><span class="num">2</span><span class="den">3</span></span> × 0,0006 = <strong>0,0004 (m³)</strong> (= 400 cm³).<br>
+          b) Độ lớn lực đẩy Archimedes tác dụng lên khối gỗ là:<br>
+          F<sub>A</sub> = d<sub>nước</sub> · V<sub>chìm</sub> = 10 000 × 0,0004 = <strong>4 (N)</strong>.<br>
+          c) Khi khối gỗ nổi và đứng yên cân bằng trên mặt nước, hai lực P và F<sub>A</sub> cân bằng nhau nên trọng lượng của khối gỗ là:<br>
+          P = F<sub>A</sub> = <strong>4 (N)</strong>.<br>
+          <strong>Đáp số:</strong> a) 0,0004 m³; b) 4 N; c) 4 N.
+        </div>
+      </div>
+
+      <!-- DẠNG 3 -->
+      <div class="ex-card">
+        <div class="ex-head">
+          <span class="ex-tag">Dạng 3: So sánh trực tiếp P = d<sub>vật</sub>·V<sub>vật</sub> và F<sub>A</sub> = d<sub>lỏng</sub>·V<sub>chìm</sub></span>
+          <button class="btn-spotlight" onclick="openSpotlight(this.closest('.ex-card'), 'Bài tập Dạng 3')">🔍 Chiếu lớn</button>
+        </div>
+        <div class="ex-prompt">
+          <strong>Bài 3.</strong> Một khối nhôm đặc có thể tích V = 200 cm³, biết trọng lượng riêng của nhôm là d<sub>nhôm</sub> = 27 000 N/m³. Nhúng chìm hoàn toàn khối nhôm đó vào trong dầu (có trọng lượng riêng d<sub>dầu</sub> = 8 000 N/m³).<br>
+          a) Tính trọng lượng P của khối nhôm.<br>
+          b) Tính độ lớn lực đẩy Archimedes F<sub>A</sub> của dầu tác dụng lên khối nhôm.<br>
+          c) Nếu thả tay ra, khối nhôm sẽ chìm xuống hay nổi lên? Vì sao? Khi treo khối nhôm vào lực kế và nhúng chìm hoàn toàn trong dầu thì lực kế chỉ bao nhiêu?
+        </div>
+        <button class="btn-reveal alt" onclick="toggleAns('hint-b3', this)">💡 Hiện gợi ý</button>
+        <button class="btn-reveal" onclick="toggleAns('sol-b3', this)">👁 Hiện bài giải</button>
+        <div id="hint-b3" class="answer-box hint">
+          • Đổi V = 200 cm³ = 0,0002 m³ (vật chìm hoàn toàn nên V<sub>chìm</sub> = V<sub>vật</sub> = 0,0002 m³).<br>
+          • Tính P dùng <strong>d<sub>nhôm</sub></strong>; tính F<sub>A</sub> dùng <strong>d<sub>dầu</sub></strong>! So sánh P và F<sub>A</sub>. Số chỉ lực kế: P' = P − F<sub>A</sub>.
+        </div>
+        <div id="sol-b3" class="answer-box">
+          <strong>Tóm tắt:</strong> V = 200 cm³ = 0,0002 m³; d<sub>nhôm</sub> = 27 000 N/m³; d<sub>dầu</sub> = 8 000 N/m³.<br>
+          <strong>Bài giải:</strong><br>
+          a) Trọng lượng của khối nhôm là:<br>
+          P = d<sub>nhôm</sub> · V<sub>vật</sub> = 27 000 × 0,0002 = <strong>5,4 (N)</strong>.<br>
+          b) Vì khối nhôm nhúng chìm hoàn toàn trong dầu nên V<sub>chìm</sub> = V<sub>vật</sub> = 0,0002 m³. Lực đẩy Archimedes tác dụng lên khối nhôm là:<br>
+          F<sub>A</sub> = d<sub>dầu</sub> · V<sub>chìm</sub> = 8 000 × 0,0002 = <strong>1,6 (N)</strong>.<br>
+          c) Vì <strong>P &gt; F<sub>A</sub></strong> (5,4 N &gt; 1,6 N) nên khi thả tay ra, khối nhôm sẽ <strong>chìm xuống đáy</strong>.<br>
+          Khi treo khối nhôm vào lực kế và nhúng chìm hoàn toàn trong dầu, số chỉ của lực kế là:<br>
+          P' = P − F<sub>A</sub> = 5,4 − 1,6 = <strong>3,8 (N)</strong>.<br>
+          <strong>Đáp số:</strong> a) 5,4 N; b) 1,6 N; c) Chìm xuống đáy; P' = 3,8 N.
+        </div>
+      </div>
+
+      <!-- DẠNG 4 -->
+      <div class="ex-card">
+        <div class="ex-head">
+          <span class="ex-tag">Dạng 4: So sánh định tính (Cùng V khác chất / Khác chất lỏng)</span>
+          <button class="btn-spotlight" onclick="openSpotlight(this.closest('.ex-card'), 'Bài tập Dạng 4')">🔍 Chiếu lớn</button>
+        </div>
+        <div class="ex-prompt">
+          <strong>Bài 4.</strong> Có hai thỏi kim loại bằng đồng và bằng nhôm có <strong>cùng thể tích</strong> 50 cm³. Người ta nhúng chìm hoàn toàn thỏi đồng vào nước (d<sub>nước</sub> = 10 000 N/m³) và nhúng chìm hoàn toàn thỏi nhôm vào dầu (d<sub>dầu</sub> = 8 000 N/m³). Hỏi thỏi nào chịu lực đẩy Archimedes lớn hơn? Lớn hơn bao nhiêu Niutơn?
+        </div>
+        <button class="btn-reveal" onclick="toggleAns('sol-b4', this)">👁 Hiện bài giải</button>
+        <div id="sol-b4" class="answer-box">
+          <strong>Bài giải:</strong><br>
+          Đổi: V = 50 cm³ = 0,00005 m³.<br>
+          • Lực đẩy Archimedes của nước lên thỏi đồng: F<sub>A1</sub> = d<sub>nước</sub> · V = 10 000 × 0,00005 = <strong>0,5 (N)</strong>.<br>
+          • Lực đẩy Archimedes của dầu lên thỏi nhôm: F<sub>A2</sub> = d<sub>dầu</sub> · V = 8 000 × 0,00005 = <strong>0,4 (N)</strong>.<br>
+          ⇒ Thỏi đồng (nhúng trong nước) chịu lực đẩy Archimedes <strong>lớn hơn</strong> (do d<sub>nước</sub> &gt; d<sub>dầu</sub>, không phải do đồng nặng hơn nhôm!) và lớn hơn: 0,5 − 0,4 = <strong>0,1 (N)</strong>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: TRẮC NGHIỆM CỦNG CỐ ==================== -->
+  <section id="tab5" class="section-view">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2>🎯 V. Trắc Nghiệm Củng Cố Nhanh (8 Câu Chuẩn SGK)</h2>
+          <p>Học sinh chọn đáp án trực tiếp rồi bấm Chấm điểm để xem giải thích chi tiết</p>
+        </div>
+        <div>
+          <button class="btn-reveal" onclick="gradeQuiz()">✅ Chấm điểm</button>
+          <button class="btn-reveal alt" onclick="resetQuiz()">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="quiz-score" style="display:none;margin-bottom:14px;padding:12px 16px;border-radius:12px;background:#dbeafe;color:#1e3a8a;font-weight:800;font-size:calc(16px * var(--z,1));"></div>
+      <div id="quiz-container"></div>
+    </div>
+  </section>
+</main>
+
+<!-- SPOTLIGHT MODAL -->
+<div id="spotlight-modal">
+  <div class="spotlight-sheet">
+    <div class="spotlight-bar">
+      <div class="spotlight-bar-title" id="spot-title">🔍 Chế độ Chiếu Lớn</div>
+      <div class="spotlight-controls">
+        <button class="spot-btn" onclick="stepSpotZoom(-0.12)">A−</button>
+        <button class="spot-btn primary" id="spot-z-val" onclick="resetSpotZoom()">132%</button>
+        <button class="spot-btn" onclick="stepSpotZoom(0.12)">A+</button>
+        <button class="spot-btn close" onclick="closeSpotlight()">✕ Đóng</button>
+      </div>
+    </div>
+    <div class="spotlight-body" id="spot-body"></div>
+  </div>
+</div>
+
+<!-- WHITEBOARD MODAL -->
+<div id="wb-modal">
+  <div class="wb-toolbar">
+    <strong style="margin-right:4px;">✏️ Bảng vẽ giảng bài</strong>
+    <button class="wb-btn active" id="wb-pen" onclick="setWbTool('pen')">🖊 Bút</button>
+    <button class="wb-btn" id="wb-eraser" onclick="setWbTool('eraser')">🧹 Tẩy</button>
+    <button class="wb-btn" onclick="setWbColor('#0f172a')" style="color:#fff;">⚫ Đen</button>
+    <button class="wb-btn" onclick="setWbColor('#dc2626')" style="color:#fca5a5;">🔴 Đỏ</button>
+    <button class="wb-btn" onclick="setWbColor('#1d4ed8')" style="color:#93c5fd;">🔵 Xanh</button>
+    <button class="wb-btn active" id="wb-grid-btn" onclick="toggleWbGrid()">▦ Lưới ô ly: Bật</button>
+    <div class="wb-grid-zoom">
+      <span>Cỡ ô:</span>
+      <button onclick="stepWbGrid(-1)">−</button>
+      <span id="wb-grid-val">28px</span>
+      <button onclick="stepWbGrid(1)">+</button>
+    </div>
+    <button class="wb-btn danger" onclick="clearWb()">🗑 Xóa bảng</button>
+    <button class="wb-btn" style="margin-left:auto;" onclick="closeWb()">✕ Đóng</button>
+  </div>
+  <div class="wb-stage">
+    <canvas id="wb-canvas" class="grid-on"></canvas>
+  </div>
+</div>
+
+<script>
+// ===== TABS & REFLOW ZOOM =====
+let curZ = 1;
+function applyZoom() {
+  document.documentElement.style.setProperty('--z', curZ.toFixed(2));
+  document.getElementById('zoom-val').textContent = Math.round(curZ * 100) + '%';
+}
+function stepZoom(d) { curZ = Math.min(1.8, Math.max(0.8, +(curZ + d).toFixed(2))); applyZoom(); }
+function resetZoom() { curZ = 1; applyZoom(); }
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (id === 'tab1') renderExpSim();
+  if (id === 'tab3') renderFloatSim();
+}
+
+function toggleAns(id, btn) {
+  const el = document.getElementById(id);
+  const shown = el.classList.toggle('show');
+  if (btn) {
+    if (btn.classList.contains('alt')) btn.textContent = shown ? '🙈 Ẩn gợi ý' : '💡 Hiện gợi ý';
+    else btn.textContent = shown ? '🙈 Ẩn bài giải' : '👁 Hiện bài giải';
+  }
+}
+
+function checkTrap(btn, isOk, fbId, msg) {
+  const card = btn.closest('.trap-card');
+  card.querySelectorAll('.trap-btn').forEach(b => b.classList.remove('ok', 'bad'));
+  btn.classList.add(isOk ? 'ok' : 'bad');
+  const fb = document.getElementById(fbId);
+  fb.textContent = (isOk ? '✅ ' : '❌ ') + msg;
+  fb.style.color = isOk ? '#166534' : '#991b1b';
+  fb.classList.add('show');
+}
+
+// ===== SPOTLIGHT =====
+let spotZ = 1.32;
+function openSpotlight(el, title) {
+  const clone = el.cloneNode(true);
+  clone.querySelectorAll('.btn-spotlight, .block-top-actions').forEach(n => n.remove());
+  document.getElementById('spot-title').textContent = '🔍 ' + title;
+  const body = document.getElementById('spot-body');
+  body.innerHTML = '';
+  body.appendChild(clone);
+  spotZ = 1.32;
+  applySpotZoom();
+  document.getElementById('spotlight-modal').classList.add('open');
+}
+function applySpotZoom() {
+  document.documentElement.style.setProperty('--spot-z', spotZ.toFixed(2));
+  document.getElementById('spot-z-val').textContent = Math.round(spotZ * 100) + '%';
+}
+function stepSpotZoom(d) { spotZ = Math.min(2.0, Math.max(0.95, +(spotZ + d).toFixed(2))); applySpotZoom(); }
+function resetSpotZoom() { spotZ = 1.32; applySpotZoom(); }
+function closeSpotlight() { document.getElementById('spotlight-modal').classList.remove('open'); }
+
+// ===== SIM 1: THÍ NGHIỆM LỰC KẾ =====
+function renderExpSim() {
+  const c = document.getElementById('expCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const pct = +document.getElementById('depthSlider').value;
+  const dLiq = +document.getElementById('expLiquid').value;
+  document.getElementById('depth-pct-lbl').textContent = pct + '%';
+
+  const P = 10.0;
+  const Vtot = 0.0004; // 400 cm3
+  const Vchim = Vtot * (pct / 100);
+  const FA = dLiq * Vchim;
+  const P2 = P - FA;
+
+  document.getElementById('exp-vchim').textContent = Math.round(Vchim * 1e6) + ' cm³ (' + Vchim.toFixed(4).replace('.', ',') + ' m³)';
+  document.getElementById('exp-p2').textContent = P2.toFixed(2).replace('.', ',') + ' N';
+  document.getElementById('exp-fa').textContent = FA.toFixed(2).replace('.', ',') + ' N';
+
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  // Beaker
+  const bx = 95, by = 155, bw = 190, bh = 155;
+  const waterRise = (pct / 100) * 26;
+  const waterTop = by + 58 - waterRise;
+
+  // Water fill
+  ctx.fillStyle = dLiq === 8000 ? 'rgba(250,204,21,0.45)' : 'rgba(56,189,248,0.42)';
+  ctx.fillRect(bx + 3, waterTop, bw - 6, by + bh - waterTop - 3);
+
+  // Beaker walls
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(bx, by); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by);
+  ctx.stroke();
+
+  // Spring scale at top
+  const sx = 166, sy = 14, sw = 48, sh = 74;
+  ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#0f4c81'; ctx.lineWidth = 2.5;
+  ctx.fillRect(sx, sy, sw, sh); ctx.strokeRect(sx, sy, sw, sh);
+  ctx.fillStyle = '#0f4c81'; ctx.font = 'bold 12px Arial'; ctx.textAlign = 'center';
+  ctx.fillText('LỰC KẾ', sx + sw / 2, sy + 16);
+  ctx.fillStyle = '#7c3aed'; ctx.font = 'bold 15px Arial';
+  ctx.fillText(P2.toFixed(1).replace('.', ',') + ' N', sx + sw / 2, sy + 46);
+
+  // Block position
+  const objW = 64, objH = 56;
+  const objX = 190 - objW / 2;
+  const objY = 122 + (pct / 100) * 102;
+
+  // String
+  ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(190, sy + sh); ctx.lineTo(190, objY); ctx.stroke();
+
+  // Object
+  ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+  ctx.fillRect(objX, objY, objW, objH); ctx.strokeRect(objX, objY, objW, objH);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 13px Arial';
+  ctx.fillText('VẬT', 190, objY + 33);
+
+  // Arrows: P down (orange), FA up (green)
+  drawArrow(ctx, 190, objY + objH / 2, 190, objY + objH / 2 + 52, '#d97706', 'P = 10 N');
+  if (FA > 0.05) {
+    const len = 18 + (FA / 4.2) * 44;
+    drawArrow(ctx, 190 + 48, objY + objH / 2, 190 + 48, objY + objH / 2 - len, '#059669', 'FA = ' + FA.toFixed(1).replace('.', ',') + ' N');
+  }
+}
+
+function drawArrow(ctx, x1, y1, x2, y2, color, label) {
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - 10 * Math.cos(ang - 0.45), y2 - 10 * Math.sin(ang - 0.45));
+  ctx.lineTo(x2 - 10 * Math.cos(ang + 0.45), y2 - 10 * Math.sin(ang + 0.45));
+  ctx.closePath(); ctx.fill();
+  ctx.font = 'bold 12px Arial'; ctx.textAlign = 'left';
+  ctx.fillText(label, x2 + 6, y2 + (y2 > y1 ? 4 : 10));
+}
+
+// ===== SIM 2: VẬT NỔI – VẬT CHÌM =====
+function renderFloatSim() {
+  const c = document.getElementById('floatCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const [dObjStr, objName, objColor] = document.getElementById('matObj').value.split('|');
+  const [dLiqStr, liqName, liqColor] = document.getElementById('matLiq').value.split('|');
+  const dObj = +dObjStr, dLiq = +dLiqStr;
+  const V = 0.001; // 1 dm3 = 0.001 m3
+  const P = dObj * V;
+  const FA_full = dLiq * V;
+
+  let status = '', badgeCls = '', Vchim = V, FA_eq = FA_full, subRatio = 1;
+  if (dObj > dLiq) {
+    status = '⬇️ VẬT CHÌM XUỐNG ĐÁY (P > FA hay d_vật > d_lỏng)';
+    badgeCls = 'badge-sink';
+    subRatio = 1; Vchim = V; FA_eq = FA_full;
+  } else if (dObj === dLiq) {
+    status = '↔️ VẬT LƠ LỬNG TRONG CHẤT LỎNG (P = FA hay d_vật = d_lỏng)';
+    badgeCls = 'badge-hover';
+    subRatio = 1; Vchim = V; FA_eq = FA_full;
+  } else {
+    status = '⬆️ VẬT NỔI LÊN MẶT THOÁNG (d_vật < d_lỏng)';
+    badgeCls = 'badge-float';
+    subRatio = dObj / dLiq;
+    Vchim = V * subRatio;
+    FA_eq = P;
+  }
+
+  document.getElementById('float-readout').innerHTML = `
+    <div class="r-line"><span>Trọng lượng vật (P = d<sub>vật</sub>·V<sub>vật</sub>):</span><strong style="color:#b45309;">${P.toFixed(1).replace('.', ',')} N</strong></div>
+    <div class="r-line"><span>F<sub>A</sub> nếu nhúng chìm hoàn toàn (d<sub>lỏng</sub>·V<sub>vật</sub>):</span><strong style="color:#1e40af;">${FA_full.toFixed(1).replace('.', ',')} N</strong></div>
+    <div class="r-line"><span>Tỉ lệ thể tích chìm khi ổn định:</span><strong>${Math.round(subRatio * 100)}% (${(Vchim * 1000).toFixed(2).replace('.', ',')} dm³)</strong></div>
+    <div class="r-line"><span>F<sub>A</sub> khi vật ổn định (d<sub>lỏng</sub>·V<sub>chìm</sub>):</span><strong style="color:#059669;">${FA_eq.toFixed(1).replace('.', ',')} N</strong></div>
+    <div><span class="sim-badge ${badgeCls}">${status}</span></div>
+  `;
+
+  ctx.clearRect(0, 0, c.width, c.height);
+  const bx = 65, by = 55, bw = 250, bh = 245;
+  const waterTop = by + 65;
+
+  // Liquid
+  ctx.fillStyle = liqColor + '55';
+  ctx.fillRect(bx + 3, waterTop, bw - 6, by + bh - waterTop - 3);
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by); ctx.stroke();
+
+  // Object
+  const ow = 86, oh = 68;
+  const ox = 190 - ow / 2;
+  let oy;
+  if (dObj > dLiq) oy = by + bh - oh - 4;
+  else if (dObj === dLiq) oy = waterTop + 55;
+  else oy = waterTop - oh * (1 - subRatio);
+
+  ctx.fillStyle = objColor; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+  ctx.fillRect(ox, oy, ow, oh); ctx.strokeRect(ox, oy, ow, oh);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 13px Arial'; ctx.textAlign = 'center';
+  ctx.fillText(objName, 190, oy + oh / 2 + 5);
+
+  ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px Arial'; ctx.textAlign = 'left';
+  ctx.fillText(liqName, bx + 10, by + bh - 12);
+}
+
+// ===== QUIZ =====
+const QUIZ = [
+  { q: 'Câu 1. Lực đẩy Archimedes tác dụng lên một vật nhúng trong chất lỏng có phương và chiều như thế nào?',
+    opts: ['A. Phương nằm ngang, chiều từ trái sang phải.', 'B. Phương thẳng đứng, chiều từ trên xuống dưới.', 'C. Phương thẳng đứng, chiều từ dưới lên trên.', 'D. Phương nghiêng tùy theo hình dạng vật.'],
+    ans: 2, exp: 'Lực đẩy Archimedes luôn có phương thẳng đứng, chiều từ dưới lên trên (ngược chiều trọng lực P).' },
+  { q: 'Câu 2. Trong công thức F_A = d · V, hai đại lượng d và V lần lượt là gì?',
+    opts: ['A. d là trọng lượng riêng của vật, V là thể tích của vật.', 'B. d là trọng lượng riêng của chất lỏng, V là thể tích phần chất lỏng bị vật chiếm chỗ.', 'C. d là khối lượng riêng của chất lỏng, V là thể tích toàn bộ vật.', 'D. d là trọng lượng riêng của vật, V là thể tích chất lỏng trong bình.'],
+    ans: 1, exp: 'Ghi nhớ: F_A = d_lỏng · V_chìm (d của CHẤT LỎNG, V của phần CHÌM / chất lỏng bị chiếm chỗ).' },
+  { q: 'Câu 3. Treo vật vào lực kế ngoài không khí thấy chỉ 8,5 N. Nhúng chìm vật vào nước thấy lực kế chỉ 6,0 N. Lực đẩy Archimedes có độ lớn là:',
+    opts: ['A. 14,5 N', 'B. 2,5 N', 'C. 6,0 N', 'D. 8,5 N'],
+    ans: 1, exp: 'F_A = P − P\' = 8,5 − 6,0 = 2,5 N.' },
+  { q: 'Câu 4. Một vật có thể tích 0,003 m³ được nhúng chìm hoàn toàn trong nước (d_nước = 10 000 N/m³). Lực đẩy Archimedes tác dụng lên vật là:',
+    opts: ['A. 3 N', 'B. 30 N', 'C. 300 N', 'D. 3 000 N'],
+    ans: 1, exp: 'F_A = d_nước · V = 10 000 × 0,003 = 30 N.' },
+  { q: 'Câu 5. Hai quả cầu bằng sắt và bằng nhôm có cùng thể tích, cùng nhúng chìm hoàn toàn vào nước. So sánh lực đẩy Archimedes tác dụng lên hai quả cầu:',
+    opts: ['A. Quả sắt chịu lực đẩy lớn hơn.', 'B. Quả nhôm chịu lực đẩy lớn hơn.', 'C. Hai quả cầu chịu lực đẩy bằng nhau.', 'D. Không đủ dữ kiện so sánh.'],
+    ans: 2, exp: 'Cùng nhúng chìm hoàn toàn trong nước và có cùng thể tích V ⇒ F_A = d_nước · V bằng nhau!' },
+  { q: 'Câu 6. Điều kiện để một vật đặc đồng chất nổi lên mặt thoáng khi thả vào chất lỏng là:',
+    opts: ['A. d_vật > d_lỏng', 'B. d_vật = d_lỏng', 'C. d_vật < d_lỏng', 'D. P > F_A'],
+    ans: 2, exp: 'Khi d_vật < d_lỏng (tức P < F_A lúc nhúng ngập hoàn toàn), lực đẩy thắng trọng lực nên vật nổi lên mặt thoáng.' },
+  { q: 'Câu 7. Một khối gỗ có thể tích 0,02 m³ thả nổi trên mặt nước, thấy 1/4 thể tích chìm trong nước (d_nước = 10 000 N/m³). Lực đẩy Archimedes tác dụng lên khối gỗ là:',
+    opts: ['A. 200 N', 'B. 100 N', 'C. 50 N', 'D. 25 N'],
+    ans: 2, exp: 'V_chìm = 1/4 × 0,02 = 0,005 m³ ⇒ F_A = 10 000 × 0,005 = 50 N.' },
+  { q: 'Câu 8. Khi vật đã nhúng chìm hoàn toàn trong nước, nếu ta nhấn vật xuống sâu hơn nữa thì lực đẩy Archimedes tác dụng lên vật sẽ:',
+    opts: ['A. Tăng lên.', 'B. Giảm đi.', 'C. Không thay đổi.', 'D. Giảm về 0.'],
+    ans: 2, exp: 'Khi đã chìm hoàn toàn, cả d_nước và V_chìm đều không đổi ⇒ F_A không thay đổi theo độ sâu.' }
+];
+
+const userAns = {};
+function renderQuiz() {
+  const box = document.getElementById('quiz-container');
+  box.innerHTML = QUIZ.map((item, idx) => `
+    <div class="quiz-item" id="q-item-${idx}">
+      <div class="quiz-q">${item.q.replace(/F_A/g,'F<sub>A</sub>').replace(/d_nước/g,'d<sub>nước</sub>').replace(/d_vật/g,'d<sub>vật</sub>').replace(/d_lỏng/g,'d<sub>lỏng</sub>')}</div>
+      <div class="quiz-opts">
+        ${item.opts.map((op, oi) => `<button class="quiz-opt" id="q-${idx}-${oi}" onclick="pickOpt(${idx},${oi})">${op.replace(/d_vật/g,'d<sub>vật</sub>').replace(/d_lỏng/g,'d<sub>lỏng</sub>').replace(/F_A/g,'F<sub>A</sub>')}</button>`).join('')}
+      </div>
+      <div class="quiz-explain" id="q-exp-${idx}">💡 <strong>Giải thích:</strong> ${item.exp.replace(/F_A/g,'F<sub>A</sub>').replace(/d_nước/g,'d<sub>nước</sub>').replace(/d_vật/g,'d<sub>vật</sub>').replace(/d_lỏng/g,'d<sub>lỏng</sub>').replace(/V_chìm/g,'V<sub>chìm</sub>')}</div>
+    </div>
+  `).join('');
+}
+function pickOpt(qi, oi) {
+  userAns[qi] = oi;
+  for (let i = 0; i < 4; i++) {
+    const b = document.getElementById(`q-${qi}-${i}`);
+    b.classList.remove('selected', 'correct', 'wrong');
+    if (i === oi) b.classList.add('selected');
+  }
+}
+function gradeQuiz() {
+  let ok = 0;
+  QUIZ.forEach((item, idx) => {
+    const chosen = userAns[idx];
+    for (let i = 0; i < 4; i++) {
+      const b = document.getElementById(`q-${idx}-${i}`);
+      b.classList.remove('selected', 'correct', 'wrong');
+      if (i === item.ans) b.classList.add('correct');
+      else if (i === chosen && chosen !== item.ans) b.classList.add('wrong');
+    }
+    if (chosen === item.ans) ok++;
+    document.getElementById(`q-exp-${idx}`).classList.add('show');
+  });
+  const sc = document.getElementById('quiz-score');
+  sc.style.display = 'block';
+  sc.textContent = `🏆 Kết quả: Đúng ${ok} / ${QUIZ.length} câu (${((ok / QUIZ.length) * 10).toFixed(1).replace('.', ',')} điểm)!`;
+}
+function resetQuiz() {
+  Object.keys(userAns).forEach(k => delete userAns[k]);
+  document.getElementById('quiz-score').style.display = 'none';
+  renderQuiz();
+}
+
+// ===== WHITEBOARD (2-LAYER GRID + LIVE GRID ZOOM) =====
+const wbCanvas = document.getElementById('wb-canvas');
+const wbCtx = wbCanvas.getContext('2d');
+let wbDrawing = false, wbTool = 'pen', wbColor = '#0f172a', wbGridOn = true;
+const WB_GRID_SIZES = [16, 22, 28, 36, 46, 58, 72];
+let wbGridIdx = 2;
+
+function applyWbGridStyle() {
+  const sz = WB_GRID_SIZES[wbGridIdx];
+  wbCanvas.style.setProperty('--wb-grid', sz + 'px');
+  wbCanvas.classList.toggle('grid-on', wbGridOn);
+  const btn = document.getElementById('wb-grid-btn');
+  btn.textContent = wbGridOn ? '▦ Lưới ô ly: Bật' : '▦ Lưới ô ly: Tắt';
+  btn.classList.toggle('active', wbGridOn);
+  document.getElementById('wb-grid-val').textContent = sz + 'px';
+}
+function toggleWbGrid() { wbGridOn = !wbGridOn; applyWbGridStyle(); }
+function stepWbGrid(d) {
+  wbGridIdx = Math.max(0, Math.min(WB_GRID_SIZES.length - 1, wbGridIdx + d));
+  if (!wbGridOn) wbGridOn = true;
+  applyWbGridStyle();
+}
+function resizeWb() {
+  const stage = wbCanvas.parentElement;
+  const img = wbCanvas.width > 0 ? wbCanvas.toDataURL() : null;
+  wbCanvas.width = stage.clientWidth;
+  wbCanvas.height = stage.clientHeight;
+  if (img) {
+    const i = new Image();
+    i.onload = () => wbCtx.drawImage(i, 0, 0);
+    i.src = img;
+  }
+}
+function openWb() {
+  document.getElementById('wb-modal').classList.add('open');
+  setTimeout(() => { resizeWb(); applyWbGridStyle(); }, 40);
+}
+function closeWb() { document.getElementById('wb-modal').classList.remove('open'); }
+function setWbTool(t) {
+  wbTool = t;
+  document.getElementById('wb-pen').classList.toggle('active', t === 'pen');
+  document.getElementById('wb-eraser').classList.toggle('active', t === 'eraser');
+}
+function setWbColor(c) { wbColor = c; setWbTool('pen'); }
+function clearWb() { wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height); }
+
+wbCanvas.addEventListener('pointerdown', e => {
+  wbDrawing = true;
+  const r = wbCanvas.getBoundingClientRect();
+  wbCtx.beginPath();
+  wbCtx.moveTo(e.clientX - r.left, e.clientY - r.top);
+});
+wbCanvas.addEventListener('pointermove', e => {
+  if (!wbDrawing) return;
+  const r = wbCanvas.getBoundingClientRect();
+  wbCtx.lineCap = 'round';
+  wbCtx.lineJoin = 'round';
+  if (wbTool === 'eraser') {
+    wbCtx.globalCompositeOperation = 'destination-out';
+    wbCtx.lineWidth = 24;
+  } else {
+    wbCtx.globalCompositeOperation = 'source-over';
+    wbCtx.strokeStyle = wbColor;
+    wbCtx.lineWidth = 3.2;
+  }
+  wbCtx.lineTo(e.clientX - r.left, e.clientY - r.top);
+  wbCtx.stroke();
+});
+window.addEventListener('pointerup', () => { wbDrawing = false; wbCtx.globalCompositeOperation = 'source-over'; });
+
+// INIT
+renderExpSim();
+renderFloatSim();
+renderQuiz();
+applyWbGridStyle();
+</script>
+</body>
+</html>
